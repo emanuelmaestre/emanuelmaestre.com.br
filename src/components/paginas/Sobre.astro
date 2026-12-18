@@ -1,4 +1,7 @@
 ---
+import GradeHabilidades from "../GradeHabilidades.astro";
+import Fluxo from "../Fluxo.astro";
+import Carreira from "../Carreira.astro";
 import Base from "../../layouts/Base.astro";
 import Icone from "../Icone.astro";
 import Txt from "../Txt.astro";
@@ -21,9 +24,10 @@ const T = porIdioma(
       texto:
         "Sou Engenheiro da Computação, formado em 2021 pelo Centro Universitário Estácio de Ribeirão Preto. Tenho pós-graduação em IA e Automação pela Faculdade de Tecnologia Rocketseat e pós em Big Data pela Pós Descomplica. Trabalho com IA generativa, agentes, automação e análise de dados. Moro em Ribeirão Preto (SP).",
       habilidades: "Habilidades",
+      kickerHab: "Principais",
       formacao: "Formação",
-      cursos: "Cursos livres",
-      experiencia: "Experiência",
+      cursoLivre: "Curso livre",
+      experiencia: "Carreira",
       certificados: "Certificados",
       validar: "Validar certificado",
       idiomas: "Idiomas",
@@ -36,9 +40,10 @@ const T = porIdioma(
       texto:
         "I'm a Computer Engineer and graduated in 2021 from Centro Universitário Estácio de Ribeirão Preto. I hold a postgraduate specialization in AI and Automation from Faculdade de Tecnologia Rocketseat and did postgraduate studies in Big Data at Pós Descomplica. I work with generative AI, AI agents, automation and data analysis. I live in Ribeirão Preto, Brazil.",
       habilidades: "Skills",
+      kickerHab: "Core",
       formacao: "Education",
-      cursos: "Short courses",
-      experiencia: "Experience",
+      cursoLivre: "Short course",
+      experiencia: "Career",
       certificados: "Certificates",
       validar: "Verify certificate",
       idiomas: "Languages",
@@ -46,16 +51,8 @@ const T = porIdioma(
   },
   idioma,
 );
-const [habilidades, formacao, cursos, experiencia, certificados, idiomas] = await Promise.all([
-  secao("habilidades"),
-  secao("formacao"),
-  secao("cursos"),
-  secao("experiencia"),
-  secao("certificados"),
-  secao("idiomas"),
-]);
-const aba = tx("novaAba", idioma);
-const ehPendente = (s: string) => s.startsWith("[PENDENTE");
+const idiomas = await secao("idiomas");
+import Trajetoria from "../Trajetoria.astro";
 ---
 <Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="sobre" caminhos={ROTAS.sobre} jsonLd={[paginaPerfil(ROTAS.sobre[idioma])]}>
   <div class="pagina-topo">
@@ -70,97 +67,24 @@ const ehPendente = (s: string) => s.startsWith("[PENDENTE");
     </div>
   </section>
 
+  <Trajetoria idioma={idioma} />
+
   <section class="bloco" id="habilidades" aria-labelledby="t-hab">
-    <h2 class="titulo-secao" id="t-hab">{T.habilidades}</h2>
-    <dl class="leituras habilidades">
-      {
-        habilidades.map((g) => (
-          <div>
-            <dt>{t(g.grupo, idioma)}</dt>
-            <dd>
-              {g.itens.map((i, n) => (
-                <>
-                  {n > 0 && ", "}
-                  {i.href ? (
-                    <a href={i.href} target="_blank" rel="noopener">{t(i, idioma)}<span class="so-leitor"> ({aba})</span></a>
-                  ) : (
-                    t(i, idioma)
-                  )}
-                </>
-              ))}
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
+    <p class="sobretitulo" aria-hidden="true">{T.kickerHab}</p>
+    <h2 class="titulo-secao com-icone" id="t-hab"><Icone nome="codigo" />{T.habilidades}</h2>
+    <Fluxo idioma={idioma} />
+    <GradeHabilidades idioma={idioma} />
   </section>
 
-  <section class="bloco" aria-labelledby="t-form">
-    <h2 class="titulo-secao" id="t-form">{T.formacao}</h2>
-    <ol class="linha-tempo">
-      {
-        formacao.map((f) => (
-          <li class:list={{ atual: f.atual }}>
-            <span class="periodo">{t(f.periodo, idioma)}</span>
-            <strong>{t(f.curso, idioma)}</strong>
-            <span class="local">{f.instituicao}{f.detalhe && `, ${t(f.detalhe, idioma)}`}</span>
-            {f.nota && <span class="extra"><Txt texto={t(f.nota, idioma)} /></span>}
-          </li>
-        ))
-      }
-    </ol>
-    <div class="grupo-menor">
-      <h3 class="subtitulo">{T.cursos}</h3>
-      <ul class="lista-simples">
-        {
-          cursos.map((c) => (
-            <li>
-              <div>{t(c.nome, idioma)}<span class="local">{c.instituicao}</span></div>
-              <span class="periodo">{t(c.periodo, idioma)}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
 
   <section class="bloco" aria-labelledby="t-exp">
-    <h2 class="titulo-secao" id="t-exp">{T.experiencia}</h2>
-    <ol class="linha-tempo">
-      {
-        experiencia.map((e) => (
-          <li class:list={{ atual: e.atual }}>
-            <span class="periodo">{t(e.periodo, idioma)}</span>
-            <strong>{t(e.cargo, idioma)}</strong>
-            <span class="local">{e.empresa}</span>
-          </li>
-        ))
-      }
-    </ol>
+    <h2 class="titulo-secao com-icone" id="t-exp"><Icone nome="experiencia" />{T.experiencia}</h2>
+    <Carreira idioma={idioma} />
   </section>
 
-  <section class="bloco" aria-labelledby="t-cert">
-    <h2 class="titulo-secao" id="t-cert">{T.certificados}</h2>
-    <ul class="lista-simples">
-      {
-        certificados.map((c) => (
-          <li>
-            <div>
-              {t(c.nome, idioma)}
-              <span class="local">
-                {t(c.detalhe, idioma)}.{" "}
-                {ehPendente(c.validacao) ? <Txt texto={c.validacao} /> : <a href={c.validacao} target="_blank" rel="noopener">{T.validar}<span class="so-leitor"> ({aba})</span></a>}
-              </span>
-            </div>
-            <span class="periodo">{c.ano}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
 
   <section class="bloco" aria-labelledby="t-idiomas">
-    <h2 class="titulo-secao" id="t-idiomas">{T.idiomas}</h2>
+    <h2 class="titulo-secao com-icone" id="t-idiomas"><Icone nome="idiomas" />{T.idiomas}</h2>
     <dl class="leituras">
       {
         idiomas.map((i) => (

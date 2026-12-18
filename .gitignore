@@ -25,3 +25,4 @@ Thumbs.db
 
 # Saída do Playwright MCP
 .playwright-mcp/
+capturas/

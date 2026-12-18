@@ -416,3 +416,457 @@ html.menu-aberto { overflow: hidden; }
 .sprite { position: absolute; }
 .mt-5 { margin-top: var(--e-5); }
 .mt-6 { margin-top: var(--e-6); }
+
+/* Ícones de seção, tecnologias e instituições */
+.titulo-secao.com-icone, .subtitulo.com-icone { display: flex; align-items: center; gap: 0.35em; }
+.titulo-secao.com-icone .icone { width: 0.72em; height: 0.72em; stroke-width: 2; color: var(--cor-link); }
+.subtitulo.com-icone .icone { width: 1.1em; height: 1.1em; color: var(--cor-link); }
+.leituras dt { display: flex; align-items: center; gap: 6px; }
+.leituras dt .icone { width: 16px; height: 16px; color: var(--cor-link); }
+.tec { display: inline-flex; align-items: center; gap: 6px; }
+.lista-tec .tec:not(:has(svg)) { white-space: normal; }
+.tec .icone-marca { width: 1em; height: 1em; }
+.lista-tec { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.habilidades dd .tec + .tec { margin-left: 0; }
+.instituicao { display: inline-flex; align-items: center; gap: 6px; }
+.instituicao .icone { width: 16px; height: 16px; }
+.instituicao img { width: 20px; height: 20px; object-fit: contain; }
+.periodo .icone { display: inline-block; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; color: var(--cor-ponto); }
+.com-icone-inline { display: inline-flex; align-items: center; gap: 6px; }
+.com-icone-inline .icone { width: 16px; height: 16px; }
+
+/* Formação e cursos numa lista só: o tipo aparece como rótulo */
+.lista-formacao .nivel { display: block; font: var(--fs-leitura)/1.6 var(--fonte-mono); color: var(--cor-link); }
+.lista-formacao strong { display: block; font-weight: 600; font-size: 1.0625rem; }
+.lista-formacao .curso-livre .nivel { color: var(--cor-apoio); }
+
+/* Trajetória em montanhas (comportamento da referência) */
+.trajetoria-topo { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--e-4); flex-wrap: wrap; }
+.trajetoria-antes { margin: 0; font-size: 0.875rem; font-weight: 300; color: var(--cor-apoio); }
+.trajetoria-titulo { margin: 0; font-family: var(--fonte-texto); font-size: 1.5rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.trajetoria-copia { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--cor-apoio); }
+.trajetoria-cv { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--cor-apoio); border-radius: 6px; background: var(--cor-superficie); color: var(--cor-apoio); text-decoration: none; }
+.trajetoria-cv:hover { color: var(--cor-texto); }
+.trajetoria-cv .icone { width: 16px; height: 16px; }
+.so-celular { display: none; }
+
+.trajetoria-rolagem { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; margin-top: var(--e-4); padding-inline: 0 110px; }
+.trajetoria-palco { position: relative; min-width: 900px; padding-top: 300px;
+  border-inline: 1px solid transparent; border-image: linear-gradient(to bottom, transparent, transparent, transparent, var(--cor-linha)) 1; }
+.trajetoria-palco::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(to right, var(--cor-linha), transparent, transparent, var(--cor-linha)); }
+.cordilheira { display: block; width: 100%; height: auto; }
+.m-silhueta path { fill: var(--cor-fundo); }
+.m-linhas path { --tinta: #909092; fill: var(--tinta); fill-opacity: 0.85; stroke: var(--tinta); stroke-width: 0.4; stroke-dasharray: 1; stroke-dashoffset: 0; }
+:root[data-tema="escuro"] .m-linhas path { --tinta: var(--cor-apoio); }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .m-linhas path { --tinta: var(--cor-apoio); } }
+@media (prefers-reduced-motion: no-preference) {
+  .m-linhas path { animation: m-traco 4s ease-in-out both, m-preenche 2s 1s both; }
+  .m-silhueta path { animation: m-preenche-s 2s 1s both; }
+  .montado .pico-cartao, .montado .pico-haste { animation: m-surge 0.5s 1.5s both; }
+}
+@keyframes m-traco { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes m-preenche { from { fill-opacity: 0; } to { fill-opacity: 0.85; } }
+@keyframes m-preenche-s { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes m-surge { from { opacity: 0; } }
+
+/* Sem JavaScript: lista simples acima das montanhas */
+.trajetoria-picos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.trajetoria-palco:not(.montado) { padding-top: 0; }
+.trajetoria-palco:not(.montado) .trajetoria-picos { margin-bottom: var(--e-4); }
+
+/* Com JavaScript: cada cartão preso ao seu pico */
+.montado .trajetoria-picos { position: absolute; inset: 0; display: block; pointer-events: none; }
+/* Sem transform no pico: assim as hastes de todos os picos ficam atrás de todos os cartões */
+.montado .pico { position: absolute; left: calc(var(--x) * 1%); bottom: calc((100% - 300px) * (100 - var(--y)) / 100); width: 0; display: flex; flex-direction: column; align-items: center; }
+.pico-cartao {
+  position: relative; z-index: 2; pointer-events: auto; display: grid; align-content: center; gap: 4px; min-height: 46px; padding: 8px 12px; white-space: nowrap; text-align: left; font: inherit; cursor: pointer;
+  color: var(--cor-texto); background: var(--cor-superficie); border: 0; border-radius: 4px;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  transition: opacity 0.45s cubic-bezier(0.34, 1.3, 0.64, 1), transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.pico-cartao:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+.pico-linha { display: flex; align-items: center; gap: 16px; }
+.pico-linha img, .pico-linha .icone { width: 20px; height: 20px; border-radius: 6px; flex: none; object-fit: contain; }
+.pico-texto { display: grid; }
+.pico-titulo { font-size: 0.875rem; font-weight: 700; }
+.pico-descricao, .pico-data { font-size: 0.875rem; font-weight: 500; color: var(--cor-apoio); }
+.pico-data { justify-self: start; padding-left: 36px; }
+.pico-haste { position: relative; z-index: 1; flex: none; width: 2px; height: var(--haste, 30px); background: #c0c0c082; transition: height 0.45s cubic-bezier(0.34, 1.3, 0.64, 1), background-color 0.3s; }
+
+/* Estado de repouso e estado ativo */
+/* O cartão fica opaco (esconde as hastes atrás dele); só o conteúdo esmaece */
+.montado .pico-cartao[aria-pressed="false"] { transform: translateY(-40px); box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.12); }
+.montado .pico-cartao[aria-pressed="false"] > * { opacity: 0.5; transition: opacity 0.3s; }
+.montado .pico-cartao[aria-pressed="false"]:is(:hover, :focus-visible) > * { opacity: 0.85; }
+.montado .pico-cartao[aria-pressed="true"] { z-index: 3; }
+.montado .pico-cartao[aria-pressed="false"] :is(.pico-descricao, .pico-data) { display: none; }
+.montado .pico:has([aria-pressed="false"]) .pico-haste { transform: translateY(-40px); margin-bottom: -40px; }
+.montado .pico:has([aria-pressed="true"]) .pico-haste { height: 200px; background: #f97316; }
+.montado .pico:has([aria-pressed="true"]) .pico-haste { height: max(200px, calc(var(--haste) + 90px)); }
+
+@media (max-width: 767px) {
+  .so-celular { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pico-cartao, .pico-haste { transition: none; }
+}
+@media (min-width: 1000px) { .trajetoria-rolagem { padding-inline: 0; overflow: visible; } }
+
+/* Trilha em texto, abaixo das montanhas */
+.trilha-corpo { position: relative; }
+.trilha { margin-top: var(--e-4); }
+.trilha-lista { list-style: none; margin: 0; padding: 0 0 var(--e-4); position: relative; }
+/* A linha da trilha: tracejado de mapa que se desenha ao abrir */
+.trilha-lista::before {
+  content: ""; position: absolute; left: 27px; top: 38px; bottom: 38px; width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--cor-linha) 0 6px, transparent 6px 12px);
+  transform-origin: top;
+}
+/* Percurso laranja: do topo até o marco ativo, com o tracejado "subindo" como passos */
+.trilha-percurso {
+  position: absolute; left: 27px; top: 38px; width: 2px; height: var(--percurso, 0px); z-index: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, #f97316 0 6px, transparent 6px 12px);
+  transition: height 0.7s cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+.trilha-item {
+  position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto;
+  column-gap: var(--e-4); align-items: center; padding: 16px 0 16px 6px; z-index: 1; border-bottom: 1px solid var(--cor-linha);
+}
+.trilha-item:last-child { border-bottom: 0; }
+.trilha-logo { position: relative; z-index: 2; flex: none; width: 44px; height: 44px; padding: 0; border: 0; cursor: pointer; display: grid; place-items: center; border-radius: 12px; background: var(--cor-fundo); transition: box-shadow 0.35s, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.trilha-logo img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; }
+.trilha-logo .icone { width: 26px; height: 26px; color: var(--cor-apoio); }
+.trilha-instituicao { font-size: 0.875rem; color: var(--cor-apoio); line-height: 1.35; }
+.trilha-texto { min-width: 0; }
+.trilha-texto p { margin: 0; }
+.trilha-tipo { font: 0.75rem/1.6 var(--fonte-mono); color: var(--cor-link); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.trilha-item:not(.principal) .trilha-tipo { color: var(--cor-apoio); }
+.trilha-ano { color: var(--cor-apoio); }
+.trilha-titulo { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: var(--cor-texto); }
+.trilha-item:not(.principal) .trilha-titulo { font-weight: 500; font-size: 1rem; }
+.trilha-extra { font-size: 0.875rem; color: var(--cor-apoio); margin-top: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .trilha.aberta .trilha-item.extra { animation: trilha-entra 0.35s both; }
+  .trilha.aberta .trilha-item.extra:nth-child(2) { animation-delay: 0.04s; }
+  .trilha.aberta .trilha-item.extra:nth-child(3) { animation-delay: 0.08s; }
+  .trilha.aberta .trilha-item.extra:nth-child(4) { animation-delay: 0.12s; }
+  .trilha.aberta .trilha-item.extra:nth-child(5) { animation-delay: 0.16s; }
+  .trilha.aberta .trilha-item.extra:nth-child(6) { animation-delay: 0.2s; }
+  .trilha.aberta .trilha-item.extra:nth-child(7) { animation-delay: 0.24s; }
+}
+@keyframes trilha-entra { from { opacity: 0; transform: translateY(6px); } }
+@media (max-width: 767px) {
+  .trilha-item { column-gap: 12px; }
+}
+
+/* No tema escuro os logos ganham fundo branco para manter contraste; no claro ficam direto na página */
+:root[data-tema="escuro"] .trilha-logo { background: #fff; border-radius: 10px; }
+:root[data-tema="escuro"] .trilha-logo img { width: 34px; height: 34px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .trilha-logo { background: #fff; border-radius: 10px; }
+  :root:not([data-tema="claro"]) .trilha-logo img { width: 34px; height: 34px; }
+}
+
+/* Os logos são os pontos da trilha. O ativo ganha um anel laranja. */
+.trilha-item.ativo .trilha-logo { box-shadow: 0 0 0 3px var(--cor-fundo), 0 0 0 5px #f97316; transform: scale(1.06); }
+@media (prefers-reduced-motion: no-preference) {
+  .trilha .trilha-lista::before { animation: trilha-desenha 0.9s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .trilha .trilha-percurso { animation: trilha-passos 1.4s linear infinite; }
+  .trilha.aberta .extra .trilha-logo { animation: no-surge 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .trilha.aberta .trilha-item.extra:nth-child(2) .trilha-logo { animation-delay: 0.1s; }
+  .trilha.aberta .trilha-item.extra:nth-child(3) .trilha-logo { animation-delay: 0.2s; }
+  .trilha.aberta .trilha-item.extra:nth-child(4) .trilha-logo { animation-delay: 0.3s; }
+  .trilha.aberta .trilha-item.extra:nth-child(5) .trilha-logo { animation-delay: 0.4s; }
+  .trilha.aberta .trilha-item.extra:nth-child(6) .trilha-logo { animation-delay: 0.5s; }
+  .trilha.aberta .trilha-item.extra:nth-child(7) .trilha-logo { animation-delay: 0.6s; }
+  /* Quando o percurso chega, o anel se expande e some, como um sinal */
+  .trilha-item.ativo.chegou .trilha-logo::after {
+    content: ""; position: absolute; inset: -5px; border-radius: 15px; border: 2px solid #f97316;
+    animation: no-sinal 1s cubic-bezier(0.2, 0.7, 0.3, 1) 0.5s both; pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .trilha-percurso, .trilha-logo { transition: none; } }
+@keyframes trilha-desenha { from { transform: scaleY(0); } }
+@keyframes trilha-passos { from { background-position: 0 12px; } to { background-position: 0 0; } }
+@keyframes no-surge { from { transform: scale(0.4); opacity: 0; } }
+@keyframes no-sinal { from { transform: scale(1); opacity: 1; } to { transform: scale(1.45); opacity: 0; } }
+
+.trilha-logo:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 4px; }
+.trilha-logo:hover { transform: scale(1.08); }
+/* Botão de certificado */
+.trilha-cert {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--cor-linha); background: transparent; color: var(--cor-texto); font: inherit; font-size: 0.875rem; cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+.trilha-cert .icone { width: 18px; height: 18px; }
+.trilha-cert .icone:last-child:not(:first-child) { width: 14px; height: 14px; color: var(--cor-apoio); }
+.trilha-cert:hover { border-color: #f97316; color: #f97316; }
+.trilha-cert:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+@media (max-width: 767px) {
+  .trilha-cert span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .trilha-cert { width: 44px; padding: 0; justify-content: center; }
+  .trilha-cert .icone:last-child:not(:first-child) { display: none; }
+}
+
+/* Visualizador de certificado */
+.cert-visor { width: min(960px, 100vw - 32px); height: min(86vh, 900px); padding: 0; border: 0; border-radius: 14px; background: var(--cor-superficie); color: var(--cor-texto); box-shadow: 0 30px 80px rgb(0 0 0 / 0.35); overflow: hidden; }
+.cert-visor[open] { display: grid; grid-template-rows: auto 1fr; }
+.cert-visor::backdrop { background: rgb(10 12 18 / 0.7); backdrop-filter: blur(4px); }
+.cert-topo { display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 18px; border-bottom: 1px solid var(--cor-linha); }
+.cert-titulo { margin: 0; flex: 1 1 auto; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cert-acao, .cert-fechar { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 12px; border-radius: 8px; border: 1px solid var(--cor-linha); background: transparent; color: var(--cor-texto); font: inherit; font-size: 0.875rem; text-decoration: none; cursor: pointer; }
+.cert-acao .icone, .cert-fechar .icone { width: 18px; height: 18px; }
+.cert-fechar { padding: 0; }
+.cert-corpo { min-height: 0; display: grid; place-items: center; background: var(--cor-fundo); overflow: auto; }
+.cert-corpo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.cert-corpo iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+.cert-aviso { display: grid; justify-items: center; gap: 14px; max-width: 32ch; text-align: center; padding: 24px; }
+.cert-aviso > .icone { width: 40px; height: 40px; color: #f97316; }
+@media (max-width: 767px) {
+  .cert-visor { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border-radius: 0; }
+  .cert-topo { gap: 6px; padding: 8px 8px 8px 14px; }
+  .cert-titulo { font-size: 0.9375rem; }
+  .cert-acao span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cert-acao { padding: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cert-visor[open] { animation: visor-abre 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .cert-visor[open]::backdrop { animation: visor-fundo 0.3s ease; }
+}
+@keyframes visor-abre { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes visor-fundo { from { opacity: 0; } }
+
+/* Montanhas intuitivas: o sinal varre os picos da esquerda para a direita */
+.pico-cartao::after { content: ""; position: absolute; inset: -3px; border-radius: 7px; border: 2px solid #f97316; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .sondar .pico-cartao[aria-pressed="false"]::after { animation: sonar 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) calc(var(--o, 0) * 0.18s) 2; }
+  .sondar .pico:has([aria-pressed="false"]) .pico-haste { animation: haste-sonar 1.1s ease calc(var(--o, 0) * 0.18s) 2; }
+}
+@keyframes sonar { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.18); } }
+@keyframes haste-sonar { 40% { background: #f97316; } }
+/* Passar o mouse num pico antecipa a haste laranja, tracejada */
+.montado .pico:has([aria-pressed="false"]:hover) .pico-haste { background: repeating-linear-gradient(to bottom, #f97316 0 5px, transparent 5px 10px); }
+.montado .pico-cartao[aria-pressed="false"]:hover { transform: translateY(-46px); }
+
+/* Dica abaixo das montanhas: some depois do primeiro toque */
+.trajetoria-dica { display: flex; align-items: center; justify-content: center; gap: 10px; margin: var(--e-3) 0 0; color: var(--cor-apoio); font-size: var(--fs-pequeno); transition: opacity 0.5s, transform 0.5s; }
+.trajetoria-dica .dica-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .trajetoria-dica .dica-toque { display: none; } .trajetoria-dica .dica-mouse { display: inline; } }
+.dica-pulso { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #f97316; }
+.dica-pulso::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #f97316; }
+@media (prefers-reduced-motion: no-preference) { .dica-pulso::after { animation: dica-pulsa 1.6s ease-out infinite; } }
+@keyframes dica-pulsa { from { transform: scale(1); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+.explorado .trajetoria-dica { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+
+/* Trilha fechada: uma pilha com os logos mostra o que tem dentro; ao passar o mouse ela se abre em leque */
+.trilha-pilha { display: inline-flex; margin-left: auto; padding-left: 8px; }
+.trilha-pilha img { width: 28px; height: 28px; object-fit: contain; border-radius: 8px; background: var(--cor-fundo); box-shadow: 0 0 0 2px var(--cor-fundo); margin-left: -10px; transition: margin 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+:root[data-tema="escuro"] .trilha-pilha img { background: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .trilha-pilha img { background: #fff; } }
+/* Cursos livres recolhidos; o botão "Mais" fica no centro, sobre a trilha */
+.trilha.recolhivel:not(.aberta) .trilha-item.extra { display: none; }
+.trilha-mais {
+  position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; margin: var(--e-2) auto 0; min-height: 44px; padding: 6px 8px 6px 6px;
+  border: 1px solid var(--cor-linha); border-radius: 999px; background: var(--cor-fundo); color: var(--cor-texto); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.3s;
+}
+.trilha:not(.recolhivel) .trilha-mais { display: none; }
+.trilha-mais:hover { border-color: var(--cor-botao); box-shadow: 0 6px 18px -8px var(--cor-botao); }
+.trilha-mais:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 3px; }
+.mais-sinal { position: relative; width: 30px; height: 30px; border-radius: 50%; background: var(--cor-botao); flex: none; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.mais-sinal::before, .mais-sinal::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; background: var(--cor-sobre-botao); border-radius: 2px; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.mais-sinal::after { transform: rotate(90deg); }
+.aberta .mais-sinal { transform: rotate(180deg); }
+.aberta .mais-sinal::after { transform: rotate(0deg); }
+.menos-texto, .aberta .mais-texto, .aberta .trilha-mais .trilha-pilha { display: none; }
+.aberta .menos-texto { display: inline; padding-right: 8px; }
+.trilha-mais .trilha-pilha { margin-left: 0; padding-left: 10px; }
+.trilha-mais .trilha-pilha img { width: 24px; height: 24px; }
+.trilha-mais:hover .trilha-pilha img { margin-left: 2px; }
+.trilha-mais:hover .trilha-pilha img:nth-child(odd) { transform: translateY(-3px) rotate(-4deg); }
+.trilha-mais:hover .trilha-pilha img:nth-child(even) { transform: translateY(2px) rotate(4deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .trilha.recolhivel:not(.aberta) .mais-sinal { animation: mais-chama 2.4s ease-in-out 3s 3; }
+}
+@keyframes mais-chama { 0%, 70%, 100% { box-shadow: 0 0 0 0 var(--cor-selecao); } 85% { box-shadow: 0 0 0 8px transparent; } }
+
+/* Habilidades em quadrados, com a animação de cada logo */
+/* 10 quadrados em 2 linhas de 5, em qualquer tela */
+.hab-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; max-width: 620px; padding-top: 44px; }
+@media (max-width: 520px) { .hab-grade { gap: 8px; } }
+.hab { position: relative; --cor: var(--cor-texto); }
+.hab-python { --cor: #3776AB; } .hab-javascript { --cor: #F7DF1E; } .hab-java { --cor: #E76F00; } .hab-ia { --cor: #7C3AED; }
+.hab-agentes { --cor: #0E7490; } .hab-automacao { --cor: #3558D6; } .hab-dados { --cor: #16A34A; } .hab-mysql { --cor: #4479A1; }
+.hab-git { --cor: #F05032; } .hab-github { --cor: var(--cor-texto); } .hab-leetcode { --cor: #FFA116; }
+:root[data-tema="escuro"] .hab-ia { --cor: #A78BFA; } :root[data-tema="escuro"] .hab-agentes { --cor: #22D3EE; } :root[data-tema="escuro"] .hab-automacao { --cor: #7B96F0; } :root[data-tema="escuro"] .hab-mysql { --cor: #6FA3CC; }
+.hab-quadro {
+  display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px; background: var(--cor-superficie); border: 1px solid var(--cor-linha);
+  color: var(--cor); cursor: default; outline: none; text-decoration: none;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s, box-shadow 0.3s;
+}
+a.hab-quadro { cursor: pointer; }
+.hab-quadro:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 3px; }
+.hab-svg { width: 72%; height: 72%; overflow: visible; fill: currentColor; }
+.hab-traco, .hab-ramo, .hab-ok { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hab-no, .hab-agente, .hab-faisca, .hab-barra { fill: currentColor; }
+.hab-agente { fill: #f97316; opacity: 0; }
+.hab-faisca, .hab-ramo, .hab-ok, .hab-cursor { opacity: 0; }
+.hab-ramo { stroke: #F05032; stroke-dasharray: 60; stroke-dashoffset: 60; }
+.hab-ok { stroke: #16A34A; stroke-width: 3; stroke-dasharray: 20; stroke-dashoffset: 20; }
+.hab-duke { transform-box: fill-box; transform-origin: 50% 100%; }
+.hab-eng, .hab-gira, .hab-salto, .hab-acena, .hab-resolve, .hab-barra { transform-box: fill-box; transform-origin: center; }
+.hab-barra { transform-origin: bottom; }
+/* Ao passar o mouse, focar ou tocar, o nome sobe num cartão igual aos das montanhas */
+.hab::after {
+  content: attr(data-nome); position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 10px; z-index: 5;
+  background: var(--cor-superficie); color: var(--cor-texto); border-top: 3px solid var(--cor);
+  font-size: 0.875rem; font-weight: 700; padding: 8px 12px; border-radius: 4px; white-space: nowrap;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.12), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s, translate 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.hab:has(.hab-quadro:is(:hover, :focus-visible, .toca))::after { opacity: 1; translate: -50% 0; }
+/* Nos cantos da grade o cartão não sai da tela */
+.hab:nth-child(5n + 1)::after { left: 0; translate: 0 10px; }
+.hab:nth-child(5n + 1):has(.hab-quadro:is(:hover, :focus-visible, .toca))::after { translate: 0 0; }
+.hab:nth-child(5n)::after { left: auto; right: 0; translate: 0 10px; }
+.hab:nth-child(5n):has(.hab-quadro:is(:hover, :focus-visible, .toca))::after { translate: 0 0; }
+.hab-quadro:is(:hover, :focus-visible, .toca) { transform: translateY(-4px); border-color: var(--cor); box-shadow: 0 12px 24px -14px var(--cor); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada em sequência quando a grade aparece */
+  .hab-grade:not(.visivel) .hab { opacity: 0; }
+  .hab-grade.visivel .hab { animation: hab-entra 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .hab-grade.visivel .hab:nth-child(2) { animation-delay: 0.05s; } .hab-grade.visivel .hab:nth-child(3) { animation-delay: 0.1s; }
+  .hab-grade.visivel .hab:nth-child(4) { animation-delay: 0.15s; } .hab-grade.visivel .hab:nth-child(5) { animation-delay: 0.2s; }
+  .hab-grade.visivel .hab:nth-child(6) { animation-delay: 0.25s; } .hab-grade.visivel .hab:nth-child(7) { animation-delay: 0.3s; }
+  .hab-grade.visivel .hab:nth-child(8) { animation-delay: 0.35s; } .hab-grade.visivel .hab:nth-child(9) { animation-delay: 0.4s; }
+  .hab-grade.visivel .hab:nth-child(10) { animation-delay: 0.45s; } .hab-grade.visivel .hab:nth-child(11) { animation-delay: 0.5s; }
+
+  /* Cada um com a sua animação */
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-gira { animation: py-gira 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-cursor { animation: js-cursor 1s steps(2) 2; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-duke { animation: duke-acena 1s ease-in-out; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-faisca { animation: ia-faisca 0.9s ease-out both; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .f2 { animation-delay: 0.3s; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-agente { animation: agente-anda 1.2s cubic-bezier(0.65, 0, 0.35, 1); offset-path: path("M12 14 h10 v10 h14 v10"); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .e1 { animation: eng-gira 1.2s cubic-bezier(0.65, 0, 0.35, 1); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .e2 { animation: eng-gira-r 1.2s cubic-bezier(0.65, 0, 0.35, 1); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-barra { animation: barra-sobe 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .b2 { animation-delay: 0.12s; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .b3 { animation-delay: 0.24s; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-salto { animation: mysql-salta 0.9s cubic-bezier(0.34, 1.3, 0.64, 1); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-ramo { animation: git-ramo 1.1s ease-in-out; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-acena { animation: gh-acena 0.8s ease-in-out; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-resolve { animation: lc-resolve 0.6s ease; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-ok { animation: lc-ok 1.4s ease 0.35s; }
+}
+@keyframes hab-entra { from { opacity: 0; transform: translateY(10px) scale(0.9); } }
+@keyframes py-gira { to { transform: rotate(180deg); } }
+@keyframes js-cursor { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes duke-acena { 0% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-5px) rotate(0); } 40% { transform: translateY(0) rotate(-12deg); } 60% { transform: rotate(10deg); } 80% { transform: rotate(-6deg); } 100% { transform: rotate(0); } }
+@keyframes ia-faisca { 0% { opacity: 0; transform: scale(0.2) rotate(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2) rotate(90deg); } }
+@keyframes agente-anda { 0% { offset-distance: 0%; opacity: 1; } 90% { offset-distance: 100%; opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes eng-gira { to { transform: rotate(90deg); } }
+@keyframes eng-gira-r { to { transform: rotate(-120deg); } }
+@keyframes barra-sobe { from { transform: scaleY(0.1); } }
+@keyframes mysql-salta { 0% { transform: translate(0, 0) rotate(0); } 45% { transform: translate(2px, -7px) rotate(-12deg); } 100% { transform: translate(0, 0) rotate(0); } }
+@keyframes git-ramo { 0% { opacity: 1; stroke-dashoffset: 60; } 70% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+@keyframes gh-acena { 25% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
+@keyframes lc-resolve { 50% { transform: scale(0.85); } }
+@keyframes lc-ok { 0% { opacity: 1; stroke-dashoffset: 20; } 40% { opacity: 1; stroke-dashoffset: 0; } 80% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: 0; } }
+
+/* Carreira: linha do tempo com uma faixa por empresa */
+.carreira { position: relative; --cur: 0; --padrao: var(--cor-botao); --keiji: light-dark(#C3002F, #FF6B81); }
+.car-regua, .car-pista { position: relative; margin-left: var(--car-rotulo); }
+.carreira { --car-rotulo: 230px; }
+.car-regua { height: 34px; border-bottom: 1px solid var(--cor-linha); }
+.car-tique { position: absolute; left: calc(var(--x) * 1%); bottom: 0; width: 1px; height: 6px; background: var(--cor-linha); }
+.car-tique.marco { height: 12px; background: var(--cor-apoio); }
+.car-tique b { position: absolute; bottom: 16px; left: 0; translate: -50% 0; font: 500 0.75rem/1 var(--fonte-mono); color: var(--cor-apoio); white-space: nowrap; }
+.car-tique.hoje b { color: var(--cor-botao); font-weight: 700; }
+.car-faixas { list-style: none; margin: 0; padding: 0; }
+.car-faixa { position: relative; display: block; padding: 70px 0 18px; border-bottom: 1px dashed var(--cor-linha); }
+.car-empresa { position: absolute; left: 0; bottom: 14px; width: calc(var(--car-rotulo) - 20px); margin: 0; display: flex; align-items: center; gap: 10px; font-size: 0.875rem; font-weight: 600; color: var(--cor-apoio); }
+.car-empresa img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; flex: none; }
+:root[data-tema="escuro"] .car-empresa img { background: #fff; padding: 2px; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .car-empresa img { background: #fff; padding: 2px; } }
+.car-pista { list-style: none; padding: 0; height: 14px; }
+.car-cargo { position: absolute; left: calc(var(--ini) * 1%); width: calc((var(--fim) - var(--ini)) * 1%); top: 0; height: 14px; outline: none; }
+.car-barra { position: absolute; inset: 0; border-radius: 999px; background: var(--padrao); overflow: hidden; transform-origin: left; transition: filter 0.3s, opacity 0.3s; }
+.car-cargo[data-empresa="keiji"] .car-barra { background: var(--keiji); }
+.car-cargo.atual .car-barra { border-radius: 999px 0 0 999px; background: linear-gradient(90deg, var(--padrao) 70%, color-mix(in srgb, var(--padrao) 40%, transparent)); }
+.car-brilho { position: absolute; inset: 0; }
+/* Cartão do cargo, no mesmo estilo dos cartões das montanhas */
+.car-cartao {
+  position: absolute; left: 0; bottom: calc(100% + 10px); display: grid; gap: 2px; padding: 8px 12px; white-space: nowrap;
+  background: var(--cor-superficie); border-radius: 4px; border-left: 3px solid var(--padrao); font-size: 0.875rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.3s;
+}
+.car-cargo[data-empresa="keiji"] .car-cartao { border-left-color: var(--keiji); }
+.car-cartao span { color: var(--cor-apoio); font-size: 0.8125rem; display: inline-flex; align-items: center; gap: 6px; }
+.car-vivo { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; position: relative; }
+.car-vivo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #16A34A; }
+/* Interação: o cargo em foco sobe, os outros apagam */
+.focando .car-cargo:not(:hover, :focus-visible) .car-cartao, .focando .car-cargo:not(:hover, :focus-visible) .car-barra { opacity: 0.35; }
+.car-cargo:is(:hover, :focus-visible) .car-cartao { transform: translateY(-6px); }
+.car-cargo:is(:hover, :focus-visible) .car-barra { filter: drop-shadow(0 4px 8px color-mix(in srgb, var(--padrao) 60%, transparent)); }
+.car-cargo:focus-visible .car-cartao { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+/* Cursor do tempo */
+.car-cursor { position: absolute; top: 34px; bottom: 0; left: calc(var(--car-rotulo) + (100% - var(--car-rotulo)) * var(--cur) / 100); width: 2px; background: var(--cor-botao); opacity: 0; pointer-events: none; }
+.car-ano { position: absolute; top: -30px; left: 0; translate: -50% 0; padding: 3px 7px; border-radius: 4px; background: var(--cor-botao); color: var(--cor-sobre-botao); font: 700 0.75rem/1 var(--fonte-mono); }
+.car-ano:empty { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .carreira:not(.tocando) .car-barra { transform: scaleX(0); }
+  .carreira:not(.tocando) .car-cartao { opacity: 0; transform: translateY(8px); }
+  .tocando .car-barra { animation: car-cresce var(--dur) linear var(--atraso) both; }
+  .tocando .car-cartao { animation: car-cartao 0.5s cubic-bezier(0.34, 1.3, 0.64, 1) var(--atraso) both; }
+  .tocando:not(.pronta) .car-cursor { opacity: 1; }
+  .pronta .car-cursor { opacity: 0; transition: opacity 0.5s; }
+  /* No cargo atual, um sinal corre pela barra e o ponto verde pulsa: ainda está acontecendo */
+  .pronta .car-cargo.atual .car-brilho { background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent); background-size: 30% 100%; background-repeat: no-repeat; animation: car-sinal 2.8s ease-in-out infinite; }
+  .car-vivo::after { animation: dica-pulsa 1.8s ease-out infinite; }
+}
+@keyframes car-cresce { from { transform: scaleX(0); } }
+@keyframes car-cartao { from { opacity: 0; transform: translateY(8px); } }
+@keyframes car-sinal { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+
+@media (max-width: 767px) {
+  .carreira { --car-rotulo: 0px; }
+  .car-faixa { padding-top: 40px; }
+  .car-empresa { position: static; width: auto; margin-bottom: 70px; }
+  .car-faixa:has(.car-cargo:nth-child(2)) .car-empresa { margin-bottom: 70px; }
+  .car-cartao { padding: 6px 8px; font-size: 0.8125rem; }
+  .car-cartao span { font-size: 0.75rem; }
+  /* O cartão que ficaria além da borda direita se alinha pela direita da barra */
+  .car-cargo.atual .car-cartao { left: auto; right: 0; }
+}
+.car-tique:first-child b { translate: 0 0; }
+.car-tique.hoje b { translate: -100% 0; }
+
+/* Sobretítulo e Fluxo (radares do Emanuel) */
+.sobretitulo { margin: 0 0 6px; font: 600 1rem/1 var(--fonte-mono); color: light-dark(#0E7490, #00CCDF); }
+.bloco > .sobretitulo + .titulo-secao { margin-top: 0; }
+.fluxo { margin: 0 0 var(--e-5); }
+.fluxo-palco svg { display: block; width: 100%; height: auto; overflow: visible; max-width: 900px; margin: 0 auto; }
+.fluxo.vertical .fluxo-palco svg { max-width: 360px; }
+.fluxo-legendas { display: grid; grid-template-columns: 1fr 1fr; max-width: 900px; margin: 4px auto 0; text-align: center; font-weight: 600; color: var(--cor-apoio); }
+.fluxo.vertical .fluxo-legendas { display: none; }
+.fluxo-legendas span { transition: color .3s, transform .4s cubic-bezier(.34,1.3,.64,1); }
+.fluxo[data-foco="a"] [data-legenda="a"], .fluxo[data-foco="b"] [data-legenda="b"] { color: var(--cor-botao); transform: translateY(-3px); }
+.fluxo-halo { opacity: 0; transition: opacity .3s; }
+.fluxo-ponto.ativo .fluxo-halo { opacity: .16; }
+.fluxo-ponto { cursor: pointer; }
+.fluxo-ponto:hover .fluxo-halo { opacity: .28; }
+@media (prefers-reduced-motion: no-preference) {
+  .fluxo:not(.entrou) .fluxo-radar { opacity: 0; }
+  .fluxo.entrou .fluxo-linha { animation: fluxo-onda .9s cubic-bezier(.21,.73,.2,1) calc(var(--k) * 30ms) backwards; transform-origin: 0 0; }
+  .fluxo.entrou .fluxo-b .fluxo-linha { animation-delay: calc(150ms + var(--k) * 30ms); }
+  .fluxo.entrou .fluxo-perfil { animation: fluxo-onda .9s cubic-bezier(.21,.73,.2,1) backwards; transform-origin: 0 0; }
+  .fluxo.entrou .fluxo-pontos { animation: fluxo-some .5s ease .6s backwards; }
+}
+@keyframes fluxo-onda { from { opacity: 0; transform: scale(.88) rotate(-7deg); } }
+@keyframes fluxo-some { from { opacity: 0; } }

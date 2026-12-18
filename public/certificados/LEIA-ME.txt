@@ -1,0 +1,5 @@
+Certificados dos cursos (PDF ou imagem), referenciados no campo `certificado` de
+src/content/perfil/formacao.yaml e cursos.yaml.
+
+Nunca coloque aqui o original com CPF, RG ou data de nascimento (regra 4 do CLAUDE.md).
+Use uma versão sem esses dados ou, de preferência, o link oficial de validação (tipo: link).

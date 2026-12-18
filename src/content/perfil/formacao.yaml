@@ -3,6 +3,7 @@
   ordem: 1
   curso: { pt: "Pós-graduação em IA e Automação", en: "Postgraduate specialization in AI and Automation" }
   instituicao: "Faculdade de Tecnologia Rocketseat"
+  logo: "rocketseat.png"
   detalhe: { pt: "360 h", en: "360 hours" }
   periodo: { pt: "2026", en: "2026" }
   resumo: { pt: "pós em IA e Automação (2026)", en: "postgraduate specialization in AI and Automation (2026)" }
@@ -10,12 +11,15 @@
   ordem: 2
   curso: { pt: "Pós-graduação em Big Data", en: "Postgraduate studies in Big Data" }
   instituicao: "Pós Descomplica"
+  logo: "descomplica.png"
   periodo: { pt: "2021 a 2022", en: "2021 to 2022" }
   resumo: { pt: "pós em Big Data (2021 a 2022)", en: "postgraduate studies in Big Data (2021 to 2022)" }
   nota: { pt: "[PENDENTE: certificado de conclusão]", en: "[PENDENTE: certificado de conclusão]" }
 - id: engenharia
   ordem: 3
+  nivel: graduacao
   curso: { pt: "Engenharia da Computação", en: "Bachelor's degree in Computer Engineering" }
   instituicao: "Centro Universitário Estácio de Ribeirão Preto"
+  logo: "estacio.svg"
   periodo: { pt: "2016 a 2021", en: "2016 to 2021" }
   resumo: { pt: "Engenharia da Computação (2021)", en: "Computer Engineering (2021)" }

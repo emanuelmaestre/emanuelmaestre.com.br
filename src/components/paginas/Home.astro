@@ -50,6 +50,7 @@ const destaques = lista.filter((p) => p.data.destaque).slice(0, 3);
 const formacaoTexto = formacao.map((f) => t(f.resumo, idioma)).join(", ");
 const formacaoFicha = formacaoTexto.charAt(0).toUpperCase() + formacaoTexto.slice(1);
 const idiomasFicha = idiomas.map((i) => `${t(i.nome, idioma)}: ${t(i.nivel, idioma)}`).join(". ");
+import Tecnologia from "../Tecnologia.astro";
 ---
 <Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="inicio" caminhos={ROTAS.inicio} jsonLd={[pessoa, site]}>
   <section class="abertura" aria-labelledby="nome">
@@ -66,11 +67,11 @@ const idiomasFicha = idiomas.map((i) => `${t(i.nome, idioma)}: ${t(i.nivel, idio
   <section class="bloco" aria-labelledby="t-resumo">
     <h2 class="titulo-secao" id="t-resumo">{tx("emResumo", idioma)}</h2>
     <dl class="leituras">
-      <div><dt>{T.formacao}</dt><dd><Txt texto={formacaoFicha} /></dd></div>
-      <div><dt>{T.areas}</dt><dd>{T.areasTexto}</dd></div>
-      <div><dt>{T.stack}</dt><dd>Python, JavaScript, Java, MySQL, Git</dd></div>
-      <div><dt>{T.base}</dt><dd>{tx("cidade", idioma)}</dd></div>
-      <div><dt>{T.idiomas}</dt><dd><Txt texto={idiomasFicha} /></dd></div>
+      <div><dt><Icone nome="formacao" />{T.formacao}</dt><dd><Txt texto={formacaoFicha} /></dd></div>
+      <div><dt><Icone nome="ia" />{T.areas}</dt><dd>{T.areasTexto}</dd></div>
+      <div><dt><Icone nome="codigo" />{T.stack}</dt><dd class="lista-tec">{["Python", "JavaScript", "Java", "MySQL", "Git"].map((n) => <Tecnologia nome={n} />)}</dd></div>
+      <div><dt><Icone nome="local" />{T.base}</dt><dd>{tx("cidade", idioma)}</dd></div>
+      <div><dt><Icone nome="idiomas" />{T.idiomas}</dt><dd><Txt texto={idiomasFicha} /></dd></div>
     </dl>
   </section>
 

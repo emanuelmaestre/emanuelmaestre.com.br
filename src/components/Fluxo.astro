@@ -1,0 +1,22 @@
+---
+// Fluxo: os dois radares desenhados pelo Emanuel no editor-fluxo.html, gerados ao vivo
+// com o mesmo algoritmo para poder animar e reagir. Os pontos são ilustrativos:
+// não representam nível de habilidade (LEIA-ME do pacote Fluxo).
+import { porIdioma } from "../i18n/textos";
+import type { Idioma } from "../i18n/rotas";
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const T = porIdioma({
+  pt: { a: "Desenvolvimento", b: "IA e dados", rotulo: "Ilustração em ondas de duas áreas: desenvolvimento, e IA e dados." },
+  en: { a: "Development", b: "AI and data", rotulo: "Wave illustration of two areas: development, and AI and data." },
+}, idioma);
+---
+<figure class="fluxo" data-fluxo data-a={T.a} data-b={T.b}>
+  <div class="fluxo-palco" data-fluxo-palco role="img" aria-label={T.rotulo}></div>
+  <figcaption class="fluxo-legendas" aria-hidden="true">
+    <span data-legenda="a">{T.a}</span><span data-legenda="b">{T.b}</span>
+  </figcaption>
+</figure>
+<script>
+  import "../scripts/fluxo";
+</script>

@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Contato from "../Contato.astro";
 import Perfis from "../Perfis.astro";
+import Icone from "../Icone.astro";
 import { porIdioma, tx } from "../../i18n/textos";
 import { ROTAS, type Idioma } from "../../i18n/rotas";
 
@@ -29,7 +30,7 @@ const T = porIdioma(
     <section class="contato-outros" aria-labelledby="t-outros">
       <h2 class="subtitulo" id="t-outros">{tx("tambemEstouAqui", idioma)}</h2>
       <Perfis idioma={idioma} comEmail={false} />
-      <p class="leitura">{tx("cidade", idioma)}</p>
+      <p class="leitura com-icone-inline"><Icone nome="local" />{tx("cidade", idioma)}</p>
     </section>
   </div>
 </Base>

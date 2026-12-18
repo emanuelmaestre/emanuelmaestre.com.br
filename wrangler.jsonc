@@ -1,0 +1,11 @@
+{
+  // Site estático na Cloudflare (Workers com assets). O build gera dist/ com as páginas e os PDFs.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "emanuelmaestre-com-br",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

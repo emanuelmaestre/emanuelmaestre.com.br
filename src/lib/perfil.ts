@@ -4,9 +4,9 @@ import type { Idioma } from "../i18n/rotas";
 type ComOrdem = "formacao" | "experiencia" | "cursos" | "certificados" | "idiomas" | "habilidades";
 
 /** Itens de uma seção do perfil, na ordem definida no YAML. */
-export async function secao<C extends ComOrdem>(nome: C): Promise<CollectionEntry<C>["data"][]> {
+export async function secao<C extends ComOrdem>(nome: C): Promise<(CollectionEntry<C>["data"] & { id: string })[]> {
   const itens = await getCollection(nome);
-  return itens.map((i) => i.data).sort((a, b) => a.ordem - b.ordem);
+  return itens.map((i) => ({ ...i.data, id: i.id })).sort((a, b) => a.ordem - b.ordem);
 }
 
 /** Projetos publicados num idioma, na ordem definida. O slug é o nome do arquivo. */

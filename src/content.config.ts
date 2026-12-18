@@ -5,18 +5,29 @@ import { z } from "astro/zod";
 // Texto nas duas línguas
 const bi = z.object({ pt: z.string(), en: z.string() });
 
+// Certificado de um curso: link de validação, PDF ou imagem.
+// PDF e imagem ficam em public/certificados/ e nunca são o original com CPF, RG ou data de nascimento.
+const certificado = z.object({
+  tipo: z.enum(["link", "pdf", "imagem"]),
+  url: z.string(),
+});
+
 // Seus dados: um arquivo por seção em src/content/perfil/. Fonte única para Home, Sobre, Currículo e PDF.
 const formacao = defineCollection({
   loader: file("src/content/perfil/formacao.yaml"),
   schema: z.object({
     ordem: z.number(),
     curso: bi,
+    nivel: z.enum(["graduacao", "pos"]).default("pos"),
     instituicao: z.string(),
+    // Arquivo SVG oficial em public/logos/, quando houver
+    logo: z.string().optional(),
     detalhe: bi.optional(),
     periodo: bi,
     resumo: bi,
     nota: bi.optional(),
     atual: z.boolean().default(false),
+    certificado: certificado.optional(),
   }),
 });
 
@@ -26,6 +37,7 @@ const experiencia = defineCollection({
     ordem: z.number(),
     cargo: bi,
     empresa: z.string(),
+    logo: z.string().optional(),
     periodo: bi,
     atual: z.boolean().default(false),
   }),
@@ -37,7 +49,9 @@ const cursos = defineCollection({
     ordem: z.number(),
     nome: bi,
     instituicao: z.string(),
+    logo: z.string().optional(),
     periodo: bi,
+    certificado: certificado.optional(),
   }),
 });
 

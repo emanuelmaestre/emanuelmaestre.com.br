@@ -21,6 +21,7 @@ const rotuloDestino = {
   pt: d.links.site ? "Ver o site" : "Ver o código",
   en: d.links.site ? "See the site" : "See the code",
 };
+import Tecnologia from "./Tecnologia.astro";
 ---
 <article class="projeto">
   <svg class="projeto-onda" viewBox="0 0 246 40" aria-hidden="true">
@@ -44,7 +45,7 @@ const rotuloDestino = {
       }
     </Titulo>
     <p>{d.resumo}</p>
-    <p class="leitura">{d.tecnologias.slice(0, 5).join(", ")}</p>
+    <p class="leitura lista-tec">{d.tecnologias.slice(0, 5).map((n) => <Tecnologia nome={n} />)}</p>
     {destino && <p class="projeto-destino" aria-hidden="true">{rotuloDestino[idioma]}<Icone nome="externo" /></p>}
   </div>
 </article>

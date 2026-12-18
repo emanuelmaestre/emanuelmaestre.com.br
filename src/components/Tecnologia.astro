@@ -1,0 +1,9 @@
+---
+// Nome de tecnologia com o logo ao lado, quando houver logo.
+import Icone from "./Icone.astro";
+import { logoDe } from "../lib/tecnologias";
+interface Props { nome: string }
+const { nome } = Astro.props;
+const logo = logoDe(nome);
+---
+<span class="tec">{logo && <Icone nome={logo} marca />}{nome}</span>

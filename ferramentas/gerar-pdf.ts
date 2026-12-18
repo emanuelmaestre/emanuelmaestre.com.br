@@ -24,7 +24,23 @@ if (!telefone) {
 
 const { url, fechar } = await servir(DIST);
 // No CI usa o Chromium do Playwright; no Windows local, o Edge já instalado.
-const navegador = await chromium.launch(process.env.CI ? {} : { channel: "msedge" });
+// Local usa o Edge do Windows. No CI e no build da Cloudflare usa o Chromium do Playwright,
+// instalado na hora se ainda não existir.
+const abrir = () => chromium.launch(process.env.CI || process.platform !== "win32" ? {} : { channel: "msedge" });
+let navegador;
+try {
+  navegador = await abrir();
+} catch {
+  const { execSync } = await import("node:child_process");
+  try {
+    execSync("pnpm exec playwright install chromium", { stdio: "inherit" });
+    navegador = await abrir();
+  } catch (erro) {
+    if (process.env.SITE_PRODUCAO === "1") throw erro;
+    console.warn("Aviso: sem navegador para gerar os PDFs do currículo neste build.");
+    process.exit(0);
+  }
+}
 try {
   const pagina = await navegador.newPage({ colorScheme: "light" });
   for (const pdf of PDFS) {

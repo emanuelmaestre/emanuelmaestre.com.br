@@ -1,0 +1,92 @@
+---
+// Habilidades em quadrados: logo oficial (Simple Icons, já no sprite) ou ícone próprio,
+// cada um com uma animação ligada ao que a tecnologia é. Só itens de src/content/perfil/habilidades.yaml.
+import { porIdioma } from "../i18n/textos";
+import type { Idioma } from "../i18n/rotas";
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const N = porIdioma({
+  pt: { ia: "IA generativa", agentes: "Agentes de IA", automacao: "Automação de processos", dados: "Análise de dados e BI", git: "Git", github: "GitHub", leetcode: "Prática no LeetCode", aba: "abre em nova aba" },
+  en: { ia: "Generative AI", agentes: "AI agents", automacao: "Process automation", dados: "Data analysis and BI", git: "Git", github: "GitHub", leetcode: "Practice on LeetCode", aba: "opens in a new tab" },
+}, idioma);
+const itens: { id: string; nome: string; cor: string; href?: string }[] = [
+  { id: "python", nome: "Python", cor: "#3776AB" },
+  { id: "javascript", nome: "JavaScript", cor: "#F7DF1E" },
+  { id: "java", nome: "Java", cor: "#E76F00" },
+  { id: "ia", nome: N.ia, cor: "#7C3AED" },
+  { id: "agentes", nome: N.agentes, cor: "#0E7490" },
+  { id: "automacao", nome: N.automacao, cor: "#3558D6" },
+  { id: "dados", nome: N.dados, cor: "#16A34A" },
+  { id: "mysql", nome: "MySQL", cor: "#4479A1" },
+  { id: "git", nome: N.git, cor: "#F05032" },
+  { id: "github", nome: N.github, cor: "var(--cor-texto)" },
+];
+---
+<ul class="hab-grade" data-hab>
+  {
+    itens.map((h) => {
+      const desenho = (
+        <svg class="hab-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          {h.id === "python" && <g class="hab-gira"><use href="#i-python" x="10" y="10" width="28" height="28" /></g>}
+          {h.id === "javascript" && (<>
+            <rect x="11" y="11" width="26" height="26" fill="#000" />
+            <use href="#i-javascript" x="10" y="10" width="28" height="28" />
+            <rect class="hab-cursor" x="33.5" y="27" width="2" height="8" fill="#000" />
+          </>)}
+          {h.id === "java" && <g class="hab-duke"><use href="#i-java" x="10" y="10" width="28" height="28" /></g>}
+          {h.id === "ia" && (<>
+            <path class="hab-traco" d="M24 10 l3.2 9.8 L37 24 l-9.8 3.2 L24 38 l-3.2 -10.8 L10 24 l10.8 -4.2 Z" />
+            <path class="hab-faisca f1" d="M36 10 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1z" />
+            <path class="hab-faisca f2" d="M12 34 l.8 2.2 2.2.8 -2.2.8 -.8 2.2 -.8 -2.2 -2.2 -.8 2.2 -.8z" />
+          </>)}
+          {h.id === "agentes" && (<>
+            <path class="hab-traco" d="M12 14 h10 v10 h14 v10" />
+            <circle class="hab-no" cx="12" cy="14" r="3.2" />
+            <circle class="hab-no" cx="36" cy="34" r="3.2" />
+            <circle class="hab-agente" cx="12" cy="14" r="2.4" />
+          </>)}
+          {h.id === "automacao" && (<>
+            <g class="hab-eng e1"><path class="hab-traco" d="M20 9v4M20 31v4M9 22h4M27 22h4M12.2 14.2l2.8 2.8M25 27l2.8 2.8M12.2 29.8l2.8-2.8M25 17l2.8-2.8" /><circle class="hab-traco" cx="20" cy="22" r="7" /></g>
+            <g class="hab-eng e2"><path class="hab-traco" d="M34 28v2.6M34 41.4V44M27.4 36H30M38 36h2.6" /><circle class="hab-traco" cx="34" cy="36" r="4.6" /></g>
+          </>)}
+          {h.id === "dados" && (<>
+            <path class="hab-traco" d="M10 38 h28" />
+            <rect class="hab-barra b1" x="13" y="26" width="5" height="12" rx="1" />
+            <rect class="hab-barra b2" x="21.5" y="19" width="5" height="19" rx="1" />
+            <rect class="hab-barra b3" x="30" y="11" width="5" height="27" rx="1" />
+          </>)}
+          {h.id === "mysql" && <g class="hab-salto"><use href="#i-mysql" x="10" y="10" width="28" height="28" /></g>}
+          {h.id === "git" && (<>
+            <use href="#i-git" x="10" y="10" width="28" height="28" />
+            <path class="hab-ramo" d="M8 42 q8 -10 16 0 q8 10 16 0" />
+          </>)}
+          {h.id === "github" && <g class="hab-acena"><use href="#i-github" x="10" y="10" width="28" height="28" /></g>}
+          {h.id === "leetcode" && (<>
+            <g class="hab-resolve"><use href="#i-leetcode" x="10" y="10" width="28" height="28" /></g>
+            <path class="hab-ok" d="M30 36 l3 3 6 -7" />
+          </>)}
+        </svg>
+      );
+      return (
+        <li class:list={["hab", `hab-${h.id}`]} data-nome={h.nome} data-area={["ia", "agentes", "automacao", "dados"].includes(h.id) ? "b" : "a"}>
+          {h.href ? (
+            <a class="hab-quadro" href={h.href} target="_blank" rel="noopener" aria-label={`${h.nome} (${N.aba})`}>{desenho}</a>
+          ) : (
+            <span class="hab-quadro" tabindex="0" role="img" aria-label={h.nome}>{desenho}</span>
+          )}
+        </li>
+      );
+    })
+  }
+</ul>
+<script>
+  // Toque no celular repete a animação; a grade entra em sequência quando aparece na tela
+  for (const grade of document.querySelectorAll<HTMLElement>("[data-hab]")) {
+    for (const q of grade.querySelectorAll<HTMLElement>(".hab-quadro")) {
+      q.addEventListener("pointerdown", () => { q.classList.remove("toca"); void q.offsetWidth; q.classList.add("toca"); });
+      q.addEventListener("animationend", () => q.classList.remove("toca"));
+    }
+    const obs = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { grade.classList.add("visivel"); obs.disconnect(); } }, { threshold: 0.3 });
+    obs.observe(grade);
+  }
+</script>
