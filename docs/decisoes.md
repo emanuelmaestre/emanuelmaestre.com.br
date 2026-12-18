@@ -4,6 +4,7 @@ Decisão nova entra no topo, com data e motivo.
 
 | Data | Decisão | Motivo |
 |---|---|---|
+| 18/12/2026 | DNS do domínio fica na Locaweb: registro A do domínio raiz para `216.198.79.1` e CNAME do `www` para o endereço que a Vercel indicou. Os três domínios foram verificados na Vercel, com certificado HTTPS emitido | Configurado por Emanuel no painel da Locaweb |
 | 18/12/2026 | Currículo em PDF com uma página A4 | Recrutador lê mais rápido, e todo o conteúdo coube com o estilo de impressão compacto |
 | 18/12/2026 | PDFs e testes locais com o Edge do Windows; Chromium do Playwright só no CI | Evita baixar outro navegador no computador do Emanuel |
 | 18/12/2026 | Frase "estou aberto a oportunidades no Brasil e no exterior" retirada do Sobre (PT e EN) | Pedido do Emanuel, como já tinha sido feito na Home |

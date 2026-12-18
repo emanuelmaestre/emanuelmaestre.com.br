@@ -39,5 +39,5 @@ Ficam de fora: bibliotecas de componentes prontos (21st, shadcn, Magic UI, Spect
 - Conectar o projeto à Vercel.
 - Criar a conta no Umami Cloud.
 - Cadastrar a variável `TELEFONE_CONTATO` na Vercel.
-- Configurar o DNS do domínio, inclusive o e-mail contato@.
+- DNS do site configurado em 18/12/2026 (Locaweb apontando para a Vercel). Falta o e-mail contato@: MX, SPF, DKIM e DMARC.
 - Instalar o Node.js 26, se ele quiser seguir a versão padrão da Vercel.
