@@ -693,7 +693,7 @@ html.menu-aberto { overflow: hidden; }
 
 /* Habilidades em quadrados, com a animação de cada logo */
 /* 10 quadrados em 2 linhas de 5, em qualquer tela */
-.hab-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; max-width: 620px; padding-top: 44px; }
+.hab-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; max-width: 620px; margin-inline: auto; padding-top: 44px; }
 @media (max-width: 520px) { .hab-grade { gap: 8px; } }
 .hab { position: relative; --cor: var(--cor-texto); }
 .hab-python { --cor: #3776AB; } .hab-javascript { --cor: #F7DF1E; } .hab-java { --cor: #E76F00; } .hab-ia { --cor: #7C3AED; }
@@ -849,7 +849,7 @@ a.hab-quadro { cursor: pointer; }
 
 /* Sobretítulo e Fluxo (radares do Emanuel) */
 .sobretitulo { margin: 0 0 6px; font: 600 1rem/1 var(--fonte-mono); color: light-dark(#0E7490, #00CCDF); }
-.bloco > .sobretitulo + .titulo-secao { margin-top: 0; }
+.sobretitulo + .titulo-secao { margin-top: 0; }
 .fluxo { margin: 0 0 var(--e-5); }
 .fluxo-palco svg { display: block; width: 100%; height: auto; overflow: visible; max-width: 900px; margin: 0 auto; }
 .fluxo.vertical .fluxo-palco svg { max-width: 360px; }
@@ -870,3 +870,115 @@ a.hab-quadro { cursor: pointer; }
 }
 @keyframes fluxo-onda { from { opacity: 0; transform: scale(.88) rotate(-7deg); } }
 @keyframes fluxo-some { from { opacity: 0; } }
+.fluxo-rotulo { font: 600 26px/1 var(--fonte-texto, inherit); fill: var(--cor-apoio); transition: fill .3s; }
+.fluxo.vertical .fluxo-rotulo { font-size: 30px; }
+.fluxo-rotulo.ativo { fill: var(--cor-texto); }
+@media (prefers-reduced-motion: no-preference) { .fluxo.entrou .fluxo-rotulos { animation: fluxo-some .6s ease .7s backwards; } }
+
+/* Java: xícara desenhada para o site, com vapor subindo */
+.java-copo { fill: var(--cor); }
+.java-alca, .java-pires { fill: none; stroke: var(--cor); stroke-width: 2.4; stroke-linecap: round; }
+.java-vapor { fill: none; stroke: light-dark(#5382A1, #8FB4D2); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 14; }
+.java-xicara { transform-box: fill-box; transform-origin: 50% 100%; }
+/* MySQL: o golfinho mergulha na água e salta de volta */
+.agua { fill: var(--cor); opacity: 0; transform: translateY(8px); }
+.agua.a2 { opacity: 0; }
+.gota { fill: var(--cor); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.hab-salto { transform-box: fill-box; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hab-quadro:is(:hover, :focus-visible, .toca) .v1 { animation: java-vapor 1.6s ease-out; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .v2 { animation: java-vapor 1.6s ease-out .25s backwards; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .java-xicara { animation: java-pousa .5s cubic-bezier(.34,1.5,.64,1); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-salto { animation: mysql-mergulha 1.5s cubic-bezier(.45,0,.3,1); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .agua.a1 { animation: agua-sobe 1.5s ease-in-out; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .agua.a2 { animation: agua-sobe2 1.5s ease-in-out; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .g1 { animation: gota 1.5s ease-out; --gx: -7px; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .g2 { animation: gota 1.5s ease-out; --gx: 7px; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .g3 { animation: gota 1.5s ease-out; --gx: 0px; }
+}
+@keyframes java-vapor { 0% { stroke-dashoffset: 14; opacity: 0; transform: translateY(3px); } 30% { opacity: 1; } 100% { stroke-dashoffset: -14; opacity: 0; transform: translateY(-4px); } }
+@keyframes java-pousa { 0% { transform: scale(1, 1); } 40% { transform: scale(1.08, .92); } 100% { transform: scale(1, 1); } }
+@keyframes mysql-mergulha {
+  0% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(3px, 15px) rotate(35deg); opacity: .9; }
+  35% { transform: translate(0, 18px) rotate(10deg); opacity: 0; }
+  50% { transform: translate(-3px, 12px) rotate(-30deg); opacity: 1; }
+  72% { transform: translate(0, -7px) rotate(-8deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+@keyframes agua-sobe { 0%, 100% { opacity: 0; transform: translate(0, 8px); } 20%, 70% { opacity: .55; transform: translate(-4px, 0); } 45% { transform: translate(4px, 0); } }
+@keyframes agua-sobe2 { 0%, 100% { opacity: 0; transform: translate(0, 8px); } 25%, 65% { opacity: .3; transform: translate(4px, 1px); } 45% { transform: translate(-4px, 1px); } }
+@keyframes gota { 0%, 45% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 75% { opacity: 1; transform: translate(var(--gx), -9px); } 100% { opacity: 0; transform: translate(calc(var(--gx) * 1.5), 0); } }
+
+/* Python: as duas cobras se soltam do logo, rastejam e voltam */
+.cobra.c1 path { fill: light-dark(#3776AB, #6FA0D8); } .cobra.c2 path { fill: #FFD43B; }
+.cobra { transform-box: fill-box; transform-origin: center; }
+/* JavaScript: o bloco vira uma chamada de função, JS( ), e executa */
+.js-par { font: 700 22px/1 var(--fonte-mono); fill: var(--cor-texto); opacity: 0; }
+.js-bloco { transform-box: fill-box; transform-origin: center; }
+.js-onda { fill: none; stroke: #F7DF1E; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+/* IA generativa: a estrela gera linhas de texto */
+.ia-estrela { transform-box: fill-box; transform-origin: center; }
+.ia-linha { fill: none; stroke: var(--cor); stroke-width: 2.6; stroke-linecap: round; opacity: .35; }
+/* Agentes: o agente distribui tarefas e cada uma é concluída */
+.ag-fio { fill: none; stroke: var(--cor); stroke-width: 1.6; stroke-dasharray: 2 3; opacity: .55; }
+.ag-tarefa { fill: var(--cor-superficie); stroke: var(--cor); stroke-width: 1.8; }
+.ag-ok { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 9; stroke-dashoffset: 9; }
+.ag-centro { fill: var(--cor); }
+/* Git: um branch sai da linha principal, recebe um commit e volta (merge) */
+.git-logo { transform-box: fill-box; transform-origin: center; }
+.git-main, .git-ramo { fill: none; stroke: #F05032; stroke-width: 2; stroke-linecap: round; }
+.git-main { opacity: 0; } .git-ramo { stroke-dasharray: 26; stroke-dashoffset: 26; }
+.git-c { fill: var(--cor-superficie); stroke: #F05032; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+/* GitHub: o gráfico de contribuições se acende */
+.gh-logo { transform-box: fill-box; transform-origin: 50% 0; }
+.gh-q { fill: light-dark(#EBEDF0, #2D333B); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hab-quadro:is(:hover, :focus-visible, .toca) .c1 { animation: cobra-1 1.6s cubic-bezier(.45,0,.3,1); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .c2 { animation: cobra-2 1.6s cubic-bezier(.45,0,.3,1); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .pe { animation: js-pe 1.4s ease; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .pd { animation: js-pd 1.4s ease; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .js-bloco { animation: js-exec 1.4s cubic-bezier(.34,1.4,.64,1); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .o1 { animation: js-onda 1.4s ease-out .55s backwards; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .o2 { animation: js-onda 1.4s ease-out .75s backwards; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .ia-estrela { animation: ia-gera 1.4s ease-in-out; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .ia-linha { animation: ia-escreve 1.4s ease-out backwards; stroke-dasharray: 28; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .l2 { animation-delay: .25s; } .hab-quadro:is(:hover, :focus-visible, .toca) .l3 { animation-delay: .5s; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .ag-fio { animation: ag-fio 1.6s linear; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .ag-tarefa { animation: ag-tarefa 1.8s ease backwards; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .ag-ok { animation: ag-ok 1.8s ease backwards; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .t2, .hab-quadro:is(:hover, :focus-visible, .toca) .k2 { animation-delay: .3s; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .t3, .hab-quadro:is(:hover, :focus-visible, .toca) .k3 { animation-delay: .6s; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .git-logo { animation: sobe-encolhe 2s ease; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .git-main { animation: git-main 2s ease; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .git-ramo { animation: git-ramo 2s ease; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .git-c { animation: git-c 2s ease backwards; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .git-c.c2 { animation-delay: .35s; } .hab-quadro:is(:hover, :focus-visible, .toca) .git-c.c3 { animation-delay: .7s; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .gh-logo { animation: sobe-encolhe 2s ease; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .gh-q { animation: gh-q 2s ease backwards; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .q1 { animation-delay: .1s; --verde: #40C463; } .hab-quadro:is(:hover, :focus-visible, .toca) .q2 { animation-delay: .2s; --verde: #30A14E; }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .q3 { animation-delay: .3s; --verde: #9BE9A8; } .hab-quadro:is(:hover, :focus-visible, .toca) .q4 { animation-delay: .4s; --verde: #216E39; }
+}
+.gh-q { --verde: #40C463; }
+@keyframes cobra-1 { 0%,100% { transform: translate(0,0) skewX(0); } 20% { transform: translate(-4px,-5px) skewX(14deg); } 40% { transform: translate(-7px,-8px) skewX(-14deg); } 60% { transform: translate(-4px,-5px) skewX(10deg); } 80% { transform: translate(-1px,-1px) skewX(-5deg); } }
+@keyframes cobra-2 { 0%,100% { transform: translate(0,0) skewX(0); } 20% { transform: translate(4px,5px) skewX(-14deg); } 40% { transform: translate(7px,8px) skewX(14deg); } 60% { transform: translate(4px,5px) skewX(-10deg); } 80% { transform: translate(1px,1px) skewX(5deg); } }
+@keyframes js-pe { 0%,100% { opacity: 0; transform: translateX(-4px); } 20%,75% { opacity: 1; transform: translateX(0); } }
+@keyframes js-pd { 0%,100% { opacity: 0; transform: translateX(4px); } 20%,75% { opacity: 1; transform: translateX(0); } }
+@keyframes js-exec { 0%,100% { transform: scale(1); } 20% { transform: scale(.78); } 40% { transform: scale(.82) rotate(-6deg); } 55% { transform: scale(.86) rotate(4deg); } 75% { transform: scale(.78); } }
+@keyframes js-onda { from { opacity: .9; transform: scale(.7); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes ia-gera { 0%,100% { transform: rotate(0) scale(1); } 40% { transform: rotate(90deg) scale(1.2); } 70% { transform: rotate(180deg) scale(1); } }
+@keyframes ia-escreve { from { stroke-dashoffset: 28; opacity: 1; } 70% { opacity: 1; } to { stroke-dashoffset: 0; opacity: .35; } }
+@keyframes ag-fio { to { stroke-dashoffset: -20; opacity: 1; } }
+@keyframes ag-tarefa { 0% { fill: var(--cor-superficie); } 35%, 85% { fill: var(--cor); } 100% { fill: var(--cor-superficie); } }
+@keyframes ag-ok { 0%, 20% { stroke-dashoffset: 9; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 9; } }
+@keyframes sobe-encolhe { 0%,100% { transform: translateY(0) scale(1); } 20%,80% { transform: translateY(-5px) scale(.7); } }
+@keyframes git-main { 0%,100% { opacity: 0; } 15%,85% { opacity: 1; } }
+@keyframes git-ramo { 0%, 15% { stroke-dashoffset: 26; } 60%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 26; } }
+@keyframes git-c { 0% { opacity: 0; transform: scale(0); } 20%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0); } }
+@keyframes gh-q { 0% { opacity: 0; } 20%, 85% { opacity: 1; fill: var(--verde); } 100% { opacity: 0; } }
+.gh-logo, .git-logo { transition: none; }
+/* Picos perto da borda direita: o cartão abre para a esquerda da haste */
+.montado .pico.esq { align-items: flex-end; }
+.montado .pico.esq .pico-cartao { margin-right: -28px; }
+.fluxo-legendas { margin: 0 auto 4px; font-size: 1.125rem; }
+.fluxo.vertical .fluxo-legendas { display: none; }

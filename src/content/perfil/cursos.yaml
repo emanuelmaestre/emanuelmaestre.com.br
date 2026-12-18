@@ -22,3 +22,10 @@
   instituicao: "SENAI-SP"
   logo: "senai.svg"
   periodo: { pt: "2017", en: "2017" }
+- id: ingles-duolingo
+  ordem: 5
+  tipo: idioma
+  nome: { pt: "Inglês, Duolingo English Test", en: "English, Duolingo English Test" }
+  instituicao: "Duolingo"
+  logo: "duolingo.svg"
+  periodo: { pt: "2026, em andamento", en: "2026, in progress" }

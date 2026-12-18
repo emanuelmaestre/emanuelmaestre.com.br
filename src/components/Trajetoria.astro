@@ -13,8 +13,8 @@ const { idioma } = Astro.props;
 
 const T = porIdioma(
   {
-    pt: { titulo: "Certificações", abrir: "Ler a trilha em texto", fechar: "Recolher a trilha", etapas: "etapas", graduacao: "Graduação", pos: "Pós-graduação", livre: "Curso livre", ver: "Ver na montanha", cert: "Ver certificado", abrirAba: "Abrir em nova aba", baixar: "Baixar", fechar2: "Fechar", semVisor: "Este aparelho não mostra PDF dentro da página. Abra o arquivo para ver o certificado.", abrirPdf: "Abrir o PDF", dica: "Toque num pico para ver o curso", mais: "Mais", menos: "Menos", maisRotulo: "Mostrar mais cursos livres", menosRotulo: "Esconder os cursos livres", dicaMouse: "Clique num pico para ver o curso" },
-    en: { titulo: "Certifications", abrir: "Read the trail as text", fechar: "Collapse the trail", etapas: "stops", graduacao: "Degree", pos: "Postgraduate", livre: "Short course", ver: "Show on the mountain", cert: "View certificate", abrirAba: "Open in a new tab", baixar: "Download", fechar2: "Close", semVisor: "This device does not show PDFs inside the page. Open the file to see the certificate.", abrirPdf: "Open the PDF", dica: "Tap a peak to see the course", mais: "More", menos: "Less", maisRotulo: "Show more short courses", menosRotulo: "Hide the short courses", dicaMouse: "Click a peak to see the course" },
+    pt: { kicker: "Certifications", titulo: "Certificações", abrir: "Ler a trilha em texto", fechar: "Recolher a trilha", etapas: "etapas", graduacao: "Graduação", pos: "Pós-graduação", livre: "Curso livre", idioma: "Idioma", ver: "Ver na montanha", cert: "Ver certificado", abrirAba: "Abrir em nova aba", baixar: "Baixar", fechar2: "Fechar", semVisor: "Este aparelho não mostra PDF dentro da página. Abra o arquivo para ver o certificado.", abrirPdf: "Abrir o PDF", dica: "Toque num pico para ver o curso", mais: "Mais", menos: "Menos", maisRotulo: "Mostrar mais cursos livres", menosRotulo: "Esconder os cursos livres", dicaMouse: "Clique num pico para ver o curso" },
+    en: { kicker: "", titulo: "Certifications", abrir: "Read the trail as text", fechar: "Collapse the trail", etapas: "stops", graduacao: "Degree", pos: "Postgraduate", livre: "Short course", idioma: "Language", ver: "Show on the mountain", cert: "View certificate", abrirAba: "Open in a new tab", baixar: "Download", fechar2: "Close", semVisor: "This device does not show PDFs inside the page. Open the file to see the certificate.", abrirPdf: "Open the PDF", dica: "Tap a peak to see the course", mais: "More", menos: "Less", maisRotulo: "Show more short courses", menosRotulo: "Hide the short courses", dicaMouse: "Click a peak to see the course" },
   },
   idioma,
 );
@@ -24,19 +24,21 @@ const inicio = (p: string) => Number(p.match(/\d{4}/)?.[0] ?? 0);
 // Só formação e cursos livres (decisão do Emanuel). Em empate de ano, a ordem do YAML decide.
 const etapas = [
   ...formacao.map((f) => ({ id: f.id, titulo: t(f.curso, idioma), descricao: f.instituicao, logo: f.logo, icone: "formacao", periodo: t(f.periodo, idioma), ano: inicio(f.periodo.pt), ordem: 0, tipo: f.nivel === "graduacao" ? T.graduacao : T.pos, extra: [f.detalhe && t(f.detalhe, idioma), f.nota && t(f.nota, idioma)].filter(Boolean).join(" · "), principal: true, certificado: f.certificado })),
-  ...cursos.map((c) => ({ id: c.id, titulo: t(c.nome, idioma), descricao: c.instituicao, logo: c.logo, icone: "cursos", periodo: t(c.periodo, idioma), ano: inicio(c.periodo.pt), ordem: c.ordem, tipo: T.livre, extra: "", principal: false, certificado: c.certificado })),
+  ...cursos.map((c) => ({ id: c.id, titulo: t(c.nome, idioma), descricao: c.instituicao, logo: c.logo, icone: "cursos", periodo: t(c.periodo, idioma), ano: inicio(c.periodo.pt), ordem: c.ordem, tipo: c.tipo === "idioma" ? T.idioma : T.livre, extra: "", principal: false, certificado: c.certificado })),
 ].sort((a, b) => a.ano - b.ano || a.ordem - b.ordem);
 
 // Picos do desenho (em pixels do viewBox 2172 x 724), da esquerda para a direita
-const PICOS = [[330, 244], [792, 192], [1251, 370], [1364, 333], [1488, 279], [1737, 256], [1826, 233]];
+const PICOS = [[330, 244], [792, 192], [1251, 370], [1364, 333], [1488, 279], [1737, 256], [1826, 233], [2124, 386]];
 // Altura da haste de cada cartão em repouso, escalonada para os vizinhos não se sobreporem
-const HASTES = [30, 60, 30, 120, 30, 130, 220];
-const ativo = etapas.length - 1;
+const HASTES = [30, 60, 30, 120, 30, 130, 220, 40];
+// Começa na formação mais recente (a pós em IA), não no inglês em andamento
+const ativo = etapas.map((e) => e.principal).lastIndexOf(true);
 // Na trilha em texto, graduação e pós ficam sempre à vista; os cursos livres abrem no botão "Mais"
 const principais = [...etapas].reverse().filter((e) => e.principal);
 const extras = [...etapas].reverse().filter((e) => !e.principal);
 ---
 <section class="bloco trajetoria" aria-labelledby="t-trajetoria">
+  {T.kicker && <p class="sobretitulo" lang="en">{T.kicker}</p>}
   <h2 class="titulo-secao com-icone" id="t-trajetoria"><Icone nome="certificado" />{T.titulo}</h2>
   <div class="trajetoria-rolagem" data-trajetoria>
     <div class="trajetoria-palco">
@@ -46,7 +48,7 @@ const extras = [...etapas].reverse().filter((e) => !e.principal);
           etapas.map((e, i) => {
             const [x, y] = PICOS[i] ?? PICOS[PICOS.length - 1];
             return (
-              <li class="pico" data-ordem={i} id={`pico-${e.id}`} data-id={e.id} data-x={((x / 2172) * 100).toFixed(2)} data-y={((y / 724) * 100).toFixed(2)} data-haste={HASTES[i] ?? 30}>
+              <li class:list={["pico", { esq: x / 2172 > 0.78 }]} data-ordem={i} id={`pico-${e.id}`} data-id={e.id} data-x={((x / 2172) * 100).toFixed(2)} data-y={((y / 724) * 100).toFixed(2)} data-haste={HASTES[i] ?? 30}>
                 <button type="button" class="pico-cartao" aria-pressed={i === ativo ? "true" : "false"} data-pico>
                   <span class="pico-linha">
                     {e.logo ? <img src={`/logos/${e.logo}`} alt="" width="20" height="20" loading="lazy" decoding="async" /> : <Icone nome={e.icone} />}

@@ -2,10 +2,13 @@
 // O SVG é montado uma vez; a animação só troca o atributo "d" dos caminhos.
 const NS = "http://www.w3.org/2000/svg";
 const R = 303;
-const BASE = [
+// Desenho original do Emanuel (8 e 15 eixos), mantido; os pontos das habilidades ficam sobre a curva.
+// A distância ao centro não indica nível.
+const ORIGINAL = [
   [0.9, 0.72, 0.95, 0.66, 0.79, 0.88, 0.57, 0.81],
   [0.76, 0.93, 0.75, 0.82, 0.94, 0.72, 0.79, 0.59, 0.85, 0.73, 0.91, 0.68, 0.6, 0.82, 0.72],
 ];
+
 const LARGURA = 4.2, OPACIDADE = 0.86, LINHAS = 17;
 const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -52,11 +55,17 @@ const escuro = () => {
 
 for (const raiz of document.querySelectorAll<HTMLElement>("[data-fluxo]")) {
   const palco = raiz.querySelector<HTMLElement>("[data-fluxo-palco]")!;
+  const itens: string[][] = JSON.parse(raiz.dataset.itens ?? "[[],[]]");
+  const ids: string[][] = JSON.parse(raiz.dataset.ids ?? "[[],[]]");
+  const BASE = ORIGINAL.map((a) => [...a]);
+  const n = (idx: number) => itens[idx].length || BASE[idx].length;
+  // Índice do eixo do desenho mais próximo de cada ponto de habilidade
+  const eixo = (idx: number, i: number) => Math.round((i / n(idx)) * BASE[idx].length) % BASE[idx].length;
   const valores = BASE.map((a) => [...a]);
   const impulso = BASE.map((a) => a.map(() => 0));
   const alvo = BASE.map((a) => a.map(() => 0));
   const inchar = [0, 0], inchaAlvo = [0, 0];
-  const ativo = [2, 1];
+  const ativo = [0, 0];
   type Radar = { linhas: SVGPathElement[]; perfil: SVGPathElement; pontos: SVGGElement[]; grupo: SVGGElement; stops: SVGStopElement[] };
   let radares: Radar[] = [];
   let svg: SVGSVGElement;
@@ -92,16 +101,23 @@ for (const raiz of document.querySelectorAll<HTMLElement>("[data-fluxo]")) {
       });
       const perfil = el("path", { fill: "none", stroke: `url(#${id})`, "stroke-width": num(LARGURA * 0.84), "stroke-linejoin": "round", class: "fluxo-perfil" }) as SVGPathElement;
       const camadaPontos = el("g", { class: "fluxo-pontos" });
-      const pontos = valores[idx].map((_, i) => {
+      const rotulos = el("g", { class: "fluxo-rotulos" });
+      const pontos = Array.from({ length: n(idx) }, (_, i) => {
         const g = el("g", { class: "fluxo-ponto" }) as SVGGElement;
         g.append(el("circle", { r: 24, class: "fluxo-halo" }), el("circle", { r: 7.8, "stroke-width": 3.7, class: "fluxo-nucleo" }), el("circle", { r: 26, fill: "transparent", class: "fluxo-alvo" }));
-        g.addEventListener("pointerenter", () => { alvo[idx][i] = 0.11; ativo[idx] = i; tocar(); });
-        g.addEventListener("pointerleave", () => { alvo[idx][i] = 0; tocar(); });
-        g.addEventListener("pointerdown", () => { alvo[idx][i] = 0.11; ativo[idx] = i; tocar(); setTimeout(() => { alvo[idx][i] = 0; tocar(); }, 700); });
+        g.addEventListener("pointerenter", () => { alvo[idx][eixo(idx, i)] = 0.11; ativo[idx] = i; tocar(); });
+        g.addEventListener("pointerleave", () => { alvo[idx][eixo(idx, i)] = 0; tocar(); });
+        g.addEventListener("pointerdown", () => { alvo[idx][eixo(idx, i)] = 0.11; ativo[idx] = i; tocar(); setTimeout(() => { alvo[idx][eixo(idx, i)] = 0; tocar(); }, 700); });
+        const ang = (i * 360) / n(idx), base = polar(ang, interpolate(BASE[idx], i / n(idx)) * R + 50);
+        const txt = el("text", { x: num(base[0]), y: num(base[1]), class: "fluxo-rotulo", "dominant-baseline": "middle",
+          "text-anchor": base[0] > 30 ? "start" : base[0] < -30 ? "end" : "middle" });
+        txt.textContent = itens[idx][i] ?? "";
+        g.dataset.rotulo = String(i);
+        rotulos.append(txt);
         camadaPontos.append(g);
         return g;
       });
-      grupo.append(ondas, perfil, camadaPontos);
+      grupo.append(ondas, perfil, rotulos, camadaPontos);
       svg.append(grupo);
       return { linhas, perfil, pontos, grupo, stops };
     });
@@ -125,12 +141,13 @@ for (const raiz of document.querySelectorAll<HTMLElement>("[data-fluxo]")) {
       r.linhas.forEach((p, k) => p.setAttribute("d", onda(v, idx, (k + 1) / LINHAS)));
       r.perfil.setAttribute("d", onda(v, idx, 0));
       r.pontos.forEach((g, i) => {
-        const pt = polar((i * 360) / v.length, v[i] * R);
+        const pt = polar((i * 360) / r.pontos.length, interpolate(v, i / r.pontos.length) * R);
         g.setAttribute("transform", `translate(${xy(pt)})`);
         const cor = mix(c.ink, c.tint, Math.max(0, Math.min(1, (pt[0] * 0.88 - pt[1] * 0.44 + 8) / 226)));
         g.querySelector(".fluxo-nucleo")!.setAttribute("fill", cor);
         g.querySelector(".fluxo-halo")!.setAttribute("fill", cor);
         g.classList.toggle("ativo", i === ativo[idx]);
+        r.grupo.querySelectorAll(".fluxo-rotulo")[i]?.classList.toggle("ativo", i === ativo[idx]);
       });
     });
   };
@@ -164,8 +181,9 @@ for (const raiz of document.querySelectorAll<HTMLElement>("[data-fluxo]")) {
   // Passar por um quadrado de habilidade faz o radar da área dele inchar e acende a legenda.
   for (const h of document.querySelectorAll<HTMLElement>(".hab[data-area]")) {
     const idx = h.dataset.area === "b" ? 1 : 0;
-    const liga = () => { inchaAlvo[idx] = 0.05; raiz.dataset.foco = h.dataset.area; tocar(); };
-    const desliga = () => { inchaAlvo[idx] = 0; delete raiz.dataset.foco; tocar(); };
+    const i = ids[idx].indexOf(h.dataset.id ?? "");
+    const liga = () => { inchaAlvo[idx] = 0.03; if (i >= 0) { alvo[idx][eixo(idx, i)] = 0.11; ativo[idx] = i; } raiz.dataset.foco = h.dataset.area; tocar(); };
+    const desliga = () => { inchaAlvo[idx] = 0; if (i >= 0) alvo[idx][eixo(idx, i)] = 0; delete raiz.dataset.foco; tocar(); };
     h.addEventListener("pointerenter", liga); h.addEventListener("pointerleave", desliga);
     h.addEventListener("focusin", liga); h.addEventListener("focusout", desliga);
   }

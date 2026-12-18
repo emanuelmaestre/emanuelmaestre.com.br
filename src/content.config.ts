@@ -47,6 +47,7 @@ const cursos = defineCollection({
   loader: file("src/content/perfil/cursos.yaml"),
   schema: z.object({
     ordem: z.number(),
+    tipo: z.enum(["curso", "idioma"]).optional(),
     nome: bi,
     instituicao: z.string(),
     logo: z.string().optional(),

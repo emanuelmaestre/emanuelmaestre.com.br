@@ -24,7 +24,7 @@ const T = porIdioma(
       texto:
         "Sou Engenheiro da Computação, formado em 2021 pelo Centro Universitário Estácio de Ribeirão Preto. Tenho pós-graduação em IA e Automação pela Faculdade de Tecnologia Rocketseat e pós em Big Data pela Pós Descomplica. Trabalho com IA generativa, agentes, automação e análise de dados. Moro em Ribeirão Preto (SP).",
       habilidades: "Habilidades",
-      kickerHab: "Principais",
+      kickerHab: "Skills",
       formacao: "Formação",
       cursoLivre: "Curso livre",
       experiencia: "Carreira",
@@ -40,7 +40,7 @@ const T = porIdioma(
       texto:
         "I'm a Computer Engineer and graduated in 2021 from Centro Universitário Estácio de Ribeirão Preto. I hold a postgraduate specialization in AI and Automation from Faculdade de Tecnologia Rocketseat and did postgraduate studies in Big Data at Pós Descomplica. I work with generative AI, AI agents, automation and data analysis. I live in Ribeirão Preto, Brazil.",
       habilidades: "Skills",
-      kickerHab: "Core",
+      kickerHab: "",
       formacao: "Education",
       cursoLivre: "Short course",
       experiencia: "Career",
@@ -51,7 +51,6 @@ const T = porIdioma(
   },
   idioma,
 );
-const idiomas = await secao("idiomas");
 import Trajetoria from "../Trajetoria.astro";
 ---
 <Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="sobre" caminhos={ROTAS.sobre} jsonLd={[paginaPerfil(ROTAS.sobre[idioma])]}>
@@ -70,7 +69,7 @@ import Trajetoria from "../Trajetoria.astro";
   <Trajetoria idioma={idioma} />
 
   <section class="bloco" id="habilidades" aria-labelledby="t-hab">
-    <p class="sobretitulo" aria-hidden="true">{T.kickerHab}</p>
+    {T.kickerHab && <p class="sobretitulo" lang="en">{T.kickerHab}</p>}
     <h2 class="titulo-secao com-icone" id="t-hab"><Icone nome="codigo" />{T.habilidades}</h2>
     <Fluxo idioma={idioma} />
     <GradeHabilidades idioma={idioma} />
@@ -83,17 +82,4 @@ import Trajetoria from "../Trajetoria.astro";
   </section>
 
 
-  <section class="bloco" aria-labelledby="t-idiomas">
-    <h2 class="titulo-secao com-icone" id="t-idiomas"><Icone nome="idiomas" />{T.idiomas}</h2>
-    <dl class="leituras">
-      {
-        idiomas.map((i) => (
-          <div>
-            <dt>{t(i.nome, idioma)}</dt>
-            <dd><Txt texto={t(i.nivel, idioma)} /></dd>
-          </div>
-        ))
-      }
-    </dl>
-  </section>
 </Base>
