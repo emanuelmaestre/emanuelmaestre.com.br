@@ -17,7 +17,7 @@ test("menu do celular abre, prende o foco e fecha com Esc", async ({ page }) => 
 
 test("tema muda e fica salvo depois de recarregar", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/sobre/");
+  await page.goto("/projetos/");
   await page.locator(".topo .botao-tema").click();
   await expect(page.locator("html")).toHaveAttribute("data-tema", "escuro");
   await page.reload();
@@ -25,11 +25,11 @@ test("tema muda e fica salvo depois de recarregar", async ({ page }) => {
 });
 
 test("seletor de idioma leva à mesma página no outro idioma", async ({ page }) => {
-  await page.goto("/sobre/");
+  await page.goto("/projetos/");
   await page.locator(".topo").getByRole("link", { name: "English" }).click();
-  await expect(page).toHaveURL(/\/en\/about\/$/);
+  await expect(page).toHaveURL(/\/en\/projects\/$/);
   await page.locator(".topo").getByRole("link", { name: "Português" }).click();
-  await expect(page).toHaveURL(/\/sobre\/$/);
+  await expect(page).toHaveURL(/\/projetos\/$/);
 });
 
 test("os PDFs do currículo existem", async ({ request }) => {

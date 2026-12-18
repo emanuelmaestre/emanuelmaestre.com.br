@@ -928,3 +928,19 @@ a.hab-quadro { cursor: pointer; }
 .montado .pico.esq .pico-cartao { margin-right: -28px; }
 .fluxo-legendas { margin: 0 auto 4px; font-size: 1.125rem; }
 .fluxo.vertical .fluxo-legendas { display: none; }
+
+/* Sobre na Home: respiro depois da abertura e destino da âncora abaixo do topo fixo */
+#sobre { margin-top: 72px; scroll-margin-top: 96px; }
+
+/* Atalho discreto do WhatsApp */
+.wa-flutuante {
+  position: fixed; right: 20px; bottom: 20px; z-index: 40;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--cor-superficie); color: #25D366; border: 1px solid var(--cor-linha);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.08); opacity: 0.85;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.wa-flutuante svg { width: 22px; height: 22px; }
+.wa-flutuante:hover, .wa-flutuante:focus-visible { opacity: 1; transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .wa-flutuante { transition: none; } .wa-flutuante:hover { transform: none; } }
+@media print { .wa-flutuante { display: none; } }

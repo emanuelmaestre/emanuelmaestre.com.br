@@ -1,0 +1,17 @@
+---
+// Atalho discreto para o WhatsApp no canto da tela. Só aparece quando o número existe.
+import { TELEFONE_CONTATO } from "astro:env/server";
+import Icone from "./Icone.astro";
+import { linkWhatsapp } from "../lib/contato";
+import { tx } from "../i18n/textos";
+import type { Idioma } from "../i18n/rotas";
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const href = TELEFONE_CONTATO ? linkWhatsapp(TELEFONE_CONTATO, tx("mensagemWhatsapp", idioma)) : undefined;
+const rotulo = idioma === "pt" ? "Contato pelo WhatsApp" : "Contact on WhatsApp";
+---
+{href && (
+  <a class="wa-flutuante" href={href} target="_blank" rel="noopener" aria-label={rotulo} title={rotulo} data-umami-event="abrir-whatsapp-flutuante">
+    <Icone nome="whatsapp" marca />
+  </a>
+)}

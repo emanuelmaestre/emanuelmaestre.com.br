@@ -5,6 +5,7 @@ import Icones from "../components/Icones.astro";
 import Icone from "../components/Icone.astro";
 import Perfis from "../components/Perfis.astro";
 import BotaoWhatsapp from "../components/BotaoWhatsapp.astro";
+import WhatsappFlutuante from "../components/WhatsappFlutuante.astro";
 import Seo from "../components/Seo.astro";
 import { tx } from "../i18n/textos";
 import { LANG_HTML, rota, type Idioma, type Pagina } from "../i18n/rotas";
@@ -27,8 +28,11 @@ interface Props {
 }
 const { idioma, titulo, descricao, pagina, caminhos, jsonLd, semIndice, classeMain } = Astro.props;
 const atual = (p: Pagina) => (p === pagina ? "page" : undefined);
-const menu: Pagina[] = ["projetos", "sobre", "curriculo"];
-const nomeMenu: Record<Pagina, string> = {
+type ItemMenu = Pagina | "sobre";
+const href = (p: ItemMenu) => (p === "sobre" ? `${rota("inicio", idioma)}#sobre` : rota(p, idioma));
+const atualMenu = (p: ItemMenu) => (p === "sobre" ? undefined : atual(p));
+const menu: ItemMenu[] = ["projetos", "sobre", "curriculo"];
+const nomeMenu: Record<ItemMenu, string> = {
   inicio: tx("menuInicio", idioma),
   projetos: tx("menuProjetos", idioma),
   sobre: tx("menuSobre", idioma),
@@ -66,7 +70,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
       <div class="envoltorio topo-dentro">
         <a class="marca" href={rota("inicio", idioma)}><Icone nome="sinal" class="marca-icone" /><span>Emanuel Maestre</span></a>
         <nav class="menu-desktop" aria-label={tx("menuPrincipal", idioma)}>
-          {menu.map((p) => <a href={rota(p, idioma)} aria-current={atual(p)}>{nomeMenu[p]}</a>)}
+          {menu.map((p) => <a href={href(p)} aria-current={atualMenu(p)}>{nomeMenu[p]}</a>)}
         </nav>
         <div class="topo-controles">
           <span class="idioma" role="group" aria-label={tx("idioma", idioma)}>
@@ -90,7 +94,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
         <button class="botao-icone fechar-menu" type="button" aria-label={tx("fecharMenu", idioma)} autofocus><Icone nome="fechar" /></button>
       </div>
       <nav aria-label={tx("menuPrincipal", idioma)}>
-        {(["inicio", "projetos", "sobre", "curriculo", "contato"] as Pagina[]).map((p) => <a href={rota(p, idioma)} aria-current={atual(p)}>{nomeMenu[p]}</a>)}
+        {(["inicio", "sobre", "projetos", "curriculo", "contato"] as ItemMenu[]).map((p) => <a href={href(p)} aria-current={atualMenu(p)}>{nomeMenu[p]}</a>)}
       </nav>
       <BotaoWhatsapp idioma={idioma} />
       <div class="menu-movel-rodape">
@@ -111,6 +115,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
       <slot />
     </main>
 
+    <WhatsappFlutuante idioma={idioma} />
     <footer class="rodape">
       <div class="envoltorio rodape-grade">
         <div>

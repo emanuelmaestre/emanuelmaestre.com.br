@@ -7,7 +7,6 @@ export const LANG_HTML: Record<Idioma, string> = { pt: "pt-BR", en: "en" };
 export const ROTAS = {
   inicio: { pt: "/", en: "/en/" },
   projetos: { pt: "/projetos/", en: "/en/projects/" },
-  sobre: { pt: "/sobre/", en: "/en/about/" },
   curriculo: { pt: "/curriculo/", en: "/en/resume/" },
   contato: { pt: "/contato/", en: "/en/contact/" },
   privacidade: { pt: "/privacidade/", en: "/en/privacy/" },

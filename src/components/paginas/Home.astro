@@ -2,12 +2,9 @@
 import Base from "../../layouts/Base.astro";
 import Icone from "../Icone.astro";
 import Perfis from "../Perfis.astro";
-import Contato from "../Contato.astro";
-import CartaoProjeto from "../CartaoProjeto.astro";
-import Txt from "../Txt.astro";
-import { tx, t, porIdioma } from "../../i18n/textos";
+import { tx, porIdioma } from "../../i18n/textos";
 import { ROTAS, rota, type Idioma } from "../../i18n/rotas";
-import { secao, projetos, PDF } from "../../lib/perfil";
+import { PDF } from "../../lib/perfil";
 import { pessoa, site } from "../../lib/jsonld";
 
 interface Props {
@@ -19,38 +16,29 @@ const T = porIdioma(
     pt: {
       titulo: "Emanuel Maestre | Engenheiro da Computação, IA e Automação",
       descricao: "Portfólio de Emanuel Maestre, Engenheiro da Computação com pós em IA e Automação. Projetos, currículo e contato.",
-      formacao: "Formação",
-      areas: "Áreas",
-      areasTexto: "IA generativa, agentes e automação, análise de dados",
-      stack: "Stack",
-      base: "Base",
-      idiomas: "Idiomas",
-      projetos: "Projetos",
-      todos: "Ver todos os projetos",
+      sobre: "Sobre",
+      texto:
+        "Sou Engenheiro da Computação, formado em 2021 pelo Centro Universitário Estácio de Ribeirão Preto. Tenho pós-graduação em IA e Automação pela Faculdade de Tecnologia Rocketseat e pós em Big Data pela Pós Descomplica. Trabalho com IA generativa, agentes, automação e análise de dados. Moro em Ribeirão Preto (SP).",
+      habilidades: "Habilidades",
+      kickerHab: "Skills",
+      carreira: "Carreira",
     },
     en: {
       titulo: "Emanuel Maestre | Computer Engineer, AI & Automation",
       descricao: "Portfolio of Emanuel Maestre, Computer Engineer with a postgraduate specialization in AI and Automation. Projects, resume and contact.",
-      formacao: "Education",
-      areas: "Areas",
-      areasTexto: "Generative AI, AI agents and automation, data analysis",
-      stack: "Stack",
-      base: "Based in",
-      idiomas: "Languages",
-      projetos: "Projects",
-      todos: "See all projects",
+      sobre: "About",
+      texto:
+        "I'm a Computer Engineer and graduated in 2021 from Centro Universitário Estácio de Ribeirão Preto. I hold a postgraduate specialization in AI and Automation from Faculdade de Tecnologia Rocketseat and did postgraduate studies in Big Data at Pós Descomplica. I work with generative AI, AI agents, automation and data analysis. I live in Ribeirão Preto, Brazil.",
+      habilidades: "Skills",
+      kickerHab: "",
+      carreira: "Career",
     },
   },
   idioma,
 );
-const formacao = await secao("formacao");
-const idiomas = await secao("idiomas");
-const lista = await projetos(idioma);
-const destaques = lista.filter((p) => p.data.destaque).slice(0, 3);
-const formacaoTexto = formacao.map((f) => t(f.resumo, idioma)).join(", ");
-const formacaoFicha = formacaoTexto.charAt(0).toUpperCase() + formacaoTexto.slice(1);
-const idiomasFicha = idiomas.map((i) => `${t(i.nome, idioma)}: ${t(i.nivel, idioma)}`).join(". ");
-import Tecnologia from "../Tecnologia.astro";
+import Trajetoria from "../Trajetoria.astro";
+import GradeHabilidades from "../GradeHabilidades.astro";
+import Carreira from "../Carreira.astro";
 ---
 <Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="inicio" caminhos={ROTAS.inicio} jsonLd={[pessoa, site]}>
   <section class="abertura" aria-labelledby="nome">
@@ -64,34 +52,24 @@ import Tecnologia from "../Tecnologia.astro";
     </div>
   </section>
 
-  <section class="bloco" aria-labelledby="t-resumo">
-    <h2 class="titulo-secao" id="t-resumo">{tx("emResumo", idioma)}</h2>
-    <dl class="leituras">
-      <div><dt><Icone nome="formacao" />{T.formacao}</dt><dd><Txt texto={formacaoFicha} /></dd></div>
-      <div><dt><Icone nome="ia" />{T.areas}</dt><dd>{T.areasTexto}</dd></div>
-      <div><dt><Icone nome="codigo" />{T.stack}</dt><dd class="lista-tec">{["Python", "JavaScript", "Java", "MySQL", "Git"].map((n) => <Tecnologia nome={n} />)}</dd></div>
-      <div><dt><Icone nome="local" />{T.base}</dt><dd>{tx("cidade", idioma)}</dd></div>
-      <div><dt><Icone nome="idiomas" />{T.idiomas}</dt><dd><Txt texto={idiomasFicha} /></dd></div>
-    </dl>
+  <section class="bloco sobre-abertura" id="sobre" aria-labelledby="t-sobre">
+    <h2 class="titulo-secao" id="t-sobre">{T.sobre}</h2>
+    <p class="sobre-texto">{T.texto}</p>
   </section>
 
-  {
-    destaques.length > 0 && (
-      <section class="bloco" aria-labelledby="t-projetos">
-        <h2 class="titulo-secao" id="t-projetos">{T.projetos}</h2>
-        <div class="lista-projetos">
-          {destaques.map((p) => <CartaoProjeto projeto={p} idioma={idioma} nivel="h3" />)}
-        </div>
-        {lista.length > 3 && <p class="ver-mais"><a href={rota("projetos", idioma)}>{T.todos}</a></p>}
-      </section>
-    )
-  }
+  <Trajetoria idioma={idioma} />
 
-  <section class="conversa" id="contato" aria-labelledby="t-conversa" data-contato>
-    <h2 class="titulo-secao" id="t-conversa">{tx("vamosConversar", idioma)}</h2>
-    <p>{tx("convite", idioma)}</p>
-    <Contato idioma={idioma} />
+  <section class="bloco" id="habilidades" aria-labelledby="t-hab">
+    {T.kickerHab && <p class="sobretitulo" lang="en">{T.kickerHab}</p>}
+    <h2 class="titulo-secao com-icone" id="t-hab"><Icone nome="codigo" />{T.habilidades}</h2>
+    <GradeHabilidades idioma={idioma} />
   </section>
+
+  <section class="bloco" id="carreira" aria-labelledby="t-exp">
+    <h2 class="titulo-secao com-icone" id="t-exp"><Icone nome="experiencia" />{T.carreira}</h2>
+    <Carreira idioma={idioma} />
+  </section>
+
 </Base>
 <script>
   import "../../scripts/onda";
