@@ -710,12 +710,12 @@ a.hab-quadro { cursor: pointer; }
 .hab-svg { width: 72%; height: 72%; overflow: visible; fill: currentColor; }
 .hab-traco, .hab-ramo, .hab-ok { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .hab-no, .hab-agente, .hab-faisca, .hab-barra { fill: currentColor; }
+.hab-eng, .hab-gira, .hab-acena, .hab-resolve, .hab-barra { transform-box: fill-box; transform-origin: center; }
 .hab-agente { fill: #f97316; opacity: 0; }
 .hab-faisca, .hab-ramo, .hab-ok, .hab-cursor { opacity: 0; }
 .hab-ramo { stroke: #F05032; stroke-dasharray: 60; stroke-dashoffset: 60; }
 .hab-ok { stroke: #16A34A; stroke-width: 3; stroke-dasharray: 20; stroke-dashoffset: 20; }
 .hab-duke { transform-box: fill-box; transform-origin: 50% 100%; }
-.hab-eng, .hab-gira, .hab-salto, .hab-acena, .hab-resolve, .hab-barra { transform-box: fill-box; transform-origin: center; }
 .hab-barra { transform-origin: bottom; }
 /* Ao passar o mouse, focar ou tocar, o nome sobe num cartão igual aos das montanhas */
 .hab::after {
@@ -750,13 +750,11 @@ a.hab-quadro { cursor: pointer; }
   .hab-quadro:is(:hover, :focus-visible, .toca) .hab-duke { animation: duke-acena 1s ease-in-out; }
   .hab-quadro:is(:hover, :focus-visible, .toca) .hab-faisca { animation: ia-faisca 0.9s ease-out both; }
   .hab-quadro:is(:hover, :focus-visible, .toca) .f2 { animation-delay: 0.3s; }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-agente { animation: agente-anda 1.2s cubic-bezier(0.65, 0, 0.35, 1); offset-path: path("M12 14 h10 v10 h14 v10"); }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .e1 { animation: eng-gira 1.2s cubic-bezier(0.65, 0, 0.35, 1); }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .e2 { animation: eng-gira-r 1.2s cubic-bezier(0.65, 0, 0.35, 1); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .e1 { animation: eng-gira var(--hab-dur) var(--hab-ease); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .e2 { animation: eng-gira-r var(--hab-dur) var(--hab-ease); }
   .hab-quadro:is(:hover, :focus-visible, .toca) .hab-barra { animation: barra-sobe 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
   .hab-quadro:is(:hover, :focus-visible, .toca) .b2 { animation-delay: 0.12s; }
   .hab-quadro:is(:hover, :focus-visible, .toca) .b3 { animation-delay: 0.24s; }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-salto { animation: mysql-salta 0.9s cubic-bezier(0.34, 1.3, 0.64, 1); }
   .hab-quadro:is(:hover, :focus-visible, .toca) .hab-ramo { animation: git-ramo 1.1s ease-in-out; }
   .hab-quadro:is(:hover, :focus-visible, .toca) .hab-acena { animation: gh-acena 0.8s ease-in-out; }
   .hab-quadro:is(:hover, :focus-visible, .toca) .hab-resolve { animation: lc-resolve 0.6s ease; }
@@ -764,14 +762,14 @@ a.hab-quadro { cursor: pointer; }
 }
 @keyframes hab-entra { from { opacity: 0; transform: translateY(10px) scale(0.9); } }
 @keyframes py-gira { to { transform: rotate(180deg); } }
-@keyframes js-cursor { 0% { opacity: 1; } 100% { opacity: 0; } }
+
 @keyframes duke-acena { 0% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-5px) rotate(0); } 40% { transform: translateY(0) rotate(-12deg); } 60% { transform: rotate(10deg); } 80% { transform: rotate(-6deg); } 100% { transform: rotate(0); } }
 @keyframes ia-faisca { 0% { opacity: 0; transform: scale(0.2) rotate(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2) rotate(90deg); } }
-@keyframes agente-anda { 0% { offset-distance: 0%; opacity: 1; } 90% { offset-distance: 100%; opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
-@keyframes eng-gira { to { transform: rotate(90deg); } }
-@keyframes eng-gira-r { to { transform: rotate(-120deg); } }
+
+@keyframes eng-gira { to { transform: rotate(45deg); } }
+@keyframes eng-gira-r { to { transform: rotate(-45deg); } }
 @keyframes barra-sobe { from { transform: scaleY(0.1); } }
-@keyframes mysql-salta { 0% { transform: translate(0, 0) rotate(0); } 45% { transform: translate(2px, -7px) rotate(-12deg); } 100% { transform: translate(0, 0) rotate(0); } }
+
 @keyframes git-ramo { 0% { opacity: 1; stroke-dashoffset: 60; } 70% { opacity: 1; stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
 @keyframes gh-acena { 25% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
 @keyframes lc-resolve { 50% { transform: scale(0.85); } }
@@ -827,42 +825,22 @@ a.hab-quadro { cursor: pointer; }
 .java-vapor { fill: none; stroke: light-dark(#5382A1, #8FB4D2); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 14; }
 .java-xicara { transform-box: fill-box; transform-origin: 50% 100%; }
 /* MySQL: o golfinho mergulha na água e salta de volta */
-.agua { fill: var(--cor); opacity: 0; transform: translateY(8px); }
-.agua.a2 { opacity: 0; }
-.gota { fill: var(--cor); opacity: 0; transform-box: fill-box; transform-origin: center; }
-.hab-salto { transform-box: fill-box; transform-origin: 50% 50%; }
 @media (prefers-reduced-motion: no-preference) {
   .hab-quadro:is(:hover, :focus-visible, .toca) .v1 { animation: java-vapor 1.6s ease-out; }
   .hab-quadro:is(:hover, :focus-visible, .toca) .v2 { animation: java-vapor 1.6s ease-out .25s backwards; }
   .hab-quadro:is(:hover, :focus-visible, .toca) .java-xicara { animation: java-pousa .5s cubic-bezier(.34,1.5,.64,1); }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-salto { animation: mysql-mergulha 1.5s cubic-bezier(.45,0,.3,1); }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .agua.a1 { animation: agua-sobe 1.5s ease-in-out; }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .agua.a2 { animation: agua-sobe2 1.5s ease-in-out; }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .g1 { animation: gota 1.5s ease-out; --gx: -7px; }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .g2 { animation: gota 1.5s ease-out; --gx: 7px; }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .g3 { animation: gota 1.5s ease-out; --gx: 0px; }
 }
 @keyframes java-vapor { 0% { stroke-dashoffset: 14; opacity: 0; transform: translateY(3px); } 30% { opacity: 1; } 100% { stroke-dashoffset: -14; opacity: 0; transform: translateY(-4px); } }
 @keyframes java-pousa { 0% { transform: scale(1, 1); } 40% { transform: scale(1.08, .92); } 100% { transform: scale(1, 1); } }
-@keyframes mysql-mergulha {
-  0% { transform: translate(0, 0) rotate(0); }
-  25% { transform: translate(3px, 15px) rotate(35deg); opacity: .9; }
-  35% { transform: translate(0, 18px) rotate(10deg); opacity: 0; }
-  50% { transform: translate(-3px, 12px) rotate(-30deg); opacity: 1; }
-  72% { transform: translate(0, -7px) rotate(-8deg); }
-  100% { transform: translate(0, 0) rotate(0); }
-}
-@keyframes agua-sobe { 0%, 100% { opacity: 0; transform: translate(0, 8px); } 20%, 70% { opacity: .55; transform: translate(-4px, 0); } 45% { transform: translate(4px, 0); } }
-@keyframes agua-sobe2 { 0%, 100% { opacity: 0; transform: translate(0, 8px); } 25%, 65% { opacity: .3; transform: translate(4px, 1px); } 45% { transform: translate(-4px, 1px); } }
-@keyframes gota { 0%, 45% { opacity: 0; transform: translate(0, 0); } 55% { opacity: 1; } 75% { opacity: 1; transform: translate(var(--gx), -9px); } 100% { opacity: 0; transform: translate(calc(var(--gx) * 1.5), 0); } }
+
+
+
+
 
 /* Python: as duas cobras se soltam do logo, rastejam e voltam */
 .cobra.c1 path { fill: light-dark(#3776AB, #6FA0D8); } .cobra.c2 path { fill: #FFD43B; }
 .cobra { transform-box: fill-box; transform-origin: center; }
 /* JavaScript: o bloco vira uma chamada de função, JS( ), e executa */
-.js-par { font: 700 22px/1 var(--fonte-mono); fill: var(--cor-texto); opacity: 0; }
-.js-bloco { transform-box: fill-box; transform-origin: center; }
-.js-onda { fill: none; stroke: #F7DF1E; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
 /* IA generativa: a estrela gera linhas de texto */
 .ia-estrela { transform-box: fill-box; transform-origin: center; }
 .ia-linha { fill: none; stroke: var(--cor); stroke-width: 2.6; stroke-linecap: round; opacity: .35; }
@@ -882,11 +860,6 @@ a.hab-quadro { cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
   .hab-quadro:is(:hover, :focus-visible, .toca) .c1 { animation: cobra-1 1.6s cubic-bezier(.45,0,.3,1); }
   .hab-quadro:is(:hover, :focus-visible, .toca) .c2 { animation: cobra-2 1.6s cubic-bezier(.45,0,.3,1); }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .pe { animation: js-pe 1.4s ease; }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .pd { animation: js-pd 1.4s ease; }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .js-bloco { animation: js-exec 1.4s cubic-bezier(.34,1.4,.64,1); }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .o1 { animation: js-onda 1.4s ease-out .55s backwards; }
-  .hab-quadro:is(:hover, :focus-visible, .toca) .o2 { animation: js-onda 1.4s ease-out .75s backwards; }
   .hab-quadro:is(:hover, :focus-visible, .toca) .ia-estrela { animation: ia-gera 1.4s ease-in-out; }
   .hab-quadro:is(:hover, :focus-visible, .toca) .ia-linha { animation: ia-escreve 1.4s ease-out backwards; stroke-dasharray: 28; }
   .hab-quadro:is(:hover, :focus-visible, .toca) .l2 { animation-delay: .25s; } .hab-quadro:is(:hover, :focus-visible, .toca) .l3 { animation-delay: .5s; }
@@ -908,10 +881,10 @@ a.hab-quadro { cursor: pointer; }
 .gh-q { --verde: #40C463; }
 @keyframes cobra-1 { 0%,100% { transform: translate(0,0) skewX(0); } 20% { transform: translate(-4px,-5px) skewX(14deg); } 40% { transform: translate(-7px,-8px) skewX(-14deg); } 60% { transform: translate(-4px,-5px) skewX(10deg); } 80% { transform: translate(-1px,-1px) skewX(-5deg); } }
 @keyframes cobra-2 { 0%,100% { transform: translate(0,0) skewX(0); } 20% { transform: translate(4px,5px) skewX(-14deg); } 40% { transform: translate(7px,8px) skewX(14deg); } 60% { transform: translate(4px,5px) skewX(-10deg); } 80% { transform: translate(1px,1px) skewX(5deg); } }
-@keyframes js-pe { 0%,100% { opacity: 0; transform: translateX(-4px); } 20%,75% { opacity: 1; transform: translateX(0); } }
-@keyframes js-pd { 0%,100% { opacity: 0; transform: translateX(4px); } 20%,75% { opacity: 1; transform: translateX(0); } }
-@keyframes js-exec { 0%,100% { transform: scale(1); } 20% { transform: scale(.78); } 40% { transform: scale(.82) rotate(-6deg); } 55% { transform: scale(.86) rotate(4deg); } 75% { transform: scale(.78); } }
-@keyframes js-onda { from { opacity: .9; transform: scale(.7); } to { opacity: 0; transform: scale(1.5); } }
+
+
+
+
 @keyframes ia-gera { 0%,100% { transform: rotate(0) scale(1); } 40% { transform: rotate(90deg) scale(1.2); } 70% { transform: rotate(180deg) scale(1); } }
 @keyframes ia-escreve { from { stroke-dashoffset: 28; opacity: 1; } 70% { opacity: 1; } to { stroke-dashoffset: 0; opacity: .35; } }
 @keyframes ag-fio { to { stroke-dashoffset: -20; opacity: 1; } }
@@ -944,3 +917,53 @@ a.hab-quadro { cursor: pointer; }
 .wa-flutuante:hover, .wa-flutuante:focus-visible { opacity: 1; transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { .wa-flutuante { transition: none; } .wa-flutuante:hover { transform: none; } }
 @media print { .wa-flutuante { display: none; } }
+
+/* JavaScript: as letras do logo são digitadas, com cursor piscando */
+.js-tampa { opacity: 0; }
+.js-caret { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hab-quadro:is(:hover, :focus-visible, .toca) .tj { animation: js-tampa-j var(--hab-dur) steps(1, end); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .ts { animation: js-tampa-s var(--hab-dur) steps(1, end); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .js-caret { animation: js-caret var(--hab-dur) linear; }
+}
+@keyframes js-tampa-j { 0% { opacity: 1; } 28% { opacity: 0; } }
+@keyframes js-tampa-s { 0% { opacity: 1; } 52% { opacity: 0; } }
+@keyframes js-caret {
+  0% { opacity: 1; transform: translateX(0); }
+  14% { opacity: 0; } 22% { opacity: 1; transform: translateX(0); }
+  28% { transform: translateX(8.2px); } 40% { opacity: 1; }
+  52% { transform: translateX(17.2px); opacity: 1; }
+  62% { opacity: 0; } 70% { opacity: 1; } 80% { opacity: 0; } 88% { opacity: 1; transform: translateX(17.2px); }
+  100% { opacity: 0; transform: translateX(17.2px); }
+}
+
+/* Agentes: o agente leva a tarefa pela rota, que se acende atrás dele, e o nó final confirma */
+.ag-rota { fill: none; stroke: #f97316; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 44; stroke-dashoffset: 44; opacity: 0; }
+.ag-ini, .ag-fim { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .hab-quadro:is(:hover, :focus-visible, .toca) .hab-agente { offset-path: path("M12 14 h10 v10 h14 v10"); offset-rotate: 0deg; animation: ag-anda var(--hab-dur) var(--hab-ease); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .ag-rota { animation: ag-rota var(--hab-dur) var(--hab-ease); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .ag-ini { animation: ag-envia var(--hab-dur) var(--hab-ease); }
+  .hab-quadro:is(:hover, :focus-visible, .toca) .ag-fim { animation: ag-chega var(--hab-dur) var(--hab-ease); }
+}
+@keyframes ag-anda { 0% { offset-distance: 0%; opacity: 0; } 10% { offset-distance: 0%; opacity: 1; } 75% { offset-distance: 100%; opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes ag-rota { 0%, 10% { stroke-dashoffset: 44; opacity: 1; } 75% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes ag-envia { 0% { transform: scale(1); } 8% { transform: scale(1.35); fill: #f97316; } 20% { transform: scale(1); } }
+@keyframes ag-chega { 0%, 72% { transform: scale(1); } 82% { transform: scale(1.45); fill: #f97316; } 100% { transform: scale(1); } }
+
+/* MySQL: só o golfinho salta, o nome fica parado */
+.golfinho { transform-box: fill-box; transform-origin: 60% 80%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hab-quadro:is(:hover, :focus-visible, .toca) .golfinho { animation: golfinho-salta var(--hab-dur) var(--hab-ease); }
+}
+@keyframes golfinho-salta {
+  0% { transform: translate(0, 0) rotate(0); }
+  22% { transform: translate(1px, 1.2px) rotate(8deg); }
+  50% { transform: translate(-3px, -7px) rotate(-28deg); }
+  72% { transform: translate(-1px, -1px) rotate(6deg); }
+  86% { transform: translate(0, .6px) rotate(-2deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+
+/* Ritmo comum das animações dos quadradinhos */
+.hab-grade { --hab-dur: 1.6s; --hab-ease: cubic-bezier(.45, 0, .25, 1); }
