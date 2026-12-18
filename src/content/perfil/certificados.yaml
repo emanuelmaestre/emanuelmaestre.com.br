@@ -1,0 +1,13 @@
+# Os originais mostram CPF, RG e data de nascimento: no site, só o link oficial de validação.
+- id: ia-automacao
+  ordem: 1
+  nome: { pt: "Pós-graduação em IA e Automação", en: "Postgraduate specialization in AI and Automation" }
+  detalhe: { pt: "Faculdade de Tecnologia Rocketseat, concluída em 30/10/2026", en: "Faculdade de Tecnologia Rocketseat, completed on October 30, 2026" }
+  ano: "2026"
+  validacao: "[PENDENTE: link de validação]"
+- id: git-github
+  ordem: 2
+  nome: { pt: "Git e GitHub", en: "Git and GitHub" }
+  detalhe: { pt: "Curso em Vídeo, concluído em 07/12/2022", en: "Curso em Vídeo, completed on December 7, 2022" }
+  ano: "2022"
+  validacao: "[PENDENTE: link de validação]"

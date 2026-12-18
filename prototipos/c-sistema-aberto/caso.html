@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estudo de caso: este portfólio | Emanuel Maestre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="aviso-prototipo">Protótipo do conceito C, Sistema aberto. <a href="../index.html">Ver os três conceitos</a></div>
+<div class="grade" aria-hidden="true"><div class="grade-colunas"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+
+<header class="topo" data-componente="Cabecalho">
+  <a class="marca" href="index.html">Emanuel Maestre</a>
+  <button class="botao-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" class="menu" aria-label="Principal">
+    <a href="index.html#projetos" aria-current="page">Projetos</a>
+    <a href="#">Sobre</a>
+    <a href="#">Currículo</a>
+    <span class="idioma"><a href="#" aria-current="true">PT</a><a href="#" lang="en">EN</a></span>
+    <a class="botao botao-contorno" href="index.html#contato">Contato</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section data-componente="CabecalhoCaso">
+    <p class="trilha"><a href="index.html#projetos">Projetos</a> / Portfólio</p>
+    <h1 class="caso-titulo com-token">Portfólio emanuel<wbr>maestre<wbr>.com.br</h1>
+    <ul class="caso-meta">
+      <li><span>Tipo</span>Pessoal</li>
+      <li><span>Período</span>2026</li>
+      <li><span>Papel</span>Estratégia, design e desenvolvimento</li>
+      <li><span>Código</span><a href="https://github.com/emanuelmaestre/emanuelmaestre.com.br">github.com/emanuelmaestre</a></li>
+    </ul>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-problema" data-componente="Secao">
+    <h2 id="t-problema">Problema</h2>
+    <p>Recrutadores passam poucos segundos em cada portfólio, muitas vezes pelo celular. Eles precisam achar o currículo e um jeito de contato sem procurar. Vagas no exterior pedem a mesma informação em inglês.</p>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-camadas" data-componente="Camadas">
+    <h2 id="t-camadas">Camada por camada</h2>
+    <p>Abra cada camada para ver como o site funciona, da tela até a hospedagem.</p>
+    <div class="camadas">
+      <details class="camada" style="--n:0" open>
+        <summary><strong>Interface</strong><span>O que o visitante vê</span></summary>
+        <div class="camada-corpo">
+          <p>Páginas em português e inglês, tema claro e escuro, e o currículo a dois toques de qualquer página.</p>
+        </div>
+      </details>
+      <details class="camada" style="--n:1">
+        <summary><strong>Componentes</strong><span>Como a página é montada</span></summary>
+        <div class="camada-corpo">
+          <p>Cada parte da página é um componente Astro. Este botão "Ver por dentro" mostra os nomes deles na tela.</p>
+<pre><code>&lt;Layout&gt;
+  &lt;Cabecalho /&gt;
+  &lt;Abertura /&gt;
+  &lt;FichaRapida /&gt;
+  &lt;ListaProjetos&gt;
+    &lt;CartaoProjeto /&gt;
+  &lt;/ListaProjetos&gt;
+  &lt;Contato /&gt;
+  &lt;Rodape /&gt;
+&lt;/Layout&gt;</code></pre>
+        </div>
+      </details>
+      <details class="camada" style="--n:2">
+        <summary><strong>Conteúdo</strong><span>Onde os textos ficam</span></summary>
+        <div class="camada-corpo">
+          <p>Cada projeto é um arquivo Markdown, um por idioma. Para publicar um projeto novo, basta criar o arquivo.</p>
+<pre><code>---
+titulo: Portfólio emanuelmaestre.com.br
+tipo: pessoal
+periodo: 2026
+papel: Estratégia, design e desenvolvimento
+tecnologias: [Astro, TypeScript, CSS, GSAP, Vercel]
+destaque: true
+---</code></pre>
+        </div>
+      </details>
+      <details class="camada" style="--n:3">
+        <summary><strong>Build</strong><span>Como as páginas são geradas</span></summary>
+        <div class="camada-corpo">
+          <p>O Astro gera HTML estático e só envia JavaScript onde há interação. O build falha se encontrar um dado marcado como pendente, então nada incompleto vai ao ar.</p>
+<pre><code>pnpm build</code></pre>
+        </div>
+      </details>
+      <details class="camada" style="--n:4">
+        <summary><strong>Hospedagem e e-mail</strong><span>Como chega ao visitante</span></summary>
+        <div class="camada-corpo">
+          <p>A Vercel entrega as páginas pela CDN, com deploy a cada commit. O formulário valida os dados no servidor e o Resend entrega a mensagem no e-mail do domínio.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-decisoes" data-componente="Secao">
+    <h2 id="t-decisoes">Decisões</h2>
+    <dl class="decisoes">
+      <div><dt>Sem banco de dados</dt><dd>O site não guarda nada. Os arquivos ficam no repositório e a Vercel entrega tudo pela CDN.</dd></div>
+      <div><dt>Português e inglês desde o início</dt><dd>Rotas próprias para cada idioma, sem redirecionar pelo navegador.</dd></div>
+      <div><dt>Currículo em dois toques</dt><dd>O botão aparece na abertura da Home e no menu em todas as páginas.</dd></div>
+      <div><dt>Números medidos, não prometidos</dt><dd>O painel "Ver por dentro" mostra o tempo de carregamento medido no seu navegador.</dd></div>
+    </dl>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-resultado" data-componente="Secao">
+    <h2 id="t-resultado">Resultado</h2>
+    <p>As metas de desempenho e acessibilidade estão definidas. Os números medidos entram aqui depois da publicação.</p>
+  </section>
+</main>
+
+<footer class="rodape" data-componente="Rodape">
+  <p>Emanuel Maestre, Ribeirão Preto, SP</p>
+  <nav aria-label="Rodapé">
+    <a href="https://github.com/emanuelmaestre">GitHub</a>
+    <a href="https://www.linkedin.com/in/emanuel-maestre">LinkedIn</a>
+    <a href="https://leetcode.com/u/emanuelmaestre">LeetCode</a>
+    <a href="#">Currículo</a>
+    <a href="#">Privacidade</a>
+    <a href="https://github.com/emanuelmaestre/emanuelmaestre.com.br">Código deste site</a>
+  </nav>
+</footer>
+
+<button class="inspetor-botao" type="button" aria-expanded="false" aria-controls="painel">Ver por dentro</button>
+<aside id="painel" class="painel" aria-label="Por dentro desta página" hidden>
+  <h2>Por dentro desta página</h2>
+  <p class="painel-nota">Medido agora, neste navegador.</p>
+  <dl class="metricas">
+    <div><dt>Página pronta</dt><dd data-metrica="dom">...</dd></div>
+    <div><dt>Maior elemento na tela (LCP)</dt><dd data-metrica="lcp">...</dd></div>
+    <div><dt>Mudança de layout (CLS)</dt><dd data-metrica="cls">...</dd></div>
+    <div><dt>Arquivos baixados</dt><dd data-metrica="arquivos">...</dd></div>
+    <div><dt>JavaScript</dt><dd data-metrica="js">...</dd></div>
+  </dl>
+  <h3>Tokens</h3>
+  <ul class="tokens">
+    <li><span class="amostra" style="background:#FFFFFF"></span>Fundo #FFFFFF</li>
+    <li><span class="amostra" style="background:#171A21"></span>Texto #171A21</li>
+    <li><span class="amostra" style="background:#4169E1"></span>Sistema #4169E1</li>
+    <li><span class="amostra" style="background:#5B6372"></span>Apoio #5B6372</li>
+  </ul>
+  <p class="painel-nota">Tipografia: Archivo (texto e títulos) e JetBrains Mono (estas etiquetas).</p>
+</aside>
+<script src="script.js"></script>
+</body>
+</html>

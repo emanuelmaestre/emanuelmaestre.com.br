@@ -37,6 +37,7 @@ Ficam de fora: bibliotecas de componentes prontos (21st, shadcn, Magic UI, Spect
 
 - Repositório público `emanuelmaestre/emanuelmaestre.com.br` criado em 17/12/2026, com autorização.
 - Conectar o projeto à Vercel.
-- Criar contas no Resend, no Umami Cloud e na Cloudflare (Turnstile).
+- Criar a conta no Umami Cloud.
+- Cadastrar a variável `TELEFONE_CONTATO` na Vercel.
 - Configurar o DNS do domínio, inclusive o e-mail contato@.
 - Instalar o Node.js 26, se ele quiser seguir a versão padrão da Vercel.

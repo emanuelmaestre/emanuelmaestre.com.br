@@ -4,6 +4,26 @@ Decisão nova entra no topo, com data e motivo.
 
 | Data | Decisão | Motivo |
 |---|---|---|
+| 18/12/2026 | Currículo em PDF com uma página A4 | Recrutador lê mais rápido, e todo o conteúdo coube com o estilo de impressão compacto |
+| 18/12/2026 | PDFs e testes locais com o Edge do Windows; Chromium do Playwright só no CI | Evita baixar outro navegador no computador do Emanuel |
+| 18/12/2026 | Frase "estou aberto a oportunidades no Brasil e no exterior" retirada do Sobre (PT e EN) | Pedido do Emanuel, como já tinha sido feito na Home |
+| 18/12/2026 | Sem estudo de caso: nenhuma página por projeto. O cartão em Projetos e na Home leva direto ao site publicado ou ao código | Pedido do Emanuel. Substitui as decisões anteriores sobre o estudo de caso |
+| 18/12/2026 | Dados do perfil em `src/content/perfil/`, um YAML por seção | Esquema de validação próprio para cada seção |
+| 18/12/2026 | Transição entre páginas com a View Transition nativa (CSS), sem o roteador do Astro | Zero JavaScript e sem reiniciar os scripts a cada página |
+| 18/12/2026 | Build de produção marcado por `SITE_PRODUCAO=1`; só ele falha com `[PENDENTE]` | Prévias e o ambiente local continuam mostrando o que falta |
+| 18/12/2026 | Resultado do estudo de caso opcional; a seção some sem ele | As métricas só existem depois da publicação, e a publicação não pode ter `[PENDENTE]` |
+| 18/12/2026 | Arquitetura da Etapa 06 aprovada por Emanuel, com build, testes, PDFs e deploy pelo GitHub Actions e sem GSAP | Pedido para seguir com o projeto depois da proposta em `docs/arquitetura.md` |
+| 17/12/2026 | Frase "Aberto a oportunidades no Brasil e no exterior." retirada da Home (PT e EN) | Pedido do Emanuel. O texto do Sobre continua com a frase "estou aberto a oportunidades no Brasil e no exterior" |
+| 17/12/2026 | Wireframes da Etapa 05 aprovados por Emanuel | Revisão das 8 páginas em `prototipos/wireframes/` |
+| 17/12/2026 | Etapa 05 feita: wireframes navegáveis das 8 páginas da Fase 1 em `prototipos/wireframes/`, com os componentes reais | Avaliar a estrutura já com a aparência final, em 360, 768 e 1440 px |
+| 17/12/2026 | Menu do celular em `<dialog>` modal, com o estado lido do atributo `open` | Foco preso e Esc nativos; o evento `close` não chegou em um dos testes |
+| 17/12/2026 | Cartão de projeto clicável por inteiro, pelo link do título | Alvo de toque maior sem repetir links para leitores de tela |
+| 17/12/2026 | Leituras e ficha do estudo de caso com linhas nas bordas dos itens | Com número ímpar de itens, o fundo cinza da grade aparecia como um bloco vazio |
+| 17/12/2026 | Onda da Home encurtada para 1.000 ms após 200 ms de espera (antes 1.700 ms após 350 ms) | A seção 06 limita a animação de entrada da Home a 1,2 s |
+| 17/12/2026 | Aprovação 3: design system do conceito Sinal (`prototipos/design-system/`), com temas claro e escuro, tokens de cor, tipografia, espaço e movimento, e componentes. Detalhes em `docs/design-system.md` e `docs/motion.md` | Aprovado por Emanuel |
+| 17/12/2026 | Sem formulário de contato. O contato é pelo WhatsApp (canal principal, link `wa.me` com mensagem pronta) e por e-mail (`mailto:`, com Gmail e Outlook na web e botão de copiar como alternativas). Saem Astro Actions, Resend, Turnstile e o adaptador da Vercel; o site fica todo estático. A variável do telefone passa a se chamar `TELEFONE_CONTATO` e alimenta o PDF e o botão do WhatsApp | Pedido do Emanuel. O site fica com menos peças para manter e não guarda dados de ninguém |
+| 17/12/2026 | Aprovação 2: conceito visual B, Sinal (`prototipos/b-sinal/`). Anton nos títulos, Geist no texto, Geist Mono nas leituras, fundo grafite e onda que vira sinal limpo na abertura | Escolhido por Emanuel entre os três protótipos |
+| 17/12/2026 | Aprovação 1: os 7 pontos da seção 6 de `docs/mapa-do-site.md` (rotas PT/EN, menu, linha descritiva, frase de disponibilidade, texto do Sobre, habilidades dentro de Sobre e Currículo, link para o código no rodapé) | Aprovado por Emanuel |
 | 17/12/2026 | Código do site no repositório público `emanuelmaestre/emanuelmaestre.com.br` | O código também serve de prova técnica para recrutadores |
 | 17/12/2026 | README de apresentação publicado em `emanuelmaestre/emanuelmaestre` (aparece no perfil do GitHub) | Autorizado por Emanuel; link do site e e-mail entram quando estiverem funcionando |
 | 17/12/2026 | Repositório iniciado e prompt mestre v2 dividido em `CLAUDE.md` e `docs/` | Cada sessão do Claude Code carrega as regras sem depender do histórico da conversa |

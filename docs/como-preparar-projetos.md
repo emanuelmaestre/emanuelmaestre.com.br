@@ -25,46 +25,32 @@ Repositórios de exercício ou teste que não ajudam a imagem podem ficar privad
 - Nome do projeto.
 - Tipo: acadêmico, pessoal, open source ou cliente.
 - Data ou período.
-- O problema, em duas ou três frases.
-- O que você fez nele.
+- Resumo de uma linha: o que o projeto faz.
 - Tecnologias usadas.
-- Resultado. Use números só se forem verificáveis.
 - Links: repositório, site publicado, vídeo.
-- Imagens: prints ou GIF, em boa resolução.
+- Imagens: prints ou GIF, em boa resolução, para o README do repositório.
 
-Candidatos já conhecidos: desafios da pós em IA e Automação (Rocketseat), o Pitch da pós em Big Data e o próprio portfólio, que será o primeiro estudo de caso.
+Candidatos já conhecidos: desafios da pós em IA e Automação (Rocketseat), o Pitch da pós em Big Data e o próprio portfólio, que já está no site.
 
 ## 3. Preencher o modelo
 
-Cada projeto vira um arquivo Markdown no site, em português e em inglês. Copie o modelo abaixo, preencha o que tiver e deixe `[PENDENTE]` no que faltar. O site não publica nada que ainda tenha `[PENDENTE]`.
+O site não tem página própria para cada projeto: o cartão leva direto ao site publicado ou ao repositório. Por isso o README do repositório é onde o projeto é explicado com calma.
+
+Cada projeto vira um arquivo em `src/content/projetos/pt/` e outro com o mesmo nome em `src/content/projetos/en/`. Copie o modelo abaixo e preencha. O que faltar fica como `[PENDENTE]`, e o site não publica nada que ainda tenha `[PENDENTE]`.
 
 ```markdown
 ---
 titulo: "[PENDENTE]"
-tipo: "academico"          # academico | pessoal | open-source | cliente
-periodo: "[PENDENTE]"      # ex.: "2026" ou "mar. a jun. de 2026"
-resumo: "[PENDENTE]"       # até três linhas: problema, solução, resultado
+tipo: academico            # academico | pessoal | open-source | cliente
+ano: "[PENDENTE]"          # ex.: "2026"
+resumo: "[PENDENTE]"       # uma linha: o que o projeto faz
 tecnologias: []            # ex.: ["Python", "JavaScript", "MySQL"]
-papel: "[PENDENTE]"        # o que você fez
 links:
-  repositorio: ""
-  site: ""
-  video: ""
-capa: ""                   # caminho da imagem principal
-destaque: false            # true para aparecer na Home
+  repositorio: "https://github.com/emanuelmaestre/..."
+  site: ""                 # se tiver, o cartão leva ao site em vez do código
+destaque: false            # true para aparecer na Home (até três)
+ordem: 10                  # menor aparece primeiro
 ---
-
-## Problema
-
-## O que eu fiz
-
-## Decisões técnicas
-
-## Arquitetura
-
-## Resultado
-
-## O que faria diferente hoje
 ```
 
 Se escrever só a versão em português, a versão em inglês pode ser feita depois e revisada antes de publicar.

@@ -1,0 +1,17 @@
+# Experiência: só cargo, empresa e período, por decisão do Emanuel.
+- id: padrao-pratico-gerente
+  ordem: 1
+  cargo: { pt: "Gerente Administrativo", en: "Administrative Manager" }
+  empresa: "Padrão Prático Postes de Concreto"
+  periodo: { pt: "2017 até hoje", en: "2017 to present" }
+  atual: true
+- id: keiji-nissan
+  ordem: 2
+  cargo: { pt: "Operador de Máquina", en: "Machine Operator" }
+  empresa: "Keiji Nissan"
+  periodo: { pt: "2015 a 2017", en: "2015 to 2017" }
+- id: padrao-pratico-assistente
+  ordem: 3
+  cargo: { pt: "Assistente Administrativo", en: "Administrative Assistant" }
+  empresa: "Padrão Prático Postes de Concreto"
+  periodo: { pt: "2011 a 2014", en: "2011 to 2014" }

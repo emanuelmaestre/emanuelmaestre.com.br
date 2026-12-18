@@ -1,0 +1,49 @@
+# Verifica cada pull request e cada envio para a main: tipos, testes de unidade,
+# build com os PDFs e testes no navegador (larguras, temas, acessibilidade).
+# O deploy na Vercel entra na Etapa 08, depois das autorizações.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Sem o segredo cadastrado, o build passa e o botão do WhatsApp mostra [PENDENTE]
+      TELEFONE_CONTATO: ${{ secrets.TELEFONE_CONTATO }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Tipos
+        run: pnpm check
+      - name: Testes de unidade
+        run: pnpm test
+      - name: Navegador do Playwright
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Build e PDFs
+        run: pnpm build
+      - name: Testes no navegador
+        run: pnpm test:e2e
+      - name: Relatório dos testes
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: relatorio-playwright
+          path: test-results/
+          retention-days: 7

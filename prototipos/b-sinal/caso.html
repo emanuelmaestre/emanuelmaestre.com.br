@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Estudo de caso: este portfólio | Emanuel Maestre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="aviso-prototipo">Protótipo do conceito B, Sinal. <a href="../index.html">Ver os três conceitos</a></div>
+
+<header class="topo">
+  <a class="marca" href="index.html">Emanuel Maestre</a>
+  <button class="botao-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" class="menu" aria-label="Principal">
+    <a href="index.html#projetos" aria-current="page">Projetos</a>
+    <a href="#">Sobre</a>
+    <a href="#">Currículo</a>
+    <span class="idioma"><a href="#" aria-current="true">PT</a><a href="#" lang="en">EN</a></span>
+    <a class="botao botao-contorno" href="index.html#contato">Contato</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <p class="trilha"><a href="index.html#projetos">Projetos</a> / Portfólio</p>
+  <h1 class="caso-titulo">Portfólio emanuel<wbr>maestre<wbr>.com.br</h1>
+  <ul class="caso-meta">
+    <li><span>Tipo</span>Pessoal</li>
+    <li><span>Período</span>2026</li>
+    <li><span>Papel</span>Estratégia, design e desenvolvimento</li>
+    <li><span>Código</span><a href="https://github.com/emanuelmaestre/emanuelmaestre.com.br">github.com/emanuelmaestre</a></li>
+  </ul>
+
+  <section class="bloco" aria-labelledby="t-problema">
+    <h2 id="t-problema">Problema</h2>
+    <p>Recrutadores passam poucos segundos em cada portfólio, muitas vezes pelo celular. Eles precisam achar o currículo e um jeito de contato sem procurar. Vagas no exterior pedem a mesma informação em inglês.</p>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-arq">
+    <h2 id="t-arq">Caminho do sinal</h2>
+    <p class="caminho-titulo">Do conteúdo ao visitante</p>
+    <ol class="caminho">
+      <li style="--d:0s"><strong>Conteúdo</strong><span>Markdown, PT e EN</span><p>Projetos e textos ficam em arquivos, um por idioma.</p></li>
+      <li style="--d:.45s"><strong>Build</strong><span>Astro, TypeScript</span><p>Gera páginas estáticas e só envia JavaScript onde há interação.</p></li>
+      <li style="--d:.9s"><strong>Páginas estáticas</strong><span>HTML, CSS, pouco JS</span><p>Páginas leves, que abrem rápido no 4G.</p></li>
+      <li style="--d:1.35s"><strong>CDN</strong><span>Vercel</span><p>Hospedagem com deploy a cada commit.</p></li>
+    </ol>
+    <p class="caminho-titulo">Do visitante ao contato</p>
+    <ol class="caminho caminho-curto">
+      <li style="--d:0s"><strong>WhatsApp</strong><span>wa.me</span><p>Abre a conversa com uma mensagem pronta, no app ou no WhatsApp Web.</p></li>
+      <li style="--d:.6s"><strong>E-mail</strong><span>mailto</span><p>Abre o app de e-mail do aparelho, com opção de copiar o endereço.</p></li>
+    </ol>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-decisoes">
+    <h2 id="t-decisoes">Decisões</h2>
+    <dl class="decisoes">
+      <div><dt>Sem servidor nem banco de dados</dt><dd>O site é todo estático e não guarda dados de ninguém. A Vercel entrega as páginas pela CDN e o contato vai direto para o WhatsApp ou o e-mail.</dd></div>
+      <div><dt>Português e inglês desde o início</dt><dd>Rotas próprias para cada idioma, sem redirecionar pelo navegador.</dd></div>
+      <div><dt>Currículo em dois toques</dt><dd>O botão aparece na abertura da Home e no menu em todas as páginas.</dd></div>
+      <div><dt>Movimento só onde explica</dt><dd>A onda mostra a ideia do slogan uma vez. Com movimento reduzido, ela já aparece limpa.</dd></div>
+    </dl>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-resultado">
+    <h2 id="t-resultado">Resultado</h2>
+    <p>As metas de desempenho e acessibilidade estão definidas. Os números medidos entram aqui depois da publicação.</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Emanuel Maestre, Ribeirão Preto, SP</p>
+  <nav aria-label="Rodapé">
+    <a href="https://github.com/emanuelmaestre">GitHub</a>
+    <a href="https://www.linkedin.com/in/emanuel-maestre">LinkedIn</a>
+    <a href="https://leetcode.com/u/emanuelmaestre">LeetCode</a>
+    <a href="#">Currículo</a>
+    <a href="#">Privacidade</a>
+    <a href="https://github.com/emanuelmaestre/emanuelmaestre.com.br">Código deste site</a>
+  </nav>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

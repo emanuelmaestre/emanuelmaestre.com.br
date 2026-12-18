@@ -1,0 +1,158 @@
+---
+import { Font } from "astro:assets";
+import { PUBLIC_UMAMI_ID } from "astro:env/client";
+import Icones from "../components/Icones.astro";
+import Icone from "../components/Icone.astro";
+import Perfis from "../components/Perfis.astro";
+import BotaoWhatsapp from "../components/BotaoWhatsapp.astro";
+import Seo from "../components/Seo.astro";
+import { tx } from "../i18n/textos";
+import { LANG_HTML, rota, type Idioma, type Pagina } from "../i18n/rotas";
+import { PERFIS } from "../lib/perfil";
+import { linkEmail } from "../lib/contato";
+import "../estilos/tokens.css";
+import "../estilos/base.css";
+
+interface Props {
+  idioma: Idioma;
+  titulo: string;
+  descricao: string;
+  /** Página do menu que fica marcada como atual. */
+  pagina?: Pagina;
+  /** Endereço desta página em cada idioma, para o seletor PT/EN e o hreflang. */
+  caminhos: { pt: string; en: string };
+  jsonLd?: object[];
+  semIndice?: boolean;
+  classeMain?: string;
+}
+const { idioma, titulo, descricao, pagina, caminhos, jsonLd, semIndice, classeMain } = Astro.props;
+const atual = (p: Pagina) => (p === pagina ? "page" : undefined);
+const menu: Pagina[] = ["projetos", "sobre", "curriculo"];
+const nomeMenu: Record<Pagina, string> = {
+  inicio: tx("menuInicio", idioma),
+  projetos: tx("menuProjetos", idioma),
+  sobre: tx("menuSobre", idioma),
+  curriculo: tx("menuCurriculo", idioma),
+  contato: tx("menuContato", idioma),
+  privacidade: tx("privacidade", idioma),
+};
+const aba = tx("novaAba", idioma);
+const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
+---
+<!doctype html>
+<html lang={LANG_HTML[idioma]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem("tema");
+        if (t === "claro" || t === "escuro") document.documentElement.dataset.tema = t;
+      } catch (_) {}
+    </script>
+    <Seo titulo={titulo} descricao={descricao} idioma={idioma} caminhos={caminhos} jsonLd={jsonLd} semIndice={semIndice} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171A21" media="(prefers-color-scheme: dark)" />
+    <Font cssVariable="--f-anton" preload />
+    <Font cssVariable="--f-geist" preload={[{ weight: "400" }]} />
+    <Font cssVariable="--f-geist-mono" />
+    {umami && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={PUBLIC_UMAMI_ID} />}
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">{tx("pular", idioma)}</a>
+    <Icones />
+    <header class="topo">
+      <div class="envoltorio topo-dentro">
+        <a class="marca" href={rota("inicio", idioma)}><Icone nome="sinal" class="marca-icone" /><span>Emanuel Maestre</span></a>
+        <nav class="menu-desktop" aria-label={tx("menuPrincipal", idioma)}>
+          {menu.map((p) => <a href={rota(p, idioma)} aria-current={atual(p)}>{nomeMenu[p]}</a>)}
+        </nav>
+        <div class="topo-controles">
+          <span class="idioma" role="group" aria-label={tx("idioma", idioma)}>
+            <a href={caminhos.pt} aria-current={idioma === "pt" ? "true" : undefined} lang="pt-BR" hreflang="pt-BR" aria-label="PT, Português">PT</a>
+            <a href={caminhos.en} aria-current={idioma === "en" ? "true" : undefined} lang="en" hreflang="en" aria-label="EN, English">EN</a>
+          </span>
+          <button class="botao-icone botao-tema" type="button" aria-label={tx("mudarTema", idioma)} data-rotulo-claro={tx("temaClaro", idioma)} data-rotulo-escuro={tx("temaEscuro", idioma)}>
+            <Icone nome="sol" class="tema-sol" /><Icone nome="lua" class="tema-lua" />
+          </button>
+        </div>
+        <a class="botao botao-contorno botao-contato" href={rota("contato", idioma)} aria-current={atual("contato")}>{tx("menuContato", idioma)}</a>
+        <button class="botao-icone botao-menu" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label={tx("abrirMenu", idioma)}>
+          <Icone nome="menu" />
+        </button>
+      </div>
+    </header>
+
+    <dialog class="menu-movel" id="menu-movel" aria-label={tx("menu", idioma)}>
+      <div class="menu-movel-topo">
+        <a class="marca" href={rota("inicio", idioma)}><Icone nome="sinal" class="marca-icone" /><span>Emanuel Maestre</span></a>
+        <button class="botao-icone fechar-menu" type="button" aria-label={tx("fecharMenu", idioma)} autofocus><Icone nome="fechar" /></button>
+      </div>
+      <nav aria-label={tx("menuPrincipal", idioma)}>
+        {(["inicio", "projetos", "sobre", "curriculo", "contato"] as Pagina[]).map((p) => <a href={rota(p, idioma)} aria-current={atual(p)}>{nomeMenu[p]}</a>)}
+      </nav>
+      <BotaoWhatsapp idioma={idioma} />
+      <div class="menu-movel-rodape">
+        <Perfis idioma={idioma} />
+        <div class="menu-movel-ajustes">
+          <span class="idioma" role="group" aria-label={tx("idioma", idioma)}>
+            <a href={caminhos.pt} aria-current={idioma === "pt" ? "true" : undefined} lang="pt-BR" hreflang="pt-BR" aria-label="PT, Português">PT</a>
+            <a href={caminhos.en} aria-current={idioma === "en" ? "true" : undefined} lang="en" hreflang="en" aria-label="EN, English">EN</a>
+          </span>
+          <button class="botao-icone botao-tema" type="button" aria-label={tx("mudarTema", idioma)} data-rotulo-claro={tx("temaClaro", idioma)} data-rotulo-escuro={tx("temaEscuro", idioma)}>
+            <Icone nome="sol" class="tema-sol" /><Icone nome="lua" class="tema-lua" />
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <main id="conteudo" class:list={["envoltorio", classeMain]}>
+      <slot />
+    </main>
+
+    <footer class="rodape">
+      <div class="envoltorio rodape-grade">
+        <div>
+          <p class="rodape-nome">Emanuel Maestre</p>
+          <p class="rodape-slogan">{tx("sloganInteiro", idioma)}</p>
+        </div>
+        <nav class="rodape-links" aria-label={tx("rodape", idioma)}>
+          <div>
+            <p class="leitura">{tx("rodapeContato", idioma)}</p>
+            <ul>
+              <li><a href={rota("contato", idioma)}>WhatsApp</a></li>
+              <li><a href={linkEmail(tx("assuntoEmail", idioma))} data-umami-event="abrir-email">{tx("email", idioma)}</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="leitura">{tx("rodapePerfis", idioma)}</p>
+            <ul>
+              <li><a href={PERFIS.github} target="_blank" rel="noopener" data-umami-event="abrir-perfil" data-umami-event-rede="github">GitHub<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
+              <li><a href={PERFIS.linkedin} target="_blank" rel="noopener" data-umami-event="abrir-perfil" data-umami-event-rede="linkedin">LinkedIn<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
+              <li><a href={PERFIS.leetcode} target="_blank" rel="noopener" data-umami-event="abrir-perfil" data-umami-event-rede="leetcode">LeetCode<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="leitura">{tx("rodapeSite", idioma)}</p>
+            <ul>
+              <li><a href={rota("curriculo", idioma)}>{tx("menuCurriculo", idioma)}</a></li>
+              <li><a href={rota("privacidade", idioma)}>{tx("privacidade", idioma)}</a></li>
+              <li><a href={PERFIS.codigo} target="_blank" rel="noopener">{tx("codigoDoSite", idioma)}<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="envoltorio rodape-base">
+        <p>{tx("cidade", idioma)}</p>
+        <p>emanuelmaestre.com.br</p>
+      </div>
+    </footer>
+
+    <script>
+      import "../scripts/tema";
+      import "../scripts/cabecalho";
+      import "../scripts/menu";
+    </script>
+  </body>
+</html>

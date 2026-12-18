@@ -22,3 +22,6 @@ Thumbs.db
 *.log
 .vscode/*
 !.vscode/extensions.json
+
+# Saída do Playwright MCP
+.playwright-mcp/

@@ -4,11 +4,11 @@ As seções mantêm a numeração do prompt mestre v2, então "seção 19" em qu
 
 ## 26. Fases
 
-Fase 1, lançamento: tudo em português e inglês. Home, Projetos (estrutura pronta, com os estudos de caso que existirem), Sobre, Currículo, Contato, Privacidade, 404, SEO, dados estruturados, analytics e formulário funcionando.
+Fase 1, lançamento: tudo em português e inglês. Home, Projetos (estrutura pronta, com os projetos que existirem), Sobre, Currículo, Contato, Privacidade, 404, SEO, dados estruturados, analytics e contato funcionando (WhatsApp e e-mail).
 
 Fase 2: página de Serviços, Laboratório, página de certificações, integração automatizada com GitHub.
 
-Fase 3: artigos, novos estudos de caso, refinamentos de motion.
+Fase 3: artigos, novos projetos, refinamentos de motion.
 
 ## 27. Metodologia e pontos de aprovação
 
@@ -19,14 +19,14 @@ Fase 3: artigos, novos estudos de caso, refinamentos de motion.
 5. Wireframes responsivos de todas as páginas da Fase 1.
 6. Arquitetura técnica: stack, integrações, hospedagem e modelo de conteúdo.
 7. Desenvolvimento página por página, cada uma passando pelo critério de aceite da seção 19.
-8. Integrações: GitHub, LinkedIn, LeetCode, formulário, e-mail, analytics e indexação, conforme autorizações.
+8. Integrações: GitHub, LinkedIn, LeetCode, WhatsApp, e-mail, analytics e indexação, conforme autorizações.
 9. Auditoria: funcionamento, segurança, acessibilidade, responsividade, performance e SEO.
 10. Refinamento.
 11. Publicação: domínio, hospedagem, deploy e indexação. Aprovação 4.
 
 ## 29. Auditoria final e entregáveis
 
-Verificar originalidade, consistência da marca, motion, links (incluindo GitHub, LinkedIn e LeetCode), formulário, recebimento do e-mail, download do currículo, responsividade nas larguras da seção 19, navegadores, acessibilidade, segurança, performance, SEO, dados estruturados, indexação e custos. Apresentar evidências dos testes, problemas encontrados, correções e limitações restantes. Nenhum recurso é declarado funcional sem ter sido testado.
+Verificar originalidade, consistência da marca, motion, links (incluindo GitHub, LinkedIn e LeetCode), links de WhatsApp e e-mail no celular e no computador, recebimento do e-mail, download do currículo, responsividade nas larguras da seção 19, navegadores, acessibilidade, segurança, performance, SEO, dados estruturados, indexação e custos. Apresentar evidências dos testes, problemas encontrados, correções e limitações restantes. Nenhum recurso é declarado funcional sem ter sido testado.
 
 Entregáveis:
 

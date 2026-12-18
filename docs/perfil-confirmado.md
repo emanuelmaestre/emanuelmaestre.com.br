@@ -12,7 +12,7 @@ Por decisão dele, o site não mostra cargo-alvo, nível nem modalidade (CLT, PJ
 
 - Nome completo: Emanuel Maestre dos Santos. Marca: Emanuel Maestre.
 - Cidade: Ribeirão Preto, SP.
-- Telefone: autorizado por Emanuel em 17/12/2026 para o PDF do currículo. O número não fica no repositório: entra no build pela variável de ambiente `CURRICULO_TELEFONE`, configurada na Vercel. As páginas do site não mostram o telefone.
+- Telefone: autorizado por Emanuel em 17/12/2026 para o PDF do currículo e para o botão do WhatsApp no site. O número não fica no repositório: entra no build pela variável de ambiente `TELEFONE_CONTATO`, configurada na Vercel. As páginas não mostram o número escrito; ele existe só dentro do link do WhatsApp.
 - GitHub: `emanuelmaestre` (github.com/emanuelmaestre).
 - LinkedIn: `emanuel-maestre` (linkedin.com/in/emanuel-maestre).
 - LeetCode: `emanuelmaestre` (leetcode.com/u/emanuelmaestre). Perfil ainda sem problemas resolvidos em 17/12/2026, então o site mostra só ícone e link, sem estatísticas.

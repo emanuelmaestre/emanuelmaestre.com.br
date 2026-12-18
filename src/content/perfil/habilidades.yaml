@@ -1,0 +1,31 @@
+# Só habilidades confirmadas. href liga a habilidade a um código ou perfil.
+- id: linguagens
+  ordem: 1
+  grupo: { pt: "Linguagens", en: "Languages" }
+  itens:
+    - { pt: "Python", en: "Python" }
+    - { pt: "JavaScript", en: "JavaScript", href: "https://github.com/emanuelmaestre/emanuelmaestre.com.br" }
+    - { pt: "Java", en: "Java" }
+- id: ia
+  ordem: 2
+  grupo: { pt: "IA e automação", en: "AI and automation" }
+  itens:
+    - { pt: "IA generativa", en: "Generative AI" }
+    - { pt: "agentes", en: "AI agents" }
+    - { pt: "automação de processos", en: "process automation" }
+- id: dados
+  ordem: 3
+  grupo: { pt: "Dados", en: "Data" }
+  itens:
+    - { pt: "Análise de dados e inteligência de negócios", en: "Data analysis and business intelligence" }
+    - { pt: "MySQL", en: "MySQL" }
+- id: ferramentas
+  ordem: 4
+  grupo: { pt: "Ferramentas", en: "Tools" }
+  itens:
+    - { pt: "Git e GitHub", en: "Git and GitHub" }
+- id: algoritmos
+  ordem: 5
+  grupo: { pt: "Algoritmos", en: "Algorithms" }
+  itens:
+    - { pt: "Prática no LeetCode", en: "Practice on LeetCode", href: "https://leetcode.com/u/emanuelmaestre" }

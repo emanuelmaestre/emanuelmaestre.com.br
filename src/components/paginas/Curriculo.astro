@@ -1,0 +1,149 @@
+---
+// O currículo é uma página só, usada também para gerar o PDF (ferramentas/gerar-pdf.ts).
+// O telefone não aparece aqui: o gerador do PDF acrescenta a linha em [data-telefone].
+import Base from "../../layouts/Base.astro";
+import Icone from "../Icone.astro";
+import Txt from "../Txt.astro";
+import { porIdioma, t, tx } from "../../i18n/textos";
+import { ROTAS, rota, type Idioma } from "../../i18n/rotas";
+import { secao, projetos, PDF, PERFIS, CURRICULO_ATUALIZADO } from "../../lib/perfil";
+import { EMAIL, linkEmail } from "../../lib/contato";
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const T = porIdioma(
+  {
+    pt: {
+      titulo: "Currículo | Emanuel Maestre",
+      descricao: "Currículo de Emanuel Maestre, em HTML e PDF.",
+      h1: "Currículo",
+      baixar: "Baixar PDF",
+      outro: "PDF em inglês",
+      atualizado: "Atualizado em",
+      resumo: "Resumo",
+      resumoTexto: "Engenheiro da Computação com pós-graduação em IA e Automação e pós em Big Data. Trabalho com IA generativa, agentes, automação e análise de dados.",
+      formacao: "Formação",
+      experiencia: "Experiência",
+      habilidades: "Habilidades",
+      cursos: "Cursos",
+      idiomas: "Idiomas",
+      projetos: "Projetos",
+    },
+    en: {
+      titulo: "Resume | Emanuel Maestre",
+      descricao: "Resume of Emanuel Maestre, in HTML and PDF.",
+      h1: "Resume",
+      baixar: "Download PDF",
+      outro: "PDF in Portuguese",
+      atualizado: "Updated on",
+      resumo: "Summary",
+      resumoTexto: "Computer Engineer with a postgraduate specialization in AI and Automation and postgraduate studies in Big Data. I work with generative AI, AI agents, automation and data analysis.",
+      formacao: "Education",
+      experiencia: "Experience",
+      habilidades: "Skills",
+      cursos: "Courses",
+      idiomas: "Languages",
+      projetos: "Projects",
+    },
+  },
+  idioma,
+);
+const outro = idioma === "pt" ? "en" : "pt";
+const [formacao, experiencia, habilidades, cursos, idiomas, lista] = await Promise.all([
+  secao("formacao"),
+  secao("experiencia"),
+  secao("habilidades"),
+  secao("cursos"),
+  secao("idiomas"),
+  projetos(idioma),
+]);
+const semEsquema = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
+---
+<Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="curriculo" caminhos={ROTAS.curriculo}>
+  <div class="pagina-topo">
+    <h1 class="titulo-pagina">{T.h1}</h1>
+    <div class="acoes cv-acoes">
+      <a class="botao botao-cheio" href={PDF[idioma]} download data-umami-event="baixar-curriculo" data-umami-event-idioma={idioma}><Icone nome="baixar" />{T.baixar}</a>
+      <a class="botao botao-contorno" href={PDF[outro]} download hreflang={outro === "en" ? "en" : "pt-BR"} data-umami-event="baixar-curriculo" data-umami-event-idioma={outro}><Icone nome="baixar" />{T.outro}</a>
+    </div>
+    <p class="cv-atualizado">{T.atualizado} {CURRICULO_ATUALIZADO[idioma]}</p>
+  </div>
+
+  <article class="cv" aria-labelledby="cv-nome">
+    <header>
+      <h2 class="cv-nome" id="cv-nome">Emanuel Maestre</h2>
+      <p class="cv-linha">{tx("linhaDescritiva1", idioma)} · {tx("linhaDescritiva2", idioma)}</p>
+      <ul class="cv-contatos">
+        <li>{tx("cidade", idioma)}</li>
+        <li data-telefone hidden></li>
+        <li><a href={linkEmail(tx("assuntoEmail", idioma))}>{EMAIL}</a></li>
+        <li><a href={PERFIS.linkedin}>{semEsquema(PERFIS.linkedin)}</a></li>
+        <li><a href={PERFIS.github}>{semEsquema(PERFIS.github)}</a></li>
+        <li><a href={new URL(rota("inicio", idioma), Astro.site).href}>emanuelmaestre.com.br{idioma === "en" ? "/en" : ""}</a></li>
+      </ul>
+    </header>
+    <section class="cv-secao" aria-labelledby="cv-resumo">
+      <h3 id="cv-resumo">{T.resumo}</h3>
+      <p>{T.resumoTexto}</p>
+    </section>
+    <section class="cv-secao" aria-labelledby="cv-formacao">
+      <h3 id="cv-formacao">{T.formacao}</h3>
+      <div>
+        {
+          formacao.map((f) => (
+            <div class="cv-item">
+              <strong>{t(f.curso, idioma)}</strong>, {t(f.periodo, idioma)}
+              <span class="local">{f.instituicao}{f.detalhe && `, ${t(f.detalhe, idioma)}`}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+    <section class="cv-secao" aria-labelledby="cv-exp">
+      <h3 id="cv-exp">{T.experiencia}</h3>
+      <div>
+        {
+          experiencia.map((e) => (
+            <div class="cv-item">
+              <strong>{t(e.cargo, idioma)}</strong>, {t(e.periodo, idioma)}
+              <span class="local">{e.empresa}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+    <section class="cv-secao" aria-labelledby="cv-hab">
+      <h3 id="cv-hab">{T.habilidades}</h3>
+      <div>
+        {habilidades.map((g) => <div class="cv-item">{t(g.grupo, idioma)}: {g.itens.map((i) => t(i, idioma)).join(", ")}.</div>)}
+      </div>
+    </section>
+    <section class="cv-secao" aria-labelledby="cv-cursos">
+      <h3 id="cv-cursos">{T.cursos}</h3>
+      <div>
+        {cursos.map((c) => <div class="cv-item">{t(c.nome, idioma)}, {c.instituicao}, {t(c.periodo, idioma)}</div>)}
+      </div>
+    </section>
+    <section class="cv-secao" aria-labelledby="cv-idiomas">
+      <h3 id="cv-idiomas">{T.idiomas}</h3>
+      <p><Txt texto={idiomas.map((i) => `${t(i.nome, idioma)}: ${t(i.nivel, idioma)}`).join(". ")} /></p>
+    </section>
+    {
+      lista.length > 0 && (
+        <section class="cv-secao" aria-labelledby="cv-proj">
+          <h3 id="cv-proj">{T.projetos}</h3>
+          <div>
+            {lista.map((p) => (
+              <div class="cv-item">
+                <strong>{p.data.titulo}</strong>, {p.data.ano}
+                <span class="local"><Txt texto={p.data.resumo} /></span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </article>
+</Base>

@@ -1,0 +1,8 @@
+---
+// Texto que pode conter [PENDENTE]: o marcador ganha destaque e o resto é escapado.
+import { marcarPendente } from "../lib/pendente";
+interface Props {
+  texto: string;
+}
+---
+<Fragment set:html={marcarPendente(Astro.props.texto)} />

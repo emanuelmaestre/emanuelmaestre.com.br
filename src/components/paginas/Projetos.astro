@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+import CartaoProjeto from "../CartaoProjeto.astro";
+import { porIdioma } from "../../i18n/textos";
+import { ROTAS, type Idioma } from "../../i18n/rotas";
+import { projetos } from "../../lib/perfil";
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const T = porIdioma(
+  {
+    pt: {
+      titulo: "Projetos | Emanuel Maestre",
+      descricao: "Projetos de Emanuel Maestre, com links para o código.",
+      h1: "Projetos",
+      intro: "Projetos que desenvolvi, com o link para o código ou para o site de cada um.",
+      lista: "Lista de projetos",
+    },
+    en: {
+      titulo: "Projects | Emanuel Maestre",
+      descricao: "Projects by Emanuel Maestre, with links to the code.",
+      h1: "Projects",
+      intro: "Projects I have built, each with a link to its code or live site.",
+      lista: "Project list",
+    },
+  },
+  idioma,
+);
+const lista = await projetos(idioma);
+---
+<Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="projetos" caminhos={ROTAS.projetos}>
+  <div class="pagina-topo">
+    <h1 class="titulo-pagina">{T.h1}</h1>
+    <p class="destaque">{T.intro}</p>
+  </div>
+  <section class="bloco" aria-label={T.lista}>
+    <div class="lista-projetos">
+      {lista.map((p) => <CartaoProjeto projeto={p} idioma={idioma} nivel="h2" />)}
+    </div>
+  </section>
+</Base>

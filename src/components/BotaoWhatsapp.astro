@@ -1,0 +1,27 @@
+---
+// Botão do WhatsApp. O número vem de TELEFONE_CONTATO e só existe dentro do href.
+// Sem a variável, o botão fica inativo e a página mostra [PENDENTE], o que bloqueia a publicação.
+import { TELEFONE_CONTATO } from "astro:env/server";
+import Icone from "./Icone.astro";
+import { linkWhatsapp } from "../lib/contato";
+import { tx } from "../i18n/textos";
+import type { Idioma } from "../i18n/rotas";
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const href = TELEFONE_CONTATO ? linkWhatsapp(TELEFONE_CONTATO, tx("mensagemWhatsapp", idioma)) : undefined;
+---
+{
+  href ? (
+    <a class="botao botao-cheio" href={href} target="_blank" rel="noopener" data-umami-event="abrir-whatsapp">
+      <Icone nome="whatsapp" marca />
+      {tx("chamarWhatsapp", idioma)}
+    </a>
+  ) : (
+    <a class="botao botao-cheio" aria-disabled="true" role="link">
+      <Icone nome="whatsapp" marca />
+      {tx("chamarWhatsapp", idioma)} <span class="pendente">[PENDENTE: TELEFONE_CONTATO]</span>
+    </a>
+  )
+}

@@ -4,7 +4,7 @@ As seções mantêm a numeração do prompt mestre v2, então "seção 19" em qu
 
 ## 25. Informações que Emanuel precisa fornecer
 
-Já confirmados (detalhes em `docs/perfil-confirmado.md`): foco em emprego, inclusive no exterior; formação com datas; experiências com cargos e datas; cidade; telefone só no PDF; usuários do GitHub, LinkedIn e LeetCode. Cargo-alvo e modalidade ficam fora do site por decisão do Emanuel.
+Já confirmados (detalhes em `docs/perfil-confirmado.md`): foco em emprego, inclusive no exterior; formação com datas; experiências com cargos e datas; cidade; telefone no PDF e no botão do WhatsApp; usuários do GitHub, LinkedIn e LeetCode. Cargo-alvo e modalidade ficam fora do site por decisão do Emanuel.
 
 Emanuel vai adicionando aos poucos (o site funciona sem eles):
 

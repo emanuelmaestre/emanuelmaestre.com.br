@@ -1,0 +1,62 @@
+---
+import Base from "../../layouts/Base.astro";
+import { porIdioma } from "../../i18n/textos";
+import { ROTAS, type Idioma } from "../../i18n/rotas";
+import { EMAIL, linkEmail } from "../../lib/contato";
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const T = porIdioma(
+  {
+    pt: {
+      titulo: "Privacidade | Emanuel Maestre",
+      descricao: "Como este site trata dados.",
+      h1: "Privacidade",
+      atualizada: "Atualizada em 18/12/2026",
+      blocos: [
+        { h: "O que este site coleta", p: ["Nenhum dado pessoal. O site não tem formulário, cadastro nem login."] },
+        { h: "Estatísticas de visita", p: ["O site usa o Umami para contar visitas, páginas vistas, origem do acesso e tipo de aparelho. O Umami não usa cookies e não identifica quem visita."] },
+        { h: "Hospedagem", p: ["O site fica na Vercel, que registra os acessos por motivos técnicos e de segurança."] },
+        { h: "WhatsApp e e-mail", p: ["Quando você toca em \"Chamar no WhatsApp\" ou \"Enviar e-mail\", a conversa acontece nesses serviços e segue as regras deles. Uso o que você me enviar só para responder. Se quiser que eu apague nossas mensagens, é só pedir."] },
+      ],
+      falar: "Com quem falar",
+      falarTexto: "Emanuel Maestre, pelo e-mail",
+    },
+    en: {
+      titulo: "Privacy | Emanuel Maestre",
+      descricao: "How this site handles data.",
+      h1: "Privacy",
+      atualizada: "Updated on December 18, 2026",
+      blocos: [
+        { h: "What this site collects", p: ["No personal data. The site has no form, sign-up or login."] },
+        { h: "Visit statistics", p: ["The site uses Umami to count visits, page views, where visits come from and the type of device. Umami uses no cookies and does not identify visitors."] },
+        { h: "Hosting", p: ["The site is hosted on Vercel, which logs requests for technical and security reasons."] },
+        { h: "WhatsApp and email", p: ["When you tap \"Message on WhatsApp\" or \"Send an email\", the conversation happens on those services and follows their rules. I use what you send me only to reply. If you want me to delete our messages, just ask."] },
+      ],
+      falar: "Who to contact",
+      falarTexto: "Emanuel Maestre, by email at",
+    },
+  },
+  idioma,
+);
+---
+<Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="privacidade" caminhos={ROTAS.privacidade}>
+  <div class="pagina-topo">
+    <h1 class="titulo-pagina">{T.h1}</h1>
+    <p class="cv-atualizado">{T.atualizada}</p>
+  </div>
+  <div class="texto" style="margin-top: var(--e-6)">
+    {
+      T.blocos.map((b) => (
+        <>
+          <h2 class="subtitulo">{b.h}</h2>
+          {b.p.map((p) => <p>{p}</p>)}
+        </>
+      ))
+    }
+    <h2 class="subtitulo">{T.falar}</h2>
+    <p>{T.falarTexto} <a href={linkEmail(T.h1)}>{EMAIL}</a>.</p>
+  </div>
+</Base>

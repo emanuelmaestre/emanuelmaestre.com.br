@@ -1,0 +1,53 @@
+import { expect, test } from "@playwright/test";
+import { PAGINAS } from "./paginas";
+
+test("menu do celular abre, prende o foco e fecha com Esc", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/");
+  const botao = page.getByRole("button", { name: "Abrir menu" });
+  await botao.click();
+  await expect(page.locator("#menu-movel")).toHaveAttribute("open", "");
+  await expect(page.getByRole("button", { name: "Fechar menu" })).toBeFocused();
+  await expect(botao).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#menu-movel")).not.toHaveAttribute("open", "");
+  await expect(botao).toBeFocused();
+  await expect(page.locator("html")).not.toHaveClass(/menu-aberto/);
+});
+
+test("tema muda e fica salvo depois de recarregar", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/sobre/");
+  await page.locator(".topo .botao-tema").click();
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "escuro");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-tema", "escuro");
+});
+
+test("seletor de idioma leva à mesma página no outro idioma", async ({ page }) => {
+  await page.goto("/sobre/");
+  await page.locator(".topo").getByRole("link", { name: "English" }).click();
+  await expect(page).toHaveURL(/\/en\/about\/$/);
+  await page.locator(".topo").getByRole("link", { name: "Português" }).click();
+  await expect(page).toHaveURL(/\/sobre\/$/);
+});
+
+test("os PDFs do currículo existem", async ({ request }) => {
+  for (const pdf of ["/Emanuel-Maestre-Curriculo.pdf", "/Emanuel-Maestre-Resume.pdf"]) {
+    const r = await request.get(pdf);
+    expect(r.status(), pdf).toBe(200);
+    expect(r.headers()["content-type"]).toContain("pdf");
+  }
+});
+
+test("o telefone aparece só dentro do link do WhatsApp", async ({ page }) => {
+  const telefone = process.env.TELEFONE_CONTATO?.replace(/\D/g, "");
+  test.skip(!telefone, "sem TELEFONE_CONTATO neste build");
+  for (const { caminho } of PAGINAS) {
+    await page.goto(caminho);
+    const texto = (await page.locator("body").innerText()).replace(/\D/g, "");
+    expect(texto, caminho).not.toContain(telefone!.slice(-8));
+  }
+  await page.goto("/contato/");
+  await expect(page.locator(".contato a.botao-cheio")).toHaveAttribute("href", new RegExp(`^https://wa\\.me/${telefone}\\?text=`));
+});

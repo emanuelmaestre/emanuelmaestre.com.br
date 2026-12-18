@@ -7,7 +7,6 @@ As seções mantêm a numeração do prompt mestre v2, então "seção 19" em qu
 A primeira tela, sem rolar, inclusive em um celular de 360 × 640, mostra:
 
 - Nome, linha descritiva e slogan com tratamento tipográfico e motion exclusivos.
-- Disponibilidade (por exemplo, "disponível para vagas e projetos"), se for verdade no momento.
 - Dois chamados: "Baixar currículo" e "Ver projetos". O botão de contato fica sempre visível no cabeçalho.
 - Ícones com link para GitHub, LinkedIn, LeetCode e e-mail.
 
@@ -15,23 +14,13 @@ Depois da primeira tela, nesta ordem: ficha rápida (formação, áreas, stack p
 
 A abertura deve ser marcante sem atrasar o conteúdo. O texto aparece no primeiro carregamento, sem tela de loading e sem introdução que precise terminar antes da leitura. A animação de entrada dura no máximo 1,2 s e não bloqueia cliques nem rolagem. O maior elemento da primeira tela (o que mede o LCP) é o título em texto, nunca um canvas.
 
-## 07. Projetos e estudos de caso [OBRIGATÓRIO]
+## 07. Projetos [OBRIGATÓRIO]
 
-A estrutura fica pronta desde o início: coleção de conteúdo, página de estudo de caso e o modelo em `docs/como-preparar-projetos.md`. Emanuel adiciona os projetos aos poucos, enquanto organiza o GitHub. A meta é ter três estudos de caso antes de divulgar o site. Valem projetos acadêmicos, pessoais, open source ou o próprio portfólio, sempre com o tipo indicado (cliente, acadêmico, pessoal, open source). O primeiro estudo de caso é este site.
+Sem estudo de caso, por decisão do Emanuel em 18/12/2026: não há página por projeto. A página Projetos lista os cartões, e os destaques aparecem na Home.
 
-Estrutura de cada estudo de caso:
+Cada cartão mostra tipo (acadêmico, pessoal, open source, cliente), ano, resumo de uma linha e tecnologias. O cartão inteiro leva ao site publicado do projeto ou, sem site, ao repositório no GitHub, em nova aba.
 
-1. Resumo de três linhas no topo, para quem não vai ler o resto: problema, solução, resultado.
-2. Contexto e problema.
-3. Papel do Emanuel e responsabilidades.
-4. Decisões técnicas e o que foi descartado, com motivo.
-5. Arquitetura em diagrama SVG (vertical no celular).
-6. Tecnologias, com link para a seção de habilidades.
-7. Resultado. Use números apenas quando forem verificáveis; sem números, descreva o resultado com honestidade.
-8. O que faria diferente hoje.
-9. Imagens, vídeo ou demonstração, link publicado e repositório quando público.
-
-Cada estudo de caso tem URL própria, título e descrição próprios e imagem de compartilhamento própria. Projetos sob confidencialidade podem ser descritos sem o nome do cliente e sem telas, mediante autorização. Filtros por área (web, automação, IA, dados, hardware) entram quando houver mais de seis projetos.
+Emanuel adiciona os projetos aos poucos, enquanto organiza o GitHub, seguindo `docs/como-preparar-projetos.md`. A meta é ter três projetos antes de divulgar o site. Projetos de cliente só entram com autorização. Filtros por área (web, automação, IA, dados, hardware) entram quando houver mais de seis projetos.
 
 ## 08. Habilidades [OBRIGATÓRIO]
 
@@ -65,7 +54,7 @@ A página também traz:
 
 - "Como trabalho", em etapas curtas.
 - Perguntas frequentes sobre prazo, orçamento, contrato, manutenção e forma de pagamento. As respostas dependem de informações de Emanuel; não invente.
-- Chamado para o formulário de contato, com o motivo "Projeto" já selecionado.
+- Chamado para o contato pelo WhatsApp ou por e-mail.
 
 O tom é profissional e direto, sem pressão de venda.
 
@@ -73,7 +62,7 @@ O tom é profissional e direto, sem pressão de venda.
 
 Página em HTML: responsiva, acessível, indexável, com estilo de impressão próprio e sem animações que atrapalhem a leitura. Mostra a data da última atualização.
 
-PDF: download direto pelo nome fixo `Emanuel-Maestre-Curriculo.pdf`, para que o link continue válido quando o arquivo for trocado. O PDF precisa ter texto selecionável (não pode ser imagem), porque sistemas de recrutamento leem o texto. Ele é leve (meta de até 1 MB), tem ordem de leitura simples e não usa barras de nível nas habilidades. O telefone, autorizado por Emanuel, aparece só no PDF e vem de variável de ambiente, nunca do repositório.
+PDF: download direto pelo nome fixo `Emanuel-Maestre-Curriculo.pdf`, para que o link continue válido quando o arquivo for trocado. O PDF precisa ter texto selecionável (não pode ser imagem), porque sistemas de recrutamento leem o texto. Ele é leve (meta de até 1 MB), tem ordem de leitura simples e não usa barras de nível nas habilidades. O telefone, autorizado por Emanuel, aparece escrito só no PDF e vem da variável de ambiente `TELEFONE_CONTATO`, nunca do repositório.
 
 Acesso ao currículo: cabeçalho, Home, página Sobre e página de contato. Versão em inglês em HTML e PDF (`Emanuel-Maestre-Resume.pdf`). Não crie currículo fictício. O PDF é gerado a partir da página HTML, com os dados de `docs/perfil-confirmado.md`, para que exista uma única fonte.
 
@@ -83,13 +72,14 @@ Experimentos, protótipos, automações, IA, testes de interface, integrações 
 
 ## 13. Contato [OBRIGATÓRIO]
 
-- E-mail visível com botão "copiar". A confirmação "copiado" é anunciada para leitores de tela.
-- Formulário curto: nome, e-mail, motivo (vaga, projeto, parceria, outro) e mensagem. Se o motivo for "projeto", aparecem dois campos opcionais: prazo e faixa de orçamento.
-- Antispam: campo honeypot, desafio invisível (por exemplo, Cloudflare Turnstile), limite de envios no servidor e validação no servidor, além da validação no navegador.
-- Estados: enviando, sucesso (dizendo o que acontece depois e em quanto tempo Emanuel responde) e erro (oferecendo o e-mail como alternativa).
-- Aviso de privacidade junto ao botão de envio, com link para `/privacidade`.
-- O e-mail do domínio precisa funcionar antes do lançamento: caixa de entrada ou redirecionamento configurado, SPF, DKIM e DMARC no DNS, e teste real de envio e recebimento, para que nenhum contato termine na pasta de spam.
-- Sem telefone, WhatsApp ou outros dados pessoais sem autorização.
+Sem formulário, por decisão de Emanuel em 17/12/2026. O site não guarda mensagens nem dados de quem escreve.
+
+- WhatsApp é o canal principal: botão "Chamar no WhatsApp" com link `https://wa.me/<número>?text=<mensagem>` e mensagem pronta no idioma da página. No celular, abre o app; no computador, o WhatsApp instalado ou o WhatsApp Web. O número vem da variável `TELEFONE_CONTATO` e não aparece escrito na página.
+- E-mail é a segunda opção: link `mailto:` com assunto pronto, que abre o app de e-mail padrão do aparelho. Se a página não perder o foco em cerca de 1,5 s, nenhum app abriu, e aparecem as opções de escrever pelo Gmail ou pelo Outlook na web.
+- Endereço visível com botão "copiar". A confirmação é anunciada para leitores de tela. Se a cópia falhar, o endereço fica selecionado para a pessoa copiar.
+- LinkedIn como terceira opção.
+- O e-mail do domínio precisa funcionar antes do lançamento: caixa de entrada ou redirecionamento configurado, SPF, DKIM e DMARC no DNS, e teste real de envio e recebimento. Até lá, o botão de e-mail não aparece.
+- Nenhum outro dado pessoal entra no site sem autorização.
 
 ## 14. Perfis externos: GitHub, LinkedIn, LeetCode e Duolingo
 

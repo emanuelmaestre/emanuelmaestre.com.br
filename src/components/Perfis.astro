@@ -1,0 +1,38 @@
+---
+import Icone from "./Icone.astro";
+import { PERFIS } from "../lib/perfil";
+import { linkEmail } from "../lib/contato";
+import { tx } from "../i18n/textos";
+import type { Idioma } from "../i18n/rotas";
+interface Props {
+  idioma: Idioma;
+  comEmail?: boolean;
+}
+const { idioma, comEmail = true } = Astro.props;
+const aba = tx("novaAba", idioma);
+const redes = [
+  { nome: "GitHub", icone: "github", href: PERFIS.github },
+  { nome: "LinkedIn", icone: "linkedin", href: PERFIS.linkedin },
+  { nome: "LeetCode", icone: "leetcode", href: PERFIS.leetcode },
+];
+---
+<ul class="perfis" aria-label={tx("perfis", idioma)}>
+  {
+    redes.map((r) => (
+      <li>
+        <a href={r.href} aria-label={`${r.nome} (${aba})`} target="_blank" rel="noopener" data-umami-event="abrir-perfil" data-umami-event-rede={r.icone}>
+          <Icone nome={r.icone} marca />
+        </a>
+      </li>
+    ))
+  }
+  {
+    comEmail && (
+      <li>
+        <a href={linkEmail(tx("assuntoEmail", idioma))} aria-label={tx("email", idioma)} data-umami-event="abrir-email">
+          <Icone nome="email" />
+        </a>
+      </li>
+    )
+  }
+</ul>

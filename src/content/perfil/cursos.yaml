@@ -1,0 +1,20 @@
+- id: git-github
+  ordem: 1
+  nome: { pt: "Git e GitHub, 20 h", en: "Git and GitHub, 20 hours" }
+  instituicao: "Curso em Vídeo"
+  periodo: { pt: "2022", en: "2022" }
+- id: python
+  ordem: 2
+  nome: { pt: "Python 3, Mundo 1", en: "Python 3, Module 1" }
+  instituicao: "Curso em Vídeo"
+  periodo: { pt: "2022 a 2023", en: "2022 to 2023" }
+- id: android
+  ordem: 3
+  nome: { pt: "Desenvolvedor de App Android", en: "Android App Developer" }
+  instituicao: "SENAI-SP"
+  periodo: { pt: "2017", en: "2017" }
+- id: java
+  ordem: 4
+  nome: { pt: "Programação em Java", en: "Java Programming" }
+  instituicao: "SENAI-SP"
+  periodo: { pt: "2017", en: "2017" }

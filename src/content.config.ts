@@ -1,0 +1,92 @@
+import { defineCollection } from "astro:content";
+import { glob, file } from "astro/loaders";
+import { z } from "astro/zod";
+
+// Texto nas duas línguas
+const bi = z.object({ pt: z.string(), en: z.string() });
+
+// Seus dados: um arquivo por seção em src/content/perfil/. Fonte única para Home, Sobre, Currículo e PDF.
+const formacao = defineCollection({
+  loader: file("src/content/perfil/formacao.yaml"),
+  schema: z.object({
+    ordem: z.number(),
+    curso: bi,
+    instituicao: z.string(),
+    detalhe: bi.optional(),
+    periodo: bi,
+    resumo: bi,
+    nota: bi.optional(),
+    atual: z.boolean().default(false),
+  }),
+});
+
+const experiencia = defineCollection({
+  loader: file("src/content/perfil/experiencia.yaml"),
+  schema: z.object({
+    ordem: z.number(),
+    cargo: bi,
+    empresa: z.string(),
+    periodo: bi,
+    atual: z.boolean().default(false),
+  }),
+});
+
+const cursos = defineCollection({
+  loader: file("src/content/perfil/cursos.yaml"),
+  schema: z.object({
+    ordem: z.number(),
+    nome: bi,
+    instituicao: z.string(),
+    periodo: bi,
+  }),
+});
+
+const certificados = defineCollection({
+  loader: file("src/content/perfil/certificados.yaml"),
+  schema: z.object({
+    ordem: z.number(),
+    nome: bi,
+    detalhe: bi,
+    ano: z.string(),
+    // Link oficial de validação. Os certificados originais não vão ao ar.
+    validacao: z.string(),
+  }),
+});
+
+const idiomas = defineCollection({
+  loader: file("src/content/perfil/idiomas.yaml"),
+  schema: z.object({
+    ordem: z.number(),
+    nome: bi,
+    nivel: bi,
+  }),
+});
+
+const habilidades = defineCollection({
+  loader: file("src/content/perfil/habilidades.yaml"),
+  schema: z.object({
+    ordem: z.number(),
+    grupo: bi,
+    itens: z.array(bi.extend({ href: z.string().optional() })),
+  }),
+});
+
+// Projetos: um arquivo por idioma, com o mesmo nome nas duas pastas. Não há página por projeto:
+// o cartão leva direto ao site publicado ou ao código.
+const projetos = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projetos" }),
+  schema: z.object({
+    titulo: z.string(),
+    tituloQuebra: z.string().optional(),
+    tipo: z.enum(["academico", "pessoal", "open-source", "cliente"]),
+    ano: z.string(),
+    resumo: z.string(),
+    tecnologias: z.array(z.string()),
+    links: z.object({ repositorio: z.url().optional(), site: z.url().optional(), video: z.url().optional() }).default({}),
+    destaque: z.boolean().default(false),
+    ordem: z.number().default(100),
+    rascunho: z.boolean().default(false),
+  }),
+});
+
+export const collections = { formacao, experiencia, cursos, certificados, idiomas, habilidades, projetos };

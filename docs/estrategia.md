@@ -9,19 +9,18 @@ O site existe para que Emanuel Maestre seja contratado. Há duas formas de contr
 - Emprego: recrutadores, tech leads e gestores avaliando Emanuel para uma vaga.
 - Projeto: empresas e empreendedores que precisam resolver um problema com tecnologia (projeto fechado, consultoria ou trabalho recorrente).
 
-Prioridade definida por Emanuel em 17/12/2026: ele está procurando emprego. A vaga é a porta principal em todas as decisões. Projetos para clientes ficam em segundo plano: aparecem como motivo no formulário de contato e só ganham página própria numa fase futura.
+Prioridade definida por Emanuel em 17/12/2026: ele está procurando emprego. A vaga é a porta principal em todas as decisões. Projetos para clientes ficam em segundo plano: chegam pelo mesmo contato (WhatsApp ou e-mail) e só ganham página própria numa fase futura.
 
 Antes de aprovar qualquer decisão de design, motion ou conteúdo, pergunte: isso aumenta a chance de alguém baixar o currículo ou entrar em contato? Se a resposta for não, a decisão precisa de outra justificativa forte.
 
-O próprio site é a primeira prova técnica do Emanuel. Ele entra no portfólio como estudo de caso, com arquitetura, design system, motion e métricas medidas.
+O próprio site é a primeira prova técnica do Emanuel. Ele entra na página Projetos, com o código aberto no GitHub.
 
 Conversões que o site deve medir:
 
-- Envio do formulário de contato.
-- Clique em "copiar e-mail".
+- Clique em "Chamar no WhatsApp".
+- Clique em "Enviar e-mail" e em "copiar e-mail".
 - Download do currículo em PDF.
 - Cliques em LinkedIn, GitHub e LeetCode.
-- Leitura de estudo de caso até o fim.
 
 ## 02. Identidade oficial
 
@@ -34,22 +33,22 @@ Conversões que o site deve medir:
 
 O slogan fala com quem tem um problema para resolver, mas não diz a um recrutador o que Emanuel faz. Por isso ele sempre aparece junto de uma linha descritiva. Emanuel decidiu não exibir cargo-alvo nem modalidade de contratação, então a linha usa formação e áreas confirmadas. Proposta: "Engenheiro da Computação · IA e Automação · Dados" (em inglês: "Computer Engineer · AI & Automation · Data"). Só mude com dados confirmados.
 
-A identidade cobre Engenharia da Computação, software, hardware, automação, inteligência artificial, Big Data, arquitetura de sistemas, UI/UX e tecnologia aplicada a negócios. Essa amplitude entra na narrativa (Sobre, estudos de caso, Laboratório), enquanto a Home fica na linha descritiva acima. Hipótese de diferencial a validar com Emanuel, tirada do currículo: gerente administrativo desde 2017 (financeiro, fiscal, compras, departamento pessoal) com formação em Engenharia da Computação e pós-graduações em IA e Automação e em Big Data. Ele conhece por dentro os processos que pretende automatizar. Os dados confirmados ficam em `docs/perfil-confirmado.md`.
+A identidade cobre Engenharia da Computação, software, hardware, automação, inteligência artificial, Big Data, arquitetura de sistemas, UI/UX e tecnologia aplicada a negócios. Essa amplitude entra na narrativa (Sobre, Projetos, Laboratório), enquanto a Home fica na linha descritiva acima. Hipótese de diferencial a validar com Emanuel, tirada do currículo: gerente administrativo desde 2017 (financeiro, fiscal, compras, departamento pessoal) com formação em Engenharia da Computação e pós-graduações em IA e Automação e em Big Data. Ele conhece por dentro os processos que pretende automatizar. Os dados confirmados ficam em `docs/perfil-confirmado.md`.
 
 ## 03. Público e o que cada um precisa
 
 | Visitante | Costuma chegar por | Quer descobrir rápido | Ação esperada |
 |---|---|---|---|
 | Recrutador | LinkedIn (muitas vezes no celular), vaga, indicação | Cargo, stack, experiência, disponibilidade, cidade ou remoto | Baixar currículo, abrir LinkedIn, contato |
-| Tech lead ou gestor técnico | Link no currículo, GitHub | Como ele pensa, qualidade do código, decisões técnicas | Ler estudo de caso, abrir GitHub e LeetCode |
-| Cliente (empresa ou empreendedor) | Busca, indicação, redes | Se ele resolve o problema, como funciona, prazo, confiança | Formulário de projeto |
+| Tech lead ou gestor técnico | Link no currículo, GitHub | Como ele pensa, qualidade do código, decisões técnicas | Abrir os projetos no GitHub e o LeetCode |
+| Cliente (empresa ou empreendedor) | Busca, indicação, redes | Se ele resolve o problema, como funciona, prazo, confiança | WhatsApp ou e-mail |
 | Parceiro | Indicação | Áreas de atuação e forma de trabalho | Contato |
 
 Jornadas principais:
 
 - Recrutador, em até 30 segundos: Home, ficha rápida, currículo em PDF.
-- Tech lead, em 3 a 5 minutos: Home, projeto em destaque, estudo de caso, GitHub.
-- Cliente: Home ou busca, Serviços, projeto parecido com o problema dele, formulário.
+- Tech lead, em 3 a 5 minutos: Home, projeto em destaque, GitHub.
+- Cliente: Home ou busca, Serviços, projeto parecido com o problema dele, WhatsApp.
 
 ## 04. Oferta e posicionamento [OBRIGATÓRIO antes do design]
 
@@ -70,11 +69,11 @@ Menu principal: Projetos, Sobre, Currículo e Contato (botão). Serviços entra 
 | Rota | Conteúdo | Nível |
 |---|---|---|
 | `/` | Home | OBRIGATÓRIO |
-| `/projetos` e `/projetos/[slug]` | Lista e estudos de caso | OBRIGATÓRIO |
+| `/projetos` | Lista de projetos com link para o código (sem estudo de caso desde 18/12/2026) | OBRIGATÓRIO |
 | `/servicos` | Serviços, forma de trabalho, perguntas frequentes | FUTURO |
 | `/sobre` | História, formação, experiência, certificações, fora do código | OBRIGATÓRIO |
 | `/curriculo` | Currículo em HTML e link do PDF | OBRIGATÓRIO |
-| `/contato` | E-mail, formulário, perfis | OBRIGATÓRIO |
+| `/contato` | WhatsApp, e-mail, perfis | OBRIGATÓRIO |
 | `/privacidade` | Política de privacidade (LGPD) | OBRIGATÓRIO |
 | `/404` | Página de erro útil, com links para Projetos e Contato | OBRIGATÓRIO |
 | `/laboratorio` e `/laboratorio/[slug]` | Experimentos e protótipos | DESEJÁVEL |

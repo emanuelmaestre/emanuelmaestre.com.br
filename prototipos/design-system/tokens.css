@@ -1,0 +1,109 @@
+/*
+  Tokens do design system: conceito B, Sinal.
+  Fonte da verdade para cores, tipografia, espaço e movimento.
+  Vira src/styles/tokens.css no projeto Astro.
+
+  Temas: cada valor é escrito para o claro e para o escuro com light-dark().
+  Sem escolha manual, o site segue o sistema (prefers-color-scheme).
+  A escolha manual grava data-tema="claro" ou "escuro" no <html>.
+*/
+
+:root {
+  color-scheme: light dark;
+}
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="escuro"] { color-scheme: dark; }
+
+:root {
+  /* Cores: superfícies */
+  --cor-fundo: light-dark(#F5F7FA, #171A21);
+  --cor-superficie: light-dark(#FFFFFF, #1E222B);
+  --cor-superficie-2: light-dark(#EBEEF3, #262B36);
+
+  /* Cores: texto */
+  --cor-texto: light-dark(#171A21, #F5F7FA);
+  --cor-apoio: light-dark(#5B6372, #A8B0BE);
+
+  /* Cores: linhas e bordas */
+  --cor-linha: light-dark(rgb(23 26 33 / 0.14), rgb(168 176 190 / 0.22));
+
+  /* Cores: sinal (a marca em ação) */
+  --cor-link: light-dark(#233E9C, #7A96F0);
+  --cor-link-hover: light-dark(#4169E1, #9AAEF4);
+  --cor-botao: light-dark(#4169E1, #7A96F0);
+  --cor-botao-hover: light-dark(#2F4FC4, #9AAEF4);
+  --cor-sobre-botao: light-dark(#FFFFFF, #171A21);
+  --cor-onda: light-dark(#4169E1, #7A96F0);
+  --cor-ruido: light-dark(#5B6372, #A8B0BE);
+  --cor-ponto: light-dark(#0E7490, #22D3EE);
+  --cor-foco: light-dark(#4169E1, #22D3EE);
+
+  /* Cores: estados */
+  --cor-erro: light-dark(#B42318, #FF8A80);
+  --cor-sucesso: light-dark(#157F3D, #5EE39A);
+  --cor-selecao: light-dark(rgb(65 105 225 / 0.2), rgb(122 150 240 / 0.32));
+
+  /* Tipografia: famílias */
+  --fonte-titulo: "Anton", "Anton Reserva", Impact, "Arial Narrow", sans-serif;
+  --fonte-texto: "Geist", "Geist Reserva", system-ui, sans-serif;
+  --fonte-mono: "Geist Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+
+  /* Tipografia: escala fluida (mín. em 360 px, máx. em 1440 px) */
+  --fs-nome: clamp(3.6rem, 1.9rem + 7.6vw, 8.5rem);
+  --fs-titulo-pagina: clamp(2.6rem, 1.1rem + 6.6vw, 6.5rem);
+  --fs-slogan: clamp(2rem, 1.25rem + 3.3vw, 4rem);
+  --fs-secao: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+  --fs-subtitulo: clamp(1.35rem, 1.2rem + 0.65vw, 1.75rem);
+  --fs-destaque: clamp(1.05rem, 0.98rem + 0.33vw, 1.3rem);
+  --fs-corpo: 1.0625rem;
+  --fs-pequeno: 0.9375rem;
+  --fs-leitura: 0.8125rem;
+
+  --lh-titulo: 0.92;
+  --lh-subtitulo: 1.15;
+  --lh-corpo: 1.6;
+  --medida: 62ch;
+
+  /* Espaço: base de 4 px */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4rem;
+  --e-9: 6rem;
+  --e-secao: clamp(3.5rem, 2.5rem + 4.5vw, 7rem);
+  --e-lateral: clamp(1.25rem, 0.6rem + 2.9vw, 4.5rem);
+  --largura-max: 77.5rem;
+
+  /* Formas */
+  --raio-pilula: 999px;
+  --raio-cartao: 10px;
+  --raio-pequeno: 8px;
+  --borda: 1px;
+  --borda-forte: 1.5px;
+  --alvo-toque: 44px;
+
+  /* Movimento */
+  --dur-micro: 150ms;
+  --dur-curta: 250ms;
+  --dur-media: 450ms;
+  --dur-onda: 1000ms;
+  --atraso-onda: 200ms;
+  --curva-padrao: cubic-bezier(0.4, 0, 0.2, 1);
+  --curva-saida: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --curva-sinal: cubic-bezier(0.45, 0, 0.55, 1);
+  --desloc-curto: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-curta: 150ms;
+    --dur-media: 150ms;
+    --dur-onda: 0ms;
+    --atraso-onda: 0ms;
+    --desloc-curto: 0px;
+  }
+}

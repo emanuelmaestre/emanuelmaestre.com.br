@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estudo de caso: este portfólio | Emanuel Maestre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="aviso-prototipo">Protótipo do conceito A, Esquemático. <a href="../index.html">Ver os três conceitos</a></div>
+
+<div class="folha">
+  <div class="zonas zonas-topo" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zonas zonas-lado" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+
+  <header class="topo">
+    <a class="marca" href="index.html">Emanuel Maestre</a>
+    <button class="botao-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <a href="index.html#projetos" aria-current="page">Projetos</a>
+      <a href="#">Sobre</a>
+      <a href="#">Currículo</a>
+      <span class="idioma"><a href="#" aria-current="true">PT</a><a href="#" lang="en">EN</a></span>
+      <a class="botao botao-contorno" href="index.html#contato">Contato</a>
+    </nav>
+  </header>
+  <p class="folha-movel" aria-hidden="true">Folha 02 de 04, Projetos</p>
+
+  <main id="conteudo">
+    <p class="trilha"><a href="index.html#projetos">Projetos</a> / Portfólio</p>
+    <h1 class="caso-titulo">Portfólio emanuel<wbr>maestre<wbr>.com.br</h1>
+    <ul class="caso-meta">
+      <li><span>Tipo</span>Pessoal</li>
+      <li><span>Período</span>2026</li>
+      <li><span>Papel</span>Estratégia, design e desenvolvimento</li>
+      <li><span>Código</span><a href="https://github.com/emanuelmaestre/emanuelmaestre.com.br">github.com/emanuelmaestre</a></li>
+    </ul>
+
+    <section class="bloco" aria-labelledby="t-problema">
+      <h2 id="t-problema">Problema</h2>
+      <p>Recrutadores passam poucos segundos em cada portfólio, muitas vezes pelo celular. Eles precisam achar o currículo e um jeito de contato sem procurar. Vagas no exterior pedem a mesma informação em inglês.</p>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-arq">
+      <h2 id="t-arq">Arquitetura</h2>
+      <figure class="diagrama">
+        <svg class="largo" viewBox="0 0 980 230" role="img" aria-labelledby="d-titulo">
+          <title id="d-titulo">Fluxo: conteúdo em Markdown vai para o build com Astro, que publica páginas estáticas na CDN da Vercel. O formulário passa por uma função que envia e-mail pelo Resend.</title>
+          <defs>
+            <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4169E1"/></marker>
+          </defs>
+          <rect x="0" y="30" width="190" height="70" />
+          <text class="nome-peca" x="16" y="60">Conteúdo</text>
+          <text class="detalhe-peca" x="16" y="82">Markdown, PT e EN</text>
+          <rect x="260" y="30" width="190" height="70" />
+          <text class="nome-peca" x="276" y="60">Build</text>
+          <text class="detalhe-peca" x="276" y="82">Astro, TypeScript</text>
+          <rect x="520" y="30" width="190" height="70" />
+          <text class="nome-peca" x="536" y="60">Páginas estáticas</text>
+          <text class="detalhe-peca" x="536" y="82">HTML, CSS, pouco JS</text>
+          <rect x="780" y="30" width="190" height="70" />
+          <text class="nome-peca" x="796" y="60">CDN</text>
+          <text class="detalhe-peca" x="796" y="82">Vercel</text>
+          <rect x="520" y="150" width="190" height="70" />
+          <text class="nome-peca" x="536" y="180">Formulário</text>
+          <text class="detalhe-peca" x="536" y="202">Astro Actions</text>
+          <rect x="780" y="150" width="190" height="70" />
+          <text class="nome-peca" x="796" y="180">E-mail</text>
+          <text class="detalhe-peca" x="796" y="202">Resend</text>
+          <path class="fio desenha" pathLength="1" style="--d:0s" d="M190 65H258" />
+          <path class="fio desenha" pathLength="1" style="--d:.25s" d="M450 65H518" />
+          <path class="fio desenha" pathLength="1" style="--d:.5s" d="M710 65H778" />
+          <path class="fio desenha" pathLength="1" style="--d:.75s" d="M615 100V148" />
+          <path class="fio desenha" pathLength="1" style="--d:1s" d="M710 185H778" />
+          <g class="balao"><circle cx="190" cy="30" r="11"/><text x="190" y="34">1</text></g>
+          <g class="balao"><circle cx="450" cy="30" r="11"/><text x="450" y="34">2</text></g>
+          <g class="balao"><circle cx="710" cy="30" r="11"/><text x="710" y="34">3</text></g>
+          <g class="balao"><circle cx="970" cy="30" r="11"/><text x="970" y="34">4</text></g>
+          <g class="balao"><circle cx="710" cy="150" r="11"/><text x="710" y="154">5</text></g>
+          <g class="balao"><circle cx="970" cy="150" r="11"/><text x="970" y="154">6</text></g>
+        </svg>
+        <svg class="movel" viewBox="-2 -12 320 572" role="img" aria-labelledby="d-titulo-m">
+          <title id="d-titulo-m">Fluxo: conteúdo em Markdown vai para o build com Astro, que publica páginas estáticas na CDN da Vercel. O formulário passa por uma função que envia e-mail pelo Resend.</title>
+          <defs><marker id="seta-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4169E1"/></marker></defs>
+          <rect x="0" y="0" width="230" height="62" /><text class="nome-peca" x="14" y="27">Conteúdo</text><text class="detalhe-peca" x="14" y="47">Markdown, PT e EN</text>
+          <rect x="0" y="100" width="230" height="62" /><text class="nome-peca" x="14" y="127">Build</text><text class="detalhe-peca" x="14" y="147">Astro, TypeScript</text>
+          <rect x="0" y="200" width="230" height="62" /><text class="nome-peca" x="14" y="227">Páginas estáticas</text><text class="detalhe-peca" x="14" y="247">HTML, CSS, pouco JS</text>
+          <rect x="0" y="300" width="230" height="62" /><text class="nome-peca" x="14" y="327">CDN</text><text class="detalhe-peca" x="14" y="347">Vercel</text>
+          <rect x="0" y="400" width="230" height="62" /><text class="nome-peca" x="14" y="427">Formulário</text><text class="detalhe-peca" x="14" y="447">Astro Actions</text>
+          <rect x="0" y="496" width="230" height="62" /><text class="nome-peca" x="14" y="523">E-mail</text><text class="detalhe-peca" x="14" y="543">Resend</text>
+          <path class="fio desenha" pathLength="1" style="--d:0s" d="M115 62V98" />
+          <path class="fio desenha" pathLength="1" style="--d:.2s" d="M115 162V198" />
+          <path class="fio desenha" pathLength="1" style="--d:.4s" d="M115 262V298" />
+          <path class="fio desenha" pathLength="1" style="--d:.6s" d="M230 231H270V431H232" />
+          <path class="fio desenha" pathLength="1" style="--d:.8s" d="M115 462V494" />
+          <g class="balao"><circle cx="230" cy="0" r="11"/><text x="230" y="4">1</text></g>
+          <g class="balao"><circle cx="230" cy="100" r="11"/><text x="230" y="104">2</text></g>
+          <g class="balao"><circle cx="230" cy="200" r="11"/><text x="230" y="204">3</text></g>
+          <g class="balao"><circle cx="230" cy="300" r="11"/><text x="230" y="304">4</text></g>
+          <g class="balao"><circle cx="230" cy="400" r="11"/><text x="230" y="404">5</text></g>
+          <g class="balao"><circle cx="230" cy="496" r="11"/><text x="230" y="500">6</text></g>
+        </svg>
+        <figcaption>Desenho 1. Caminho do conteúdo até o visitante e da mensagem até o e-mail.</figcaption>
+      </figure>
+      <table class="pecas">
+        <caption>Lista de peças</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Peça</th><th scope="col">Função</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Markdown</td><td>Projetos e textos ficam em arquivos, um por idioma</td></tr>
+          <tr><td>2</td><td>Astro</td><td>Gera páginas estáticas e só envia JavaScript onde há interação</td></tr>
+          <tr><td>3</td><td>HTML e CSS</td><td>Páginas leves, que abrem rápido no 4G</td></tr>
+          <tr><td>4</td><td>Vercel</td><td>Hospedagem e CDN, com deploy a cada commit</td></tr>
+          <tr><td>5</td><td>Astro Actions</td><td>Valida o formulário no servidor</td></tr>
+          <tr><td>6</td><td>Resend</td><td>Entrega a mensagem no e-mail do domínio</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-decisoes">
+      <h2 id="t-decisoes">Decisões</h2>
+      <dl class="decisoes">
+        <div><dt>Sem banco de dados</dt><dd>O site não guarda nada. Os arquivos ficam no repositório e a Vercel entrega tudo pela CDN.</dd></div>
+        <div><dt>Português e inglês desde o início</dt><dd>Rotas próprias para cada idioma, sem redirecionar pelo navegador.</dd></div>
+        <div><dt>Currículo em dois toques</dt><dd>O botão aparece na abertura da Home e no menu em todas as páginas.</dd></div>
+        <div><dt>Movimento só onde explica</dt><dd>As linhas se desenham para mostrar o caminho. Com movimento reduzido, aparecem prontas.</dd></div>
+      </dl>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-resultado">
+      <h2 id="t-resultado">Resultado</h2>
+      <p>As metas de desempenho e acessibilidade estão definidas. Os números medidos entram aqui depois da publicação.</p>
+    </section>
+  </main>
+
+  <footer class="carimbo">
+    <dl class="carimbo-grade">
+      <div class="c-autor"><dt>Autor</dt><dd>Emanuel Maestre</dd></div>
+      <div class="c-folha"><dt>Folha</dt><dd>02 de 04, Projetos</dd></div>
+      <div><dt>Escala</dt><dd>1:1</dd></div>
+      <div><dt>Revisão</dt><dd>12/2026</dd></div>
+      <div><dt>Local</dt><dd>Ribeirão Preto, SP</dd></div>
+    </dl>
+    <nav class="rodape-links" aria-label="Rodapé">
+      <a href="https://github.com/emanuelmaestre">GitHub</a>
+      <a href="https://www.linkedin.com/in/emanuel-maestre">LinkedIn</a>
+      <a href="https://leetcode.com/u/emanuelmaestre">LeetCode</a>
+      <a href="#">Currículo</a>
+      <a href="#">Privacidade</a>
+      <a href="https://github.com/emanuelmaestre/emanuelmaestre.com.br">Código deste site</a>
+    </nav>
+  </footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

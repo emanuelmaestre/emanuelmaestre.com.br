@@ -1,0 +1,41 @@
+---
+// WhatsApp como canal principal e e-mail como segunda opção, com saída pelo navegador e botão de copiar.
+import BotaoWhatsapp from "./BotaoWhatsapp.astro";
+import Icone from "./Icone.astro";
+import { EMAIL, linkEmail, linkGmail, linkOutlook } from "../lib/contato";
+import { tx } from "../i18n/textos";
+import type { Idioma } from "../i18n/rotas";
+interface Props {
+  idioma: Idioma;
+  comEndereco?: boolean;
+}
+const { idioma, comEndereco = false } = Astro.props;
+const assunto = tx("assuntoEmail", idioma);
+---
+<div class="contato">
+  <BotaoWhatsapp idioma={idioma} />
+  <a class="botao botao-contorno" href={linkEmail(assunto)} data-email data-umami-event="abrir-email">
+    <Icone nome="email" />{tx("enviarEmail", idioma)}
+  </a>
+</div>
+{
+  comEndereco && (
+    <p class="contato-endereco">
+      <span class="copiar-email">{EMAIL}</span>
+      <button class="botao-texto botao-copiar" type="button" data-msg-copiado={tx("copiado", idioma)} data-msg-falha={tx("naoCopiou", idioma)} data-umami-event="abrir-email" data-umami-event-acao="copiar">
+        <Icone nome="copiar" />{tx("copiar", idioma)}
+      </button>
+    </p>
+  )
+}
+<p class="status" role="status" aria-live="polite"></p>
+<div class="alternativas" hidden>
+  <p>{tx("semAppEmail", idioma)}</p>
+  <p class="alternativas-links">
+    <a href={linkGmail(assunto)} target="_blank" rel="noopener" class="link-externo">Gmail<Icone nome="externo" /></a>
+    <a href={linkOutlook(assunto)} target="_blank" rel="noopener" class="link-externo">Outlook<Icone nome="externo" /></a>
+  </p>
+</div>
+<script>
+  import "../scripts/contato";
+</script>

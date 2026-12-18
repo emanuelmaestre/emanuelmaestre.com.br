@@ -1,0 +1,175 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icone from "../Icone.astro";
+import Txt from "../Txt.astro";
+import { porIdioma, t, tx } from "../../i18n/textos";
+import { ROTAS, type Idioma } from "../../i18n/rotas";
+import { secao, PDF } from "../../lib/perfil";
+import { paginaPerfil } from "../../lib/jsonld";
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const T = porIdioma(
+  {
+    pt: {
+      titulo: "Sobre | Emanuel Maestre",
+      descricao: "Formação, experiência e habilidades de Emanuel Maestre.",
+      h1: "Sobre",
+      apresentacao: "Apresentação",
+      texto:
+        "Sou Engenheiro da Computação, formado em 2021 pelo Centro Universitário Estácio de Ribeirão Preto. Tenho pós-graduação em IA e Automação pela Faculdade de Tecnologia Rocketseat e pós em Big Data pela Pós Descomplica. Trabalho com IA generativa, agentes, automação e análise de dados. Moro em Ribeirão Preto (SP).",
+      habilidades: "Habilidades",
+      formacao: "Formação",
+      cursos: "Cursos livres",
+      experiencia: "Experiência",
+      certificados: "Certificados",
+      validar: "Validar certificado",
+      idiomas: "Idiomas",
+    },
+    en: {
+      titulo: "About | Emanuel Maestre",
+      descricao: "Education, experience and skills of Emanuel Maestre.",
+      h1: "About",
+      apresentacao: "Introduction",
+      texto:
+        "I'm a Computer Engineer and graduated in 2021 from Centro Universitário Estácio de Ribeirão Preto. I hold a postgraduate specialization in AI and Automation from Faculdade de Tecnologia Rocketseat and did postgraduate studies in Big Data at Pós Descomplica. I work with generative AI, AI agents, automation and data analysis. I live in Ribeirão Preto, Brazil.",
+      habilidades: "Skills",
+      formacao: "Education",
+      cursos: "Short courses",
+      experiencia: "Experience",
+      certificados: "Certificates",
+      validar: "Verify certificate",
+      idiomas: "Languages",
+    },
+  },
+  idioma,
+);
+const [habilidades, formacao, cursos, experiencia, certificados, idiomas] = await Promise.all([
+  secao("habilidades"),
+  secao("formacao"),
+  secao("cursos"),
+  secao("experiencia"),
+  secao("certificados"),
+  secao("idiomas"),
+]);
+const aba = tx("novaAba", idioma);
+const ehPendente = (s: string) => s.startsWith("[PENDENTE");
+---
+<Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="sobre" caminhos={ROTAS.sobre} jsonLd={[paginaPerfil(ROTAS.sobre[idioma])]}>
+  <div class="pagina-topo">
+    <h1 class="titulo-pagina">{T.h1}</h1>
+  </div>
+  <section class="sobre-abertura" aria-label={T.apresentacao}>
+    <div>
+      <p class="sobre-texto">{T.texto}</p>
+      <div class="acoes" style="margin-top: var(--e-5)">
+        <a class="botao botao-cheio" href={PDF[idioma]} download data-umami-event="baixar-curriculo" data-umami-event-idioma={idioma}><Icone nome="baixar" />{tx("baixarCurriculo", idioma)}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="habilidades" aria-labelledby="t-hab">
+    <h2 class="titulo-secao" id="t-hab">{T.habilidades}</h2>
+    <dl class="leituras habilidades">
+      {
+        habilidades.map((g) => (
+          <div>
+            <dt>{t(g.grupo, idioma)}</dt>
+            <dd>
+              {g.itens.map((i, n) => (
+                <>
+                  {n > 0 && ", "}
+                  {i.href ? (
+                    <a href={i.href} target="_blank" rel="noopener">{t(i, idioma)}<span class="so-leitor"> ({aba})</span></a>
+                  ) : (
+                    t(i, idioma)
+                  )}
+                </>
+              ))}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-form">
+    <h2 class="titulo-secao" id="t-form">{T.formacao}</h2>
+    <ol class="linha-tempo">
+      {
+        formacao.map((f) => (
+          <li class:list={{ atual: f.atual }}>
+            <span class="periodo">{t(f.periodo, idioma)}</span>
+            <strong>{t(f.curso, idioma)}</strong>
+            <span class="local">{f.instituicao}{f.detalhe && `, ${t(f.detalhe, idioma)}`}</span>
+            {f.nota && <span class="extra"><Txt texto={t(f.nota, idioma)} /></span>}
+          </li>
+        ))
+      }
+    </ol>
+    <div class="grupo-menor">
+      <h3 class="subtitulo">{T.cursos}</h3>
+      <ul class="lista-simples">
+        {
+          cursos.map((c) => (
+            <li>
+              <div>{t(c.nome, idioma)}<span class="local">{c.instituicao}</span></div>
+              <span class="periodo">{t(c.periodo, idioma)}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-exp">
+    <h2 class="titulo-secao" id="t-exp">{T.experiencia}</h2>
+    <ol class="linha-tempo">
+      {
+        experiencia.map((e) => (
+          <li class:list={{ atual: e.atual }}>
+            <span class="periodo">{t(e.periodo, idioma)}</span>
+            <strong>{t(e.cargo, idioma)}</strong>
+            <span class="local">{e.empresa}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-cert">
+    <h2 class="titulo-secao" id="t-cert">{T.certificados}</h2>
+    <ul class="lista-simples">
+      {
+        certificados.map((c) => (
+          <li>
+            <div>
+              {t(c.nome, idioma)}
+              <span class="local">
+                {t(c.detalhe, idioma)}.{" "}
+                {ehPendente(c.validacao) ? <Txt texto={c.validacao} /> : <a href={c.validacao} target="_blank" rel="noopener">{T.validar}<span class="so-leitor"> ({aba})</span></a>}
+              </span>
+            </div>
+            <span class="periodo">{c.ano}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-idiomas">
+    <h2 class="titulo-secao" id="t-idiomas">{T.idiomas}</h2>
+    <dl class="leituras">
+      {
+        idiomas.map((i) => (
+          <div>
+            <dt>{t(i.nome, idioma)}</dt>
+            <dd><Txt texto={t(i.nivel, idioma)} /></dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</Base>
