@@ -3,6 +3,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "emanuelmaestre-com-br",
   "compatibility_date": "2026-12-01",
+  // Domínios do site: o deploy liga os dois ao projeto e cria DNS e HTTPS.
+  "routes": [
+    { "pattern": "emanuelmaestre.com.br", "custom_domain": true },
+    { "pattern": "www.emanuelmaestre.com.br", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
