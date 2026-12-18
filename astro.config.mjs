@@ -46,6 +46,23 @@ export default defineConfig({
       PUBLIC_UMAMI_ID: envField.string({ context: "client", access: "public", optional: true }),
     },
   },
+  // O site não tem blocos de código, e o Shiki usa estilos inline que a CSP barra
+  markdown: { syntaxHighlight: false },
+  // CSP em meta tag com hash de cada script e estilo do próprio site.
+  // De fora, só o script do Umami.
+  security: {
+    csp: {
+      scriptDirective: { resources: ["'self'", "https://cloud.umami.is"] },
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev",
+        "base-uri 'self'",
+        "form-action 'none'",
+      ],
+    },
+  },
   integrations: [
     sitemap({ filter: (pagina) => !pagina.includes("/404") }),
     checarPendente(),

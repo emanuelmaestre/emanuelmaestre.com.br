@@ -2,7 +2,7 @@
 
 Versões consultadas no registro do npm e em nodejs.org em 17/12/2026 e conferidas de novo na Etapa 06, no mesmo dia, sem mudança. Em 18/12/2026, antes de instalar, a única mudança era o @playwright/test, que foi para 1.66.1.
 
-Instalados em 18/12/2026 (Etapa 07): astro 7.5.2, @astrojs/sitemap 3.7.8, sharp 0.35.6, typescript 6.0.3, @astrojs/check 0.9.12 e vitest 5.1.2, com o pnpm 12.23.0 que já estava no computador. No mesmo dia entraram @playwright/test 1.66.1 e @axe-core/playwright 4.14.1. Localmente, os PDFs e os testes usam o Edge que já vem no Windows, para não baixar outro navegador; no GitHub Actions, o Chromium do Playwright. A arquitetura está em `docs/arquitetura.md`.
+Instalados em 18/12/2026 (Etapa 07): astro 7.5.2, @astrojs/sitemap 3.7.8, sharp 0.35.6, typescript 6.0.3, @astrojs/check 0.9.12 e vitest 5.1.2, com o pnpm 12.23.0 que já estava no computador. No deploy, o GitHub Actions usa a Vercel CLI 69.5.0. No mesmo dia entraram @playwright/test 1.66.1 e @axe-core/playwright 4.14.1. Localmente, os PDFs e os testes usam o Edge que já vem no Windows, para não baixar outro navegador; no GitHub Actions, o Chromium do Playwright. A arquitetura está em `docs/arquitetura.md`.
 
 Resumo: site estático em Astro, hospedado na Vercel, sem servidor e sem banco de dados. O contato é pelo WhatsApp e por e-mail, com links diretos.
 

@@ -411,3 +411,8 @@ html.menu-aberto { overflow: hidden; }
 /* Indicação de para onde o cartão de projeto leva */
 .projeto-destino { display: inline-flex; align-items: center; gap: 4px; margin: var(--e-1) 0 0 !important; font-weight: 600; font-size: var(--fs-pequeno); color: var(--cor-link); }
 .projeto-destino .icone { width: 16px; height: 16px; }
+
+/* Utilitários (no lugar de style="", que a CSP bloqueia) */
+.sprite { position: absolute; }
+.mt-5 { margin-top: var(--e-5); }
+.mt-6 { margin-top: var(--e-6); }

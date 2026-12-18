@@ -4,6 +4,9 @@ Decisão nova entra no topo, com data e motivo.
 
 | Data | Decisão | Motivo |
 |---|---|---|
+| 18/12/2026 | Deploy pelo GitHub Actions com token criado no painel da Vercel, sem depender da CLI no computador | A CLI local entra numa conta da Vercel que não vê o time emanuel-maestre, onde está o projeto do portfólio |
+| 18/12/2026 | Cada envio para a main gera prévia; o domínio oficial só é publicado à mão, pela aba Actions | Publicar exige aprovação do Emanuel, e o build de produção trava enquanto houver [PENDENTE] |
+| 18/12/2026 | CSP do próprio Astro (meta tag com hash dos scripts e estilos) e cabeçalhos de segurança no vercel.json | Bloqueia script de terceiros sem manter lista de hashes à mão |
 | 18/12/2026 | DNS do domínio fica na Locaweb: registro A do domínio raiz para `216.198.79.1` e CNAME do `www` para o endereço que a Vercel indicou. Os três domínios foram verificados na Vercel, com certificado HTTPS emitido | Configurado por Emanuel no painel da Locaweb |
 | 18/12/2026 | Currículo em PDF com uma página A4 | Recrutador lê mais rápido, e todo o conteúdo coube com o estilo de impressão compacto |
 | 18/12/2026 | PDFs e testes locais com o Edge do Windows; Chromium do Playwright só no CI | Evita baixar outro navegador no computador do Emanuel |

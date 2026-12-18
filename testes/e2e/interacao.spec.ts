@@ -51,3 +51,12 @@ test("o telefone aparece só dentro do link do WhatsApp", async ({ page }) => {
   await page.goto("/contato/");
   await expect(page.locator(".contato a.botao-cheio")).toHaveAttribute("href", new RegExp(`^https://wa\\.me/${telefone}\\?text=`));
 });
+
+test("nenhuma página quebra a CSP", async ({ page }) => {
+  const violacoes: string[] = [];
+  page.on("console", (m) => {
+    if (/content security policy/i.test(m.text())) violacoes.push(m.text());
+  });
+  for (const { caminho } of PAGINAS) await page.goto(caminho, { waitUntil: "networkidle" });
+  expect(violacoes).toEqual([]);
+});
