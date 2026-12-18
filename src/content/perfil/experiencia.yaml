@@ -4,8 +4,7 @@
   cargo: { pt: "Gerente Administrativo", en: "Administrative Manager" }
   empresa: "Padrão Prático Postes de Concreto"
   logo: "padrao-pratico.png"
-  periodo: { pt: "2017 até hoje", en: "2017 to present" }
-  atual: true
+  periodo: { pt: "2017 a 2026", en: "2017 to 2026" }
 - id: keiji-nissan
   ordem: 2
   cargo: { pt: "Operador de Máquina", en: "Machine Operator" }

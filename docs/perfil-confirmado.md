@@ -12,7 +12,7 @@ Por decisão dele, o site não mostra cargo-alvo, nível nem modalidade (CLT, PJ
 
 - Nome completo: Emanuel Maestre dos Santos. Marca: Emanuel Maestre.
 - Cidade: Ribeirão Preto, SP.
-- Telefone: autorizado por Emanuel em 17/12/2026 para o PDF do currículo e para o botão do WhatsApp no site. O número não fica no repositório: entra no build pela variável de ambiente `TELEFONE_CONTATO`, configurada na Vercel. As páginas não mostram o número escrito; ele existe só dentro do link do WhatsApp.
+- Telefone: autorizado por Emanuel em 17/12/2026 para o PDF do currículo e para o botão do WhatsApp no site. O número não fica no repositório: entra no build pela variável de ambiente `TELEFONE_CONTATO`, configurada na Cloudflare. As páginas não mostram o número escrito; ele existe só dentro do link do WhatsApp.
 - GitHub: `emanuelmaestre` (github.com/emanuelmaestre).
 - LinkedIn: `emanuel-maestre` (linkedin.com/in/emanuel-maestre).
 - LeetCode: `emanuelmaestre` (leetcode.com/u/emanuelmaestre). Perfil ainda sem problemas resolvidos em 17/12/2026, então o site mostra só ícone e link, sem estatísticas.
@@ -46,7 +46,7 @@ Por decisão do Emanuel, o site mostra por enquanto só empresa, cargo e períod
 
 | Empresa | Cargo | Período | Atividades (como estão no currículo) |
 |---|---|---|---|
-| Padrão Prático Postes de Concreto | Gerente Administrativo | 2017 até hoje | Gestão de equipe, relatórios gerenciais, gestão financeira, fiscal, de compras e de departamento pessoal |
+| Padrão Prático Postes de Concreto | Gerente Administrativo | 2017 a 2026 (saída confirmada pelo Emanuel em 18/12/2026) | Gestão de equipe, relatórios gerenciais, gestão financeira, fiscal, de compras e de departamento pessoal |
 | Keiji Nissan | Operador de Máquina (confirmado) | 2015 a 2017 | Help desk, manutenção de notebooks e desktops, suporte em hardware e software, configuração de rede, auxiliar de banco de dados |
 | Padrão Prático Postes de Concreto | Assistente Administrativo | 2011 a 2014 | Atendimento telefônico, financeiro, fiscal, compras, departamento pessoal, arquivo, cadastro em sistemas, controle de entrada e saída de materiais |
 

@@ -1,62 +1,23 @@
 ---
-// Carreira como linha do tempo: uma faixa por empresa, barras proporcionais ao tempo de cada cargo
-// e um cursor que percorre os anos até hoje. Só cargo, empresa e período (decisão do Emanuel).
-import { t, porIdioma } from "../i18n/textos";
+// Carreira em lista: logo, cargo e empresa, período à direita (escolha do Emanuel).
+import { t } from "../i18n/textos";
 import type { Idioma } from "../i18n/rotas";
 import { secao } from "../lib/perfil";
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
-const T = porIdioma({ pt: { hoje: "hoje", atual: "Cargo atual" }, en: { hoje: "today", atual: "Current role" } }, idioma);
-
-const anoAtual = new Date().getFullYear();
-const cargos = (await secao("experiencia")).map((e) => {
-  const anos = (e.periodo.pt.match(/\d{4}/g) ?? []).map(Number);
-  const ini = anos[0] ?? anoAtual;
-  const fim = e.atual ? anoAtual + 1 : (anos[1] ?? ini) + 1;
-  return { ...e, ini, fim };
-});
-const min = Math.min(...cargos.map((c) => c.ini));
-const max = anoAtual + 1;
-const pos = (ano: number) => (((ano - min) / (max - min)) * 100).toFixed(2);
-// Empresas na ordem em que aparecem na carreira
-const empresas = [...new Set([...cargos].sort((a, b) => a.ini - b.ini).map((c) => c.empresa))].map((nome) => ({
-  nome,
-  logo: cargos.find((c) => c.empresa === nome)?.logo,
-  cargos: cargos.filter((c) => c.empresa === nome).sort((a, b) => a.ini - b.ini),
-}));
-const marcos = [...new Set(cargos.map((c) => c.ini))].sort((a, b) => a - b);
-const anos = Array.from({ length: max - min }, (_, i) => min + i);
+const cargos = await secao("experiencia");
 ---
-<div class="carreira" data-carreira data-min={min} data-max={max} data-hoje={pos(anoAtual + 1)}>
-  <div class="car-regua" aria-hidden="true">
-    {anos.map((a) => <span class:list={["car-tique", { marco: marcos.includes(a) }]} data-x={pos(a)}>{marcos.includes(a) && <b>{a}</b>}</span>)}
-    <span class="car-tique marco hoje" data-x={pos(anoAtual + 1)}><b>{T.hoje}</b></span>
-  </div>
-  <ol class="car-faixas">
-    {
-      empresas.map((emp) => (
-        <li class="car-faixa">
-          <p class="car-empresa">
-            {emp.logo && <img src={`/logos/${emp.logo}`} alt="" width="28" height="28" loading="lazy" decoding="async" />}
-            <span>{emp.nome}</span>
-          </p>
-          <ol class="car-pista">
-            {emp.cargos.map((c) => (
-              <li class:list={["car-cargo", { atual: c.atual }]} data-ini={pos(c.ini)} data-fim={pos(c.fim)} data-empresa={c.id.startsWith("keiji") ? "keiji" : "padrao"} tabindex="0">
-                <span class="car-barra" aria-hidden="true"><span class="car-brilho"></span></span>
-                <span class="car-cartao">
-                  <strong>{t(c.cargo, idioma)}</strong>
-                  <span>{c.atual && <span class="car-vivo" aria-hidden="true"></span>}{t(c.periodo, idioma)}{c.atual && <span class="so-leitor"> ({T.atual})</span>}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </li>
-      ))
-    }
-  </ol>
-  <span class="car-cursor" aria-hidden="true"><span class="car-ano" data-ano>{min}</span></span>
-</div>
-<script>
-  import "../scripts/carreira";
-</script>
+<ol class="carreira-lista">
+  {
+    cargos.map((c) => (
+      <li class="carreira-item">
+        {c.logo ? <img src={`/logos/${c.logo}`} alt="" width="44" height="44" loading="lazy" decoding="async" /> : <span class="carreira-sem-logo" />}
+        <div class="carreira-texto">
+          <p class="carreira-cargo">{t(c.cargo, idioma)}</p>
+          <p class="carreira-empresa">{c.empresa}</p>
+        </div>
+        <p class="carreira-periodo">{t(c.periodo, idioma)}</p>
+      </li>
+    ))
+  }
+</ol>

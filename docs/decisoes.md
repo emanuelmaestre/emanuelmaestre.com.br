@@ -4,6 +4,7 @@ Decisão nova entra no topo, com data e motivo.
 
 | Data | Decisão | Motivo |
 |---|---|---|
+| 18/12/2026 | Carreira no Sobre em lista simples: logo, cargo e empresa, período à direita | Escolha do Emanuel entre 25 propostas; leitura mais rápida para recrutador |
 | 18/12/2026 | Hospedagem na Cloudflare (Workers com assets estáticos) no lugar da Vercel | Escolha do Emanuel. Build pelo Workers Builds ligado ao GitHub; cabeçalhos em public/_headers; configuração em wrangler.jsonc |
 | 18/12/2026 | Deploy pelo GitHub Actions com token criado no painel da Vercel, sem depender da CLI no computador | A CLI local entra numa conta da Vercel que não vê o time emanuel-maestre, onde está o projeto do portfólio |
 | 18/12/2026 | Cada envio para a main gera prévia; o domínio oficial só é publicado à mão, pela aba Actions | Publicar exige aprovação do Emanuel, e o build de produção trava enquanto houver [PENDENTE] |
