@@ -13,7 +13,7 @@ document.querySelectorAll<HTMLElement>("[data-contato]").forEach((bloco) => {
     tempo = setTimeout(() => {
       status.textContent = "";
       status.className = "status";
-    }, 5000);
+    }, 2600);
   };
 
   // Se nenhum app de e-mail abrir em 1,5 s (a página não perde o foco), mostra as alternativas
@@ -39,16 +39,20 @@ document.querySelectorAll<HTMLElement>("[data-contato]").forEach((bloco) => {
   const copiar = bloco.querySelector<HTMLButtonElement>(".botao-copiar");
   copiar?.addEventListener("click", async () => {
     const alvo = bloco.querySelector<HTMLElement>(".copiar-email");
-    if (!alvo) return;
+    const texto = copiar.dataset.copiar ?? alvo?.textContent?.trim() ?? "";
     try {
-      await navigator.clipboard.writeText(alvo.textContent?.trim() ?? "");
+      await navigator.clipboard.writeText(texto);
       avisar("sucesso", copiar.dataset.msgCopiado ?? "");
+      // Toque curto no celular, para confirmar sem precisar olhar
+      if (matchMedia("(hover: none)").matches) navigator.vibrate?.(12);
     } catch {
-      const faixa = document.createRange();
-      faixa.selectNodeContents(alvo);
-      getSelection()?.removeAllRanges();
-      getSelection()?.addRange(faixa);
-      avisar("falha", copiar.dataset.msgFalha ?? "");
+      if (alvo) {
+        const faixa = document.createRange();
+        faixa.selectNodeContents(alvo);
+        getSelection()?.removeAllRanges();
+        getSelection()?.addRange(faixa);
+      }
+      avisar("falha", `${copiar.dataset.msgFalha ?? ""} ${texto}`.trim());
     }
   });
 });

@@ -1,8 +1,0 @@
----
-// Nome da instituição ou empresa com o logo oficial, se o arquivo existir em public/logos/.
-// Sem o arquivo, entra o ícone genérico do tipo (formação, curso ou empresa).
-import Icone from "./Icone.astro";
-interface Props { nome: string; logo?: string; tipo: "formacao" | "cursos" | "empresa" }
-const { nome, logo, tipo } = Astro.props;
----
-<span class="instituicao">{logo ? <img src={`/logos/${logo}`} alt="" width="20" height="20" loading="lazy" decoding="async" /> : <Icone nome={tipo} />}{nome}</span>

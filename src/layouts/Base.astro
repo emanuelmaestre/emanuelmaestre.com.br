@@ -129,7 +129,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
             <ul>
               {whatsapp && <li><a href={whatsapp} target="_blank" rel="noopener" data-umami-event="abrir-whatsapp"><Icone nome="whatsapp" marca class="rodape-ic" />WhatsApp<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>}
               <li><a href={linkEmail(tx("assuntoEmail", idioma))} data-email data-umami-event="abrir-email"><Icone nome="email" class="rodape-ic" />{tx("email", idioma)}</a></li>
-              <li><button class="botao-texto botao-copiar" type="button" data-msg-copiado={tx("copiado", idioma)} data-msg-falha={tx("naoCopiou", idioma)} data-umami-event="abrir-email" data-umami-event-acao="copiar"><Icone nome="copiar" class="rodape-ic" />{idioma === "pt" ? "Copiar e-mail" : "Copy email"}</button></li>
+              <li><button class="botao-texto botao-copiar" type="button" data-copiar={EMAIL} data-msg-copiado={tx("copiado", idioma)} data-msg-falha={tx("naoCopiou", idioma)} data-umami-event="abrir-email" data-umami-event-acao="copiar"><Icone nome="copiar" class="rodape-ic" />{idioma === "pt" ? "Copiar e-mail" : "Copy email"}</button></li>
             </ul>
             <p class="status" role="status" aria-live="polite"></p>
             <div class="alternativas" hidden>

@@ -1,42 +1,59 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Icone from "../Icone.astro";
 import { porIdioma } from "../../i18n/textos";
 import { ROTAS, type Idioma } from "../../i18n/rotas";
 import { EMAIL, linkEmail } from "../../lib/contato";
+import { PUBLIC_UMAMI_ID } from "astro:env/client";
 
 interface Props {
   idioma: Idioma;
 }
 const { idioma } = Astro.props;
+const comEstatisticas = Boolean(PUBLIC_UMAMI_ID);
+
+type Bloco = { icone: string; marca?: boolean; h: string; p: string };
 const T = porIdioma(
   {
     pt: {
       titulo: "Privacidade | Emanuel Maestre",
-      descricao: "Como este site trata dados.",
+      descricao: "Como este site trata dados: sem cookies, sem cadastro e sem rastreamento.",
       h1: "Privacidade",
-      atualizada: "Atualizada em 18/12/2026",
+      resumo: "Resumo: este site não usa cookies, não tem cadastro e não guarda nenhum dado seu.",
+      atualizada: "Atualizada em 19/12/2026",
       blocos: [
-        { h: "O que este site coleta", p: ["Nenhum dado pessoal. O site não tem formulário, cadastro nem login."] },
-        { h: "Estatísticas de visita", p: ["O site usa o Umami para contar visitas, páginas vistas, origem do acesso e tipo de aparelho. O Umami não usa cookies e não identifica quem visita."] },
-        { h: "Hospedagem", p: ["O site fica na Vercel, que registra os acessos por motivos técnicos e de segurança."] },
-        { h: "WhatsApp e e-mail", p: ["Quando você toca em \"Chamar no WhatsApp\" ou \"Enviar e-mail\", a conversa acontece nesses serviços e segue as regras deles. Uso o que você me enviar só para responder. Se quiser que eu apague nossas mensagens, é só pedir."] },
-      ],
-      falar: "Com quem falar",
-      falarTexto: "Emanuel Maestre, pelo e-mail",
+        { icone: "validar", h: "O que o site coleta", p: "Nenhum dado pessoal. Não há formulário, cadastro, login nem cookies." },
+        comEstatisticas
+          ? { icone: "umami", marca: true, h: "Estatísticas de visita", p: "O Umami conta visitas, páginas vistas, origem do acesso e tipo de aparelho, sem cookies e sem identificar quem visita." }
+          : { icone: "dados", h: "Estatísticas de visita", p: "O site não usa ferramenta de estatística nem de anúncio." },
+        { icone: "empresa", h: "Hospedagem", p: "O site fica na Cloudflare, que registra os acessos por motivos técnicos e de segurança, como proteção contra ataques." },
+        { icone: "ferramentas", h: "O que fica no seu navegador", p: "Só duas preferências, guardadas no próprio aparelho e nunca enviadas: o tema (claro ou escuro) e se você já explorou a trilha de certificações. Para apagar, limpe os dados do site no navegador." },
+        { icone: "codigo", h: "Fontes e conteúdo", p: "Fontes, ícones e imagens saem do próprio site, sem chamar serviços de terceiros. O quadro de contribuições usa dados públicos do GitHub, buscados na hora de publicar o site, não durante a sua visita." },
+        { icone: "whatsapp", marca: true, h: "WhatsApp e e-mail", p: "Ao abrir o WhatsApp ou o e-mail, a conversa acontece nesses serviços e segue as regras deles. Uso o que você enviar só para responder, e apago nossas mensagens se você pedir." },
+        { icone: "externo", h: "Links externos", p: "GitHub, LinkedIn e LeetCode abrem em outra aba e têm políticas próprias." },
+      ] as Bloco[],
+      falar: "Dúvidas ou pedidos sobre seus dados",
+      falarTexto: "Fale com Emanuel Maestre pelo e-mail",
     },
     en: {
       titulo: "Privacy | Emanuel Maestre",
-      descricao: "How this site handles data.",
+      descricao: "How this site handles data: no cookies, no sign-up and no tracking.",
       h1: "Privacy",
-      atualizada: "Updated on December 18, 2026",
+      resumo: "In short: this site uses no cookies, has no sign-up and stores none of your data.",
+      atualizada: "Updated on December 19, 2026",
       blocos: [
-        { h: "What this site collects", p: ["No personal data. The site has no form, sign-up or login."] },
-        { h: "Visit statistics", p: ["The site uses Umami to count visits, page views, where visits come from and the type of device. Umami uses no cookies and does not identify visitors."] },
-        { h: "Hosting", p: ["The site is hosted on Vercel, which logs requests for technical and security reasons."] },
-        { h: "WhatsApp and email", p: ["When you tap \"Message on WhatsApp\" or \"Send an email\", the conversation happens on those services and follows their rules. I use what you send me only to reply. If you want me to delete our messages, just ask."] },
-      ],
-      falar: "Who to contact",
-      falarTexto: "Emanuel Maestre, by email at",
+        { icone: "validar", h: "What the site collects", p: "No personal data. There is no form, sign-up, login or cookies." },
+        comEstatisticas
+          ? { icone: "umami", marca: true, h: "Visit statistics", p: "Umami counts visits, page views, where visits come from and the type of device, without cookies and without identifying visitors." }
+          : { icone: "dados", h: "Visit statistics", p: "The site uses no analytics or advertising tools." },
+        { icone: "empresa", h: "Hosting", p: "The site is hosted on Cloudflare, which logs requests for technical and security reasons, such as protection against attacks." },
+        { icone: "ferramentas", h: "What stays in your browser", p: "Only two preferences, kept on your device and never sent anywhere: the theme (light or dark) and whether you have explored the certifications trail. To remove them, clear this site's data in your browser." },
+        { icone: "codigo", h: "Fonts and content", p: "Fonts, icons and images are served by this site, with no third-party calls. The contributions chart uses public GitHub data fetched when the site is published, not during your visit." },
+        { icone: "whatsapp", marca: true, h: "WhatsApp and email", p: "When you open WhatsApp or email, the conversation happens on those services and follows their rules. I use what you send only to reply, and I delete our messages if you ask." },
+        { icone: "externo", h: "External links", p: "GitHub, LinkedIn and LeetCode open in a new tab and have their own policies." },
+      ] as Bloco[],
+      falar: "Questions or requests about your data",
+      falarTexto: "Contact Emanuel Maestre by email at",
     },
   },
   idioma,
@@ -47,16 +64,22 @@ const T = porIdioma(
     <h1 class="titulo-pagina">{T.h1}</h1>
     <p class="cv-atualizado">{T.atualizada}</p>
   </div>
-  <div class="texto mt-6">
+  <p class="priv-resumo"><Icone nome="ok" />{T.resumo}</p>
+  <ul class="priv-lista">
     {
       T.blocos.map((b) => (
-        <>
-          <h2 class="subtitulo">{b.h}</h2>
-          {b.p.map((p) => <p>{p}</p>)}
-        </>
+        <li class="priv-item">
+          <span class="priv-icone"><Icone nome={b.icone} marca={b.marca} /></span>
+          <div>
+            <h2 class="priv-titulo">{b.h}</h2>
+            <p>{b.p}</p>
+          </div>
+        </li>
       ))
     }
-    <h2 class="subtitulo">{T.falar}</h2>
+  </ul>
+  <section class="priv-contato" aria-labelledby="t-priv-falar">
+    <h2 class="priv-titulo" id="t-priv-falar">{T.falar}</h2>
     <p>{T.falarTexto} <a href={linkEmail(T.h1)}>{EMAIL}</a>.</p>
-  </div>
+  </section>
 </Base>
