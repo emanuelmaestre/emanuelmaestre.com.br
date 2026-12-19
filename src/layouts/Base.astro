@@ -68,7 +68,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
     <Icones />
     <header class="topo">
       <div class="envoltorio topo-dentro">
-        <a class="marca" href={rota("inicio", idioma)}><Icone nome="sinal" class="marca-icone" /><span>Emanuel Maestre</span></a>
+        <a class="marca" href={rota("inicio", idioma)} aria-label="Emanuel Maestre"><span aria-hidden="true">EM</span></a>
         <nav class="menu-desktop" aria-label={tx("menuPrincipal", idioma)}>
           {menu.map((p) => <a href={href(p)} aria-current={atualMenu(p)}>{nomeMenu[p]}</a>)}
         </nav>
@@ -90,7 +90,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
 
     <dialog class="menu-movel" id="menu-movel" aria-label={tx("menu", idioma)}>
       <div class="menu-movel-topo">
-        <a class="marca" href={rota("inicio", idioma)}><Icone nome="sinal" class="marca-icone" /><span>Emanuel Maestre</span></a>
+        <a class="marca" href={rota("inicio", idioma)} aria-label="Emanuel Maestre"><span aria-hidden="true">EM</span></a>
         <button class="botao-icone fechar-menu" type="button" aria-label={tx("fecharMenu", idioma)} autofocus><Icone nome="fechar" /></button>
       </div>
       <nav aria-label={tx("menuPrincipal", idioma)}>

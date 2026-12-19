@@ -50,3 +50,4 @@ Decisão nova entra no topo, com data e motivo.
 | 17/12/2026 | JavaScript incluído nas habilidades | Pedido do Emanuel; o próprio site serve de prova |
 | 17/12/2026 | LeetCode como perfil externo, com ícone e link | Pedido do Emanuel |
 | 17/12/2026 | Duas pós-graduações separadas (IA e Automação; Big Data) | O prompt v1 tratava as duas como uma só |
+| 19/12/2026 | Sobre e resumo do currículo citam os focos de carreira (SWE, FDE, AI Engineering, DevOps/Cloud/Platform) | Pedido do Emanuel; são áreas de interesse, sem cargo, nível ou modalidade, então a regra 3 continua valendo |

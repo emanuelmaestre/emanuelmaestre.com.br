@@ -17,8 +17,10 @@ const T = porIdioma(
       titulo: "Emanuel Maestre | Engenheiro da Computação, IA e Automação",
       descricao: "Portfólio de Emanuel Maestre, Engenheiro da Computação com pós em IA e Automação. Projetos, currículo e contato.",
       sobre: "Sobre",
-      texto:
-        "Sou Engenheiro da Computação, formado em 2021 pelo Centro Universitário Estácio de Ribeirão Preto. Tenho pós-graduação em IA e Automação pela Faculdade de Tecnologia Rocketseat e pós em Big Data pela Pós Descomplica. Trabalho com IA generativa, agentes, automação e análise de dados. Moro em Ribeirão Preto (SP).",
+      texto: [
+        "Sou formado em Engenharia da Computação, com pós-graduação em IA e Automação pela Rocketseat e em Big Data pela Descomplica. Na pós em IA, tirei 100 em Agentes e Automação e 99,4 em IA Generativa. Busco trabalhar com engenharia de software e de IA, Forward Deployed Engineering e infraestrutura (DevOps, cloud e plataforma), e este site é um dos projetos em que coloco isso em prática.",
+        "Até 2026, passei mais de dez anos na área administrativa da Padrão Prático, nove deles como gerente, cuidando de finanças, compras, área fiscal e equipe. Por isso entendo como uma empresa funciona por dentro, e quero usar isso para transformar processos em software. Moro em Ribeirão Preto (SP).",
+      ],
       habilidades: "Habilidades",
       kickerHab: "Skills",
       carreira: "Carreira",
@@ -27,8 +29,10 @@ const T = porIdioma(
       titulo: "Emanuel Maestre | Computer Engineer, AI & Automation",
       descricao: "Portfolio of Emanuel Maestre, Computer Engineer with a postgraduate specialization in AI and Automation. Projects, resume and contact.",
       sobre: "About",
-      texto:
-        "I'm a Computer Engineer and graduated in 2021 from Centro Universitário Estácio de Ribeirão Preto. I hold a postgraduate specialization in AI and Automation from Faculdade de Tecnologia Rocketseat and did postgraduate studies in Big Data at Pós Descomplica. I work with generative AI, AI agents, automation and data analysis. I live in Ribeirão Preto, Brazil.",
+      texto: [
+        "I hold a bachelor's degree in Computer Engineering, a postgraduate specialization in AI and Automation from Rocketseat, and postgraduate studies in Big Data from Descomplica. In the AI program, I scored 100 in AI Agents and Automation and 99.4 in Generative AI. I'm seeking to work in software and AI engineering, forward deployed engineering, and infrastructure (DevOps, cloud and platform), and this site is one of the projects where I put that into practice.",
+        "Until 2026, I spent more than ten years in administration at Padrão Prático, nine of them as administrative manager, handling finance, purchasing, tax and the team. That gave me a clear view of how a company runs from the inside, and I want to use it to turn business processes into software. I live in Ribeirão Preto, Brazil.",
+      ],
       habilidades: "Skills",
       kickerHab: "",
       carreira: "Career",
@@ -54,7 +58,7 @@ import Carreira from "../Carreira.astro";
 
   <section class="bloco sobre-abertura" id="sobre" aria-labelledby="t-sobre">
     <h2 class="titulo-secao" id="t-sobre">{T.sobre}</h2>
-    <p class="sobre-texto">{T.texto}</p>
+    {T.texto.map((p) => <p class="sobre-texto">{p}</p>)}
   </section>
 
   <Trajetoria idioma={idioma} />

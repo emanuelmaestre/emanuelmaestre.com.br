@@ -8,6 +8,10 @@ Emanuel está procurando emprego (definido em 17/12/2026). A vaga é a prioridad
 
 Por decisão dele, o site não mostra cargo-alvo, nível nem modalidade (CLT, PJ, presencial, híbrido, remoto, mudança).
 
+## Focos de carreira
+
+Informados pelo Emanuel em 19/12/2026 e usados no Sobre e no resumo do currículo: Software Engineering (SWE), Forward Deployed Engineering (FDE), AI Engineering e DevOps / Cloud / Platform Engineering. São áreas de interesse, sem cargo, nível ou modalidade.
+
 ## Identidade
 
 - Nome completo: Emanuel Maestre dos Santos. Marca: Emanuel Maestre.
