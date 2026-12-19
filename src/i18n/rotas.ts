@@ -8,7 +8,6 @@ export const ROTAS = {
   inicio: { pt: "/", en: "/en/" },
   projetos: { pt: "/projetos/", en: "/en/projects/" },
   curriculo: { pt: "/curriculo/", en: "/en/resume/" },
-  contato: { pt: "/contato/", en: "/en/contact/" },
   privacidade: { pt: "/privacidade/", en: "/en/privacy/" },
 } as const satisfies Record<string, Record<Idioma, string>>;
 

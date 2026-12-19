@@ -48,8 +48,8 @@ test("o telefone aparece só dentro do link do WhatsApp", async ({ page }) => {
     const texto = (await page.locator("body").innerText()).replace(/\D/g, "");
     expect(texto, caminho).not.toContain(telefone!.slice(-8));
   }
-  await page.goto("/contato/");
-  await expect(page.locator(".contato a.botao-cheio")).toHaveAttribute("href", new RegExp(`^https://wa\\.me/${telefone}\\?text=`));
+  await page.goto("/");
+  await expect(page.locator(".rodape-contato a[data-umami-event='abrir-whatsapp']")).toHaveAttribute("href", new RegExp(`^https://wa\\.me/${telefone}\\?text=`));
 });
 
 test("nenhuma página quebra a CSP", async ({ page }) => {

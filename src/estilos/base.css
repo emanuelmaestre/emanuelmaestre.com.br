@@ -973,3 +973,19 @@ a.hab-quadro { cursor: pointer; }
   .trajetoria-rolagem, .trajetoria-dica { display: none; }
   .trilha-logo { pointer-events: none; }
 }
+
+/* Contato no rodapé: destino do botão Contato e do menu */
+#contato { scroll-margin-top: 96px; }
+.rodape-contato .botao-copiar { padding: 0; min-height: 44px; }
+.rodape-contato .status:empty { display: none; }
+.rodape-contato .alternativas { font-size: var(--fs-pequeno); }
+.rodape-contato .alternativas-links { display: flex; gap: var(--e-2); }
+.marca abbr { text-decoration: none; }
+/* Ícones à esquerda dos links do rodapé (marcas com as cores oficiais) */
+.rodape-links a { display: inline-flex; align-items: center; gap: 8px; }
+.rodape-links a .rodape-ic, .rodape-links a svg.icone.rodape-ic { width: 18px; height: 18px; flex: none; }
+.rodape-links a[data-umami-event="abrir-whatsapp"] .rodape-ic { color: #25D366; }
+.rodape-links a[data-umami-event-rede="linkedin"] .rodape-ic { color: #0A66C2; }
+.rodape-links a[data-umami-event-rede="leetcode"] .rodape-ic { color: #FFA116; }
+[data-tema="escuro"] .rodape-links a[data-umami-event-rede="linkedin"] .rodape-ic { color: #4D9FEC; }
+.rodape-links .botao-copiar { display: inline-flex; align-items: center; gap: 8px; }

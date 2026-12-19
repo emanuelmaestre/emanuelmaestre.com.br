@@ -5,5 +5,4 @@
 - [Sobre](https://emanuelmaestre.com.br/#sobre): formação, experiência, habilidades e certificados, na página inicial
 - [Currículo](https://emanuelmaestre.com.br/curriculo/): versão em HTML, com PDF para baixar
 - [Projetos](https://emanuelmaestre.com.br/projetos/): projetos com link para o código
-- [Contato](https://emanuelmaestre.com.br/contato/): WhatsApp e e-mail
 - [English version](https://emanuelmaestre.com.br/en/)

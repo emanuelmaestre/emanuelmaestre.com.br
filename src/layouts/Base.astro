@@ -10,7 +10,8 @@ import Seo from "../components/Seo.astro";
 import { tx } from "../i18n/textos";
 import { LANG_HTML, rota, type Idioma, type Pagina } from "../i18n/rotas";
 import { PERFIS } from "../lib/perfil";
-import { linkEmail } from "../lib/contato";
+import { EMAIL, linkEmail, linkGmail, linkOutlook, linkWhatsapp } from "../lib/contato";
+import { TELEFONE_CONTATO } from "astro:env/server";
 import "../estilos/tokens.css";
 import "../estilos/base.css";
 
@@ -28,9 +29,9 @@ interface Props {
 }
 const { idioma, titulo, descricao, pagina, caminhos, jsonLd, semIndice, classeMain } = Astro.props;
 const atual = (p: Pagina) => (p === pagina ? "page" : undefined);
-type ItemMenu = Pagina | "sobre";
-const href = (p: ItemMenu) => (p === "sobre" ? `${rota("inicio", idioma)}#sobre` : rota(p, idioma));
-const atualMenu = (p: ItemMenu) => (p === "sobre" ? undefined : atual(p));
+type ItemMenu = Pagina | "sobre" | "contato";
+const href = (p: ItemMenu) => (p === "sobre" ? `${rota("inicio", idioma)}#sobre` : p === "contato" ? "#contato" : rota(p, idioma));
+const atualMenu = (p: ItemMenu) => (p === "sobre" || p === "contato" ? undefined : atual(p));
 const menu: ItemMenu[] = ["projetos", "sobre", "curriculo"];
 const nomeMenu: Record<ItemMenu, string> = {
   inicio: tx("menuInicio", idioma),
@@ -41,6 +42,7 @@ const nomeMenu: Record<ItemMenu, string> = {
   privacidade: tx("privacidade", idioma),
 };
 const aba = tx("novaAba", idioma);
+const whatsapp = TELEFONE_CONTATO ? linkWhatsapp(TELEFONE_CONTATO, tx("mensagemWhatsapp", idioma)) : undefined;
 const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
 ---
 <!doctype html>
@@ -68,7 +70,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
     <Icones />
     <header class="topo">
       <div class="envoltorio topo-dentro">
-        <a class="marca" href={rota("inicio", idioma)} aria-label="Emanuel Maestre"><span aria-hidden="true">EM</span></a>
+        <a class="marca" href={rota("inicio", idioma)}><abbr title="Emanuel Maestre">EM</abbr></a>
         <nav class="menu-desktop" aria-label={tx("menuPrincipal", idioma)}>
           {menu.map((p) => <a href={href(p)} aria-current={atualMenu(p)}>{nomeMenu[p]}</a>)}
         </nav>
@@ -81,7 +83,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
             <Icone nome="sol" class="tema-sol" /><Icone nome="lua" class="tema-lua" />
           </button>
         </div>
-        <a class="botao botao-contorno botao-contato" href={rota("contato", idioma)} aria-current={atual("contato")}>{tx("menuContato", idioma)}</a>
+        <a class="botao botao-contorno botao-contato" href="#contato">{tx("menuContato", idioma)}</a>
         <button class="botao-icone botao-menu" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label={tx("abrirMenu", idioma)}>
           <Icone nome="menu" />
         </button>
@@ -90,7 +92,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
 
     <dialog class="menu-movel" id="menu-movel" aria-label={tx("menu", idioma)}>
       <div class="menu-movel-topo">
-        <a class="marca" href={rota("inicio", idioma)} aria-label="Emanuel Maestre"><span aria-hidden="true">EM</span></a>
+        <a class="marca" href={rota("inicio", idioma)}><abbr title="Emanuel Maestre">EM</abbr></a>
         <button class="botao-icone fechar-menu" type="button" aria-label={tx("fecharMenu", idioma)} autofocus><Icone nome="fechar" /></button>
       </div>
       <nav aria-label={tx("menuPrincipal", idioma)}>
@@ -123,27 +125,36 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
           <p class="rodape-slogan">{tx("sloganInteiro", idioma)}</p>
         </div>
         <nav class="rodape-links" aria-label={tx("rodape", idioma)}>
-          <div>
+          <div class="rodape-contato" id="contato" data-contato>
             <p class="leitura">{tx("rodapeContato", idioma)}</p>
             <ul>
-              <li><a href={rota("contato", idioma)}>WhatsApp</a></li>
-              <li><a href={linkEmail(tx("assuntoEmail", idioma))} data-umami-event="abrir-email">{tx("email", idioma)}</a></li>
+              {whatsapp && <li><a href={whatsapp} target="_blank" rel="noopener" data-umami-event="abrir-whatsapp"><Icone nome="whatsapp" marca class="rodape-ic" />WhatsApp<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>}
+              <li><a href={linkEmail(tx("assuntoEmail", idioma))} data-email data-umami-event="abrir-email"><Icone nome="email" class="rodape-ic" />{tx("email", idioma)}</a></li>
+              <li><button class="botao-texto botao-copiar" type="button" data-msg-copiado={tx("copiado", idioma)} data-msg-falha={tx("naoCopiou", idioma)} data-umami-event="abrir-email" data-umami-event-acao="copiar"><Icone nome="copiar" class="rodape-ic" />{idioma === "pt" ? "Copiar e-mail" : "Copy email"}</button></li>
             </ul>
+            <p class="status" role="status" aria-live="polite"></p>
+            <div class="alternativas" hidden>
+              <p>{tx("semAppEmail", idioma)}</p>
+              <p class="alternativas-links">
+                <a href={linkGmail(tx("assuntoEmail", idioma))} target="_blank" rel="noopener">Gmail<Icone nome="externo" /></a>
+                <a href={linkOutlook(tx("assuntoEmail", idioma))} target="_blank" rel="noopener">Outlook<Icone nome="externo" /></a>
+              </p>
+            </div>
           </div>
           <div>
             <p class="leitura">{tx("rodapePerfis", idioma)}</p>
             <ul>
-              <li><a href={PERFIS.github} target="_blank" rel="noopener" data-umami-event="abrir-perfil" data-umami-event-rede="github">GitHub<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
-              <li><a href={PERFIS.linkedin} target="_blank" rel="noopener" data-umami-event="abrir-perfil" data-umami-event-rede="linkedin">LinkedIn<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
-              <li><a href={PERFIS.leetcode} target="_blank" rel="noopener" data-umami-event="abrir-perfil" data-umami-event-rede="leetcode">LeetCode<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
+              <li><a href={PERFIS.github} target="_blank" rel="noopener" data-umami-event="abrir-perfil" data-umami-event-rede="github"><Icone nome="github" marca class="rodape-ic" />GitHub<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
+              <li><a href={PERFIS.linkedin} target="_blank" rel="noopener" data-umami-event="abrir-perfil" data-umami-event-rede="linkedin"><Icone nome="linkedin" marca class="rodape-ic" />LinkedIn<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
+              <li><a href={PERFIS.leetcode} target="_blank" rel="noopener" data-umami-event="abrir-perfil" data-umami-event-rede="leetcode"><Icone nome="leetcode" marca class="rodape-ic" />LeetCode<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
             </ul>
           </div>
           <div>
             <p class="leitura">{tx("rodapeSite", idioma)}</p>
             <ul>
-              <li><a href={rota("curriculo", idioma)}>{tx("menuCurriculo", idioma)}</a></li>
-              <li><a href={rota("privacidade", idioma)}>{tx("privacidade", idioma)}</a></li>
-              <li><a href={PERFIS.codigo} target="_blank" rel="noopener">{tx("codigoDoSite", idioma)}<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
+              <li><a href={rota("curriculo", idioma)}><Icone nome="baixar" class="rodape-ic" />{tx("menuCurriculo", idioma)}</a></li>
+              <li><a href={rota("privacidade", idioma)}><Icone nome="validar" class="rodape-ic" />{tx("privacidade", idioma)}</a></li>
+              <li><a href={PERFIS.codigo} target="_blank" rel="noopener"><Icone nome="codigo" class="rodape-ic" />{tx("codigoDoSite", idioma)}<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
             </ul>
           </div>
         </nav>
@@ -158,6 +169,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
       import "../scripts/tema";
       import "../scripts/cabecalho";
       import "../scripts/menu";
+      import "../scripts/contato";
     </script>
   </body>
 </html>
