@@ -62,8 +62,20 @@ for (const bloco of document.querySelectorAll<HTMLElement>(".trajetoria")) {
   for (const p of picos) {
     p.querySelector("[data-pico]")?.addEventListener("click", () => ativar(p.dataset.id ?? ""));
   }
-  for (const b of bloco.querySelectorAll<HTMLButtonElement>("[data-ver]")) {
+  // No celular a montanha fica escondida: os logos da lista deixam de ser botões que levam até ela.
+  const celular = matchMedia("(max-width: 639px)");
+  const botoesVer = [...bloco.querySelectorAll<HTMLButtonElement>("[data-ver]")];
+  const ajustarCelular = () => {
+    for (const b of botoesVer) {
+      if (celular.matches) { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
+      else { b.removeAttribute("tabindex"); b.removeAttribute("aria-hidden"); }
+    }
+  };
+  ajustarCelular();
+  celular.addEventListener("change", ajustarCelular);
+  for (const b of botoesVer) {
     b.addEventListener("click", () => {
+      if (celular.matches) return;
       const id = b.dataset.ver ?? "";
       ativar(id);
       const pico = picos.find((p) => p.dataset.id === id);

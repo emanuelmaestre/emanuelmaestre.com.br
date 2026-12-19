@@ -967,3 +967,9 @@ a.hab-quadro { cursor: pointer; }
 
 /* Ritmo comum das animações dos quadradinhos */
 .hab-grade { --hab-dur: 1.6s; --hab-ease: cubic-bezier(.45, 0, .25, 1); }
+
+/* Celular: a montanha sai, a trilha em lista fica */
+@media (max-width: 639px) {
+  .trajetoria-rolagem, .trajetoria-dica { display: none; }
+  .trilha-logo { pointer-events: none; }
+}
