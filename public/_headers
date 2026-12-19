@@ -13,3 +13,6 @@
   ! X-Frame-Options
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: frame-ancestors 'self'
+
+/sw.js
+  Cache-Control: no-cache

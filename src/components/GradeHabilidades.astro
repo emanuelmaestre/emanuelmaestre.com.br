@@ -106,9 +106,21 @@ const itens: { id: string; nome: string; cor: string; href?: string }[] = [
 <script>
   // Toque no celular repete a animação; a grade entra em sequência quando aparece na tela
   for (const grade of document.querySelectorAll<HTMLElement>("[data-hab]")) {
-    for (const q of grade.querySelectorAll<HTMLElement>(".hab-quadro")) {
-      q.addEventListener("pointerdown", () => { q.classList.remove("toca"); void q.offsetWidth; q.classList.add("toca"); });
-      q.addEventListener("animationend", () => q.classList.remove("toca"));
+    // Mouse: destaca enquanto o ponteiro está em cima. Toque: destaca só o quadro tocado, por 1,8 s.
+    // (O :hover do celular "gruda" no último quadro tocado, por isso não é usado.)
+    const quadros = [...grade.querySelectorAll<HTMLElement>(".hab-quadro")];
+    let tempo: ReturnType<typeof setTimeout> | undefined;
+    for (const q of quadros) {
+      q.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") q.classList.add("pairar"); });
+      q.addEventListener("pointerleave", () => q.classList.remove("pairar"));
+      q.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse") return;
+        quadros.forEach((o) => o.classList.remove("toca", "pairar"));
+        void q.offsetWidth;
+        q.classList.add("toca");
+        clearTimeout(tempo);
+        tempo = setTimeout(() => q.classList.remove("toca"), 1800);
+      });
     }
     const obs = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { grade.classList.add("visivel"); obs.disconnect(); } }, { threshold: 0.3 });
     obs.observe(grade);

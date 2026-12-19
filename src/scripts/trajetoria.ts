@@ -170,3 +170,20 @@ for (const bloco of document.querySelectorAll<HTMLElement>(".trajetoria")) {
   });
   dica?.classList.add("pronta");
 }
+
+// Selos de concluído e em andamento: a dica aparece ao passar o mouse; no toque aparece e some sozinha
+{
+  const selos = [...document.querySelectorAll<HTMLElement>(".selo-ok[data-dica], .selo-andamento[data-dica]")];
+  let tempoSelo: ReturnType<typeof setTimeout> | undefined;
+  for (const s of selos) {
+    s.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") s.classList.add("pairar"); });
+    s.addEventListener("pointerleave", () => s.classList.remove("pairar"));
+    s.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse") return;
+      selos.forEach((o) => o.classList.remove("toca"));
+      s.classList.add("toca");
+      clearTimeout(tempoSelo);
+      tempoSelo = setTimeout(() => { s.classList.remove("toca"); s.blur(); }, 1800);
+    });
+  }
+}

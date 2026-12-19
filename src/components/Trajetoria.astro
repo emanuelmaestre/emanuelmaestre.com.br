@@ -57,7 +57,7 @@ const extras = [...etapas].reverse().filter((e) => !e.principal);
                       <span class="pico-descricao">{e.descricao}</span>
                     </span>
                   </span>
-                  <span class="pico-data">{e.periodo}{e.concluido && <span class="selo-ok selo-mini" aria-hidden="true"><Icone nome="ok" /></span>}</span>
+                  <span class="pico-data">{e.periodo}{e.concluido && <span class="selo-ok selo-mini" aria-hidden="true"><Icone nome="capelo" /></span>}</span>
                 </button>
                 <span class="pico-haste" aria-hidden="true"></span>
               </li>
@@ -79,7 +79,7 @@ const extras = [...etapas].reverse().filter((e) => !e.principal);
               {e.logo ? <img src={`/logos/${e.logo}`} alt="" width="36" height="36" loading="lazy" decoding="async" /> : <Icone nome={e.icone} />}
             </button>
             <div class="trilha-texto">
-              <p class="trilha-tipo">{e.tipo} <span class="trilha-ano">{e.periodo}</span>{e.concluido ? <span class="selo-ok" tabindex="0" role="img" aria-label={T.concluido} data-dica={T.concluido}><Icone nome="ok" /></span> : <span class="selo-andamento" tabindex="0" role="img" aria-label={T.andamento} data-dica={T.andamento}><Icone nome="relogio" /></span>}</p>
+              <p class="trilha-tipo">{e.tipo} <span class="trilha-ano">{e.periodo}</span>{e.concluido ? <span class="selo-ok" tabindex="0" role="img" aria-label={T.concluido} data-dica={T.concluido}><Icone nome="capelo" /></span> : <span class="selo-andamento" tabindex="0" role="img" aria-label={T.andamento} data-dica={T.andamento}><Icone nome="relogio" /></span>}</p>
               <p class="trilha-titulo">{e.titulo}</p>
               <p class="trilha-extra">{[e.descricao, e.extra].filter(Boolean).join(" · ")}</p>
             </div>

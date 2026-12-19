@@ -5,10 +5,19 @@ import { ROTAS } from "../i18n/rotas";
 ---
 <Base idioma="pt" titulo="Página não encontrada | Emanuel Maestre" descricao="Esta página não existe." caminhos={ROTAS.inicio} semIndice>
   <section class="erro" aria-labelledby="t-erro">
-    <p class="leitura">Erro 404</p>
-    <h1 class="titulo-pagina" id="t-erro">Esta página não existe.</h1>
-    <p class="destaque" lang="en">This page doesn't exist.</p>
-    <svg class="erro-onda" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3.7 L6 10.1 L12 2.1 L18 3.9 L24 13.9 L30 8.7 L36 9.9 L42 4.0 L48 19.6 L54 15.4 L60 11.6 L66 12.6 L72 5.6 L78 13.7 L84 17.0 L90 5.7 L96 4.8 L102 12.1 L108 4.6 L114 10.2 L120 7.3 L126 2.9 L132 8.8 L138 18.3 L144 12.9 L150 6.2 L156 3.0 L162 3.9 L168 21.8 L174 17.2 L180 14.0 L186 12.9 L192 19.0 L198 4.2 L204 17.6 L210 18.6 L216 7.9 L222 16.6 L228 8.4 L234 15.3 L240 7.0 L246 5.9 L252 21.7 L258 6.2 L264 6.8 L270 7.2 L276 12.1 L282 5.9 L288 2.9 L294 9.1 L300 11.1 L306 2.2 L312 21.7 L318 4.3 L324 12.3 L330 21.3 L336 17.8 L342 19.8 L348 20.9 L354 15.5 L360 13.0 L366 13.4 L372 7.7 L378 20.8 L384 11.4 L390 16.2 L396 5.7 L402 3.7 L408 13.0 L414 21.6 L420 10.6 L426 7.1 L432 10.2 L438 21.6 L444 6.5 L450 10.2 L456 15.9 L462 7.0 L468 11.4 L474 6.2 L480 18.3 L486 3.9 L492 4.7 L498 10.2 L504 17.2 L510 17.9 L516 20.6 L522 10.6 L528 4.2 L534 12.3 L540 17.0 L546 11.3 L552 15.6 L558 11.4 L564 12.5 L570 20.3 L576 9.8 L582 12.5 L588 11.7 L594 21.5 L600 20.3"></path></svg>
+    <p class="leitura" data-online>Erro 404</p>
+    <p class="leitura" data-offline hidden>Sem conexão</p>
+    <h1 class="titulo-pagina" id="t-erro"><span data-online>Esta página não existe.</span><span data-offline hidden>Você está sem internet.</span></h1>
+    <p class="destaque" lang="en"><span data-online>This page doesn't exist.</span><span data-offline hidden>You're offline.</span></p>
+    <div class="jogo">
+      <div class="jogo-topo">
+        <p class="jogo-dica">Pule os bugs com espaço, seta para cima ou toque. Abaixe dos drones com a seta para baixo. <span lang="en">Jump bugs with space, up arrow or tap. Duck drones with the down arrow.</span></p>
+        <p class="jogo-placar" data-jogo-placar aria-live="off"></p>
+      </div>
+      <span class="jogo-cor-apoio" hidden></span><span class="jogo-cor-destaque" hidden></span><span class="jogo-cor-erro" hidden></span>
+      <canvas class="jogo-tela" data-jogo tabindex="0" role="img" aria-label="Minijogo: um dinossauro corre, pula bugs e se abaixa dos drones. Pressione espaço para começar."></canvas>
+      <button class="botao botao-contorno jogo-botao" type="button" data-jogo-botao data-jogo-aviso data-fim="Fim de jogo. Jogar de novo">Jogar</button>
+    </div>
     <div class="acoes">
       <a class="botao botao-cheio" href="/">Ir para o início</a>
       <a class="botao botao-contorno" href="/projetos/">Ver projetos</a>
@@ -16,3 +25,6 @@ import { ROTAS } from "../i18n/rotas";
     </div>
   </section>
 </Base>
+<script>
+  import "../scripts/jogo";
+</script>

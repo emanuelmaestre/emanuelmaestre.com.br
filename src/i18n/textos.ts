@@ -30,7 +30,7 @@ const textos = {
   linhaDescritiva2: { pt: "IA e Automação · Dados", en: "AI & Automation · Data" },
   baixarCurriculo: { pt: "Baixar currículo", en: "Download resume" },
   verProjetos: { pt: "Ver projetos", en: "See projects" },
-  chamarWhatsapp: { pt: "Chamar no WhatsApp", en: "Message on WhatsApp" },
+  chamarWhatsapp: { pt: "WhatsApp", en: "WhatsApp" },
   enviarEmail: { pt: "Enviar e-mail", en: "Send an email" },
   copiar: { pt: "Copiar", en: "Copy" },
   copiado: { pt: "E-mail copiado.", en: "Email copied." },
