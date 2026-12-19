@@ -52,3 +52,5 @@ Decisão nova entra no topo, com data e motivo.
 | 17/12/2026 | Duas pós-graduações separadas (IA e Automação; Big Data) | O prompt v1 tratava as duas como uma só |
 | 19/12/2026 | Sobre e resumo do currículo citam os focos de carreira (SWE, FDE, AI Engineering, DevOps/Cloud/Platform) | Pedido do Emanuel; são áreas de interesse, sem cargo, nível ou modalidade, então a regra 3 continua valendo |
 | 19/12/2026 | Página Contato removida; contato (WhatsApp, e-mail e copiar) no rodapé de todas as páginas | Pedido do Emanuel; menos uma página e o contato fica a um clique de qualquer lugar. /contato/ redireciona para /#contato |
+| 19/12/2026 | Card de contribuições do GitHub na Home, antes da Carreira | Pedido do Emanuel; dados públicos do GitHub (4.057 contribuições no último ano). O build atualiza com GITHUB_TOKEN; sem ele, usa src/dados/github.json |
+| 19/12/2026 | Menu só com Início e Projetos; sem botão Contato no topo. Currículo abre num visor com botão de baixar (no celular abre o PDF direto). Selo verde de concluído nas certificações | Pedido do Emanuel; Big Data, Python, Android e Java confirmados como concluídos |

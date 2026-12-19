@@ -989,3 +989,104 @@ a.hab-quadro { cursor: pointer; }
 .rodape-links a[data-umami-event-rede="leetcode"] .rodape-ic { color: #FFA116; }
 [data-tema="escuro"] .rodape-links a[data-umami-event-rede="linkedin"] .rodape-ic { color: #4D9FEC; }
 .rodape-links .botao-copiar { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Card de contribuições do GitHub (cores oficiais do GitHub) */
+.gh-card { border: 1px solid var(--cor-linha); border-radius: 12px; padding: var(--e-5); background: var(--cor-superficie); }
+.gh-cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 16px; }
+.gh-resumo { margin: 0; }
+.gh-resumo strong { font: 400 1.75rem/1 var(--fonte-titulo); margin-right: 6px; }
+.gh-dias { display: block; font: var(--fs-pequeno)/1.4 var(--fonte-mono); color: var(--cor-apoio); margin-top: 4px; }
+.gh-perfil { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 1rem var(--fonte-mono); }
+.gh-perfil .icone-marca { width: 20px; height: 20px; }
+.gh-rolagem { overflow-x: auto; scrollbar-width: thin; padding-bottom: 6px; }
+.gh-grade { display: block; width: 100%; min-width: 742px; height: auto; max-width: none; }
+.gh-mes { font: 10px var(--fonte-mono); fill: var(--cor-apoio); text-transform: lowercase; }
+.gh-dia { stroke: light-dark(rgb(27 31 35 / 0.06), rgb(255 255 255 / 0.05)); }
+.gh-dia.n0 { fill: light-dark(#ebedf0, #161b22); } .gh-dia.n1 { fill: light-dark(#9be9a8, #0e4429); } .gh-dia.n2 { fill: light-dark(#40c463, #006d32); }
+.gh-dia.n3 { fill: light-dark(#30a14e, #26a641); } .gh-dia.n4 { fill: light-dark(#216e39, #39d353); }
+.gh-grade .gh-dia:hover { stroke: var(--cor-texto); stroke-width: 1.5; }
+.gh-legenda { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 10px; font: var(--fs-pequeno) var(--fonte-mono); color: var(--cor-apoio); }
+.gh-legenda span { margin: 0 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gh-espera .gh-semana { opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s ease; }
+  .gh-visivel .gh-semana { opacity: 1; transform: none; }
+.gh-visivel .gh-semana[data-i="0"] { transition-delay: 0ms; }
+.gh-visivel .gh-semana[data-i="1"] { transition-delay: 12ms; }
+.gh-visivel .gh-semana[data-i="2"] { transition-delay: 24ms; }
+.gh-visivel .gh-semana[data-i="3"] { transition-delay: 36ms; }
+.gh-visivel .gh-semana[data-i="4"] { transition-delay: 48ms; }
+.gh-visivel .gh-semana[data-i="5"] { transition-delay: 60ms; }
+.gh-visivel .gh-semana[data-i="6"] { transition-delay: 72ms; }
+.gh-visivel .gh-semana[data-i="7"] { transition-delay: 84ms; }
+.gh-visivel .gh-semana[data-i="8"] { transition-delay: 96ms; }
+.gh-visivel .gh-semana[data-i="9"] { transition-delay: 108ms; }
+.gh-visivel .gh-semana[data-i="10"] { transition-delay: 120ms; }
+.gh-visivel .gh-semana[data-i="11"] { transition-delay: 132ms; }
+.gh-visivel .gh-semana[data-i="12"] { transition-delay: 144ms; }
+.gh-visivel .gh-semana[data-i="13"] { transition-delay: 156ms; }
+.gh-visivel .gh-semana[data-i="14"] { transition-delay: 168ms; }
+.gh-visivel .gh-semana[data-i="15"] { transition-delay: 180ms; }
+.gh-visivel .gh-semana[data-i="16"] { transition-delay: 192ms; }
+.gh-visivel .gh-semana[data-i="17"] { transition-delay: 204ms; }
+.gh-visivel .gh-semana[data-i="18"] { transition-delay: 216ms; }
+.gh-visivel .gh-semana[data-i="19"] { transition-delay: 228ms; }
+.gh-visivel .gh-semana[data-i="20"] { transition-delay: 240ms; }
+.gh-visivel .gh-semana[data-i="21"] { transition-delay: 252ms; }
+.gh-visivel .gh-semana[data-i="22"] { transition-delay: 264ms; }
+.gh-visivel .gh-semana[data-i="23"] { transition-delay: 276ms; }
+.gh-visivel .gh-semana[data-i="24"] { transition-delay: 288ms; }
+.gh-visivel .gh-semana[data-i="25"] { transition-delay: 300ms; }
+.gh-visivel .gh-semana[data-i="26"] { transition-delay: 312ms; }
+.gh-visivel .gh-semana[data-i="27"] { transition-delay: 324ms; }
+.gh-visivel .gh-semana[data-i="28"] { transition-delay: 336ms; }
+.gh-visivel .gh-semana[data-i="29"] { transition-delay: 348ms; }
+.gh-visivel .gh-semana[data-i="30"] { transition-delay: 360ms; }
+.gh-visivel .gh-semana[data-i="31"] { transition-delay: 372ms; }
+.gh-visivel .gh-semana[data-i="32"] { transition-delay: 384ms; }
+.gh-visivel .gh-semana[data-i="33"] { transition-delay: 396ms; }
+.gh-visivel .gh-semana[data-i="34"] { transition-delay: 408ms; }
+.gh-visivel .gh-semana[data-i="35"] { transition-delay: 420ms; }
+.gh-visivel .gh-semana[data-i="36"] { transition-delay: 432ms; }
+.gh-visivel .gh-semana[data-i="37"] { transition-delay: 444ms; }
+.gh-visivel .gh-semana[data-i="38"] { transition-delay: 456ms; }
+.gh-visivel .gh-semana[data-i="39"] { transition-delay: 468ms; }
+.gh-visivel .gh-semana[data-i="40"] { transition-delay: 480ms; }
+.gh-visivel .gh-semana[data-i="41"] { transition-delay: 492ms; }
+.gh-visivel .gh-semana[data-i="42"] { transition-delay: 504ms; }
+.gh-visivel .gh-semana[data-i="43"] { transition-delay: 516ms; }
+.gh-visivel .gh-semana[data-i="44"] { transition-delay: 528ms; }
+.gh-visivel .gh-semana[data-i="45"] { transition-delay: 540ms; }
+.gh-visivel .gh-semana[data-i="46"] { transition-delay: 552ms; }
+.gh-visivel .gh-semana[data-i="47"] { transition-delay: 564ms; }
+.gh-visivel .gh-semana[data-i="48"] { transition-delay: 576ms; }
+.gh-visivel .gh-semana[data-i="49"] { transition-delay: 588ms; }
+.gh-visivel .gh-semana[data-i="50"] { transition-delay: 600ms; }
+.gh-visivel .gh-semana[data-i="51"] { transition-delay: 612ms; }
+.gh-visivel .gh-semana[data-i="52"] { transition-delay: 624ms; }
+}
+
+/* Visor do currículo */
+.cv-visor { width: min(960px, 94vw); height: 92vh; padding: 0; border: 1px solid var(--cor-linha); border-radius: 12px; background: var(--cor-superficie); color: var(--cor-texto); }
+.cv-visor::backdrop { background: rgb(10 12 16 / 0.6); }
+.cv-visor[open] { display: flex; flex-direction: column; }
+.cv-visor-topo { display: flex; align-items: center; gap: var(--e-4); padding: 12px 16px; border-bottom: 1px solid var(--cor-linha); }
+.cv-visor-topo p { margin: 0 auto 0 0; font: 400 1.25rem/1 var(--fonte-titulo); text-transform: uppercase; }
+.cv-visor-pdf { flex: 1; width: 100%; border: 0; background: #fff; }
+
+/* Selo de concluído (verde) e em andamento, com dica ao passar o mouse, focar ou tocar */
+.selo-ok, .selo-andamento { position: relative; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 8px; border-radius: 50%; vertical-align: -4px; cursor: help; }
+.selo-ok { background: var(--cor-sucesso); color: light-dark(#fff, #0b2416); }
+.selo-andamento { background: light-dark(#FDF3D7, #3A3115); color: light-dark(#8A5A00, #F2C14E); }
+.selo-ok .icone, .selo-andamento .icone { width: 13px; height: 13px; }
+.selo-mini { width: 16px; height: 16px; margin-left: 6px; cursor: default; vertical-align: -3px; }
+.selo-mini .icone { width: 11px; height: 11px; }
+.selo-ok[data-dica]::after, .selo-andamento[data-dica]::after {
+  content: attr(data-dica); position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 4px;
+  padding: 5px 10px; border-radius: 6px; white-space: nowrap; pointer-events: none; opacity: 0;
+  font: 600 var(--fs-pequeno)/1.2 var(--fonte-texto); color: var(--cor-texto); background: var(--cor-superficie);
+  border: 1px solid var(--cor-linha); border-top: 3px solid currentColor; box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
+  transition: opacity .18s ease, translate .25s cubic-bezier(.34,1.56,.64,1);
+}
+.selo-ok[data-dica]::after { border-top-color: var(--cor-sucesso); }
+.selo-ok:hover::after, .selo-ok:focus-visible::after, .selo-andamento:hover::after, .selo-andamento:focus-visible::after { opacity: 1; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) { .selo-ok[data-dica]::after, .selo-andamento[data-dica]::after { transition: none; } }

@@ -1,0 +1,65 @@
+---
+// Card de contribuições do GitHub: grade do último ano com os níveis oficiais do GitHub.
+// Os dados vêm de src/dados/github.json, atualizado no build por ferramentas/github.ts.
+import dados from "../dados/github.json";
+import Icone from "./Icone.astro";
+import { PERFIS } from "../lib/perfil";
+import type { Idioma } from "../i18n/rotas";
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const pt = idioma === "pt";
+
+const NIVEL: Record<string, number> = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
+const PASSO = 14, CEL = 11, TOPO = 18;
+const semanas = dados.weeks;
+const largura = semanas.length * PASSO;
+const altura = TOPO + 7 * PASSO;
+const fmtData = new Intl.DateTimeFormat(pt ? "pt-BR" : "en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const fmtMes = new Intl.DateTimeFormat(pt ? "pt-BR" : "en-US", { month: "short", timeZone: "UTC" });
+const fmtNum = new Intl.NumberFormat(pt ? "pt-BR" : "en-US");
+
+// Rótulo do mês na primeira semana em que ele aparece
+const meses: { x: number; nome: string }[] = [];
+let ultimo = -1;
+semanas.forEach((s, i) => {
+  const d = new Date(s.contributionDays[0].date + "T00:00:00Z");
+  if (d.getUTCMonth() !== ultimo && i < semanas.length - 2) {
+    ultimo = d.getUTCMonth();
+    if (i > 0 || d.getUTCDate() <= 7) meses.push({ x: i * PASSO, nome: fmtMes.format(d).replace(".", "") });
+  }
+});
+const diasAtivos = semanas.flatMap((s) => s.contributionDays).filter((d) => d.contributionCount > 0).length;
+const rotulo = (n: number, data: string) =>
+  `${fmtNum.format(n)} ${pt ? (n === 1 ? "contribuição" : "contribuições") : n === 1 ? "contribution" : "contributions"} ${pt ? "em" : "on"} ${fmtData.format(new Date(data + "T00:00:00Z"))}`;
+---
+<div class="gh-card">
+  <div class="gh-cabeca">
+    <p class="gh-resumo"><strong>{diasAtivos}</strong> {pt ? "dias com código no último ano" : "days of code in the last year"}</p>
+    <a class="gh-perfil" href={PERFIS.github} target="_blank" rel="noopener" data-umami-event="abrir-perfil" data-umami-event-rede="github">
+      <Icone nome="github" marca />@emanuelmaestre<Icone nome="externo" /><span class="so-leitor"> ({pt ? "abre em nova aba" : "opens in a new tab"})</span>
+    </a>
+  </div>
+  <div class="gh-rolagem" data-gh-rolagem>
+    <svg class="gh-grade" viewBox={`0 0 ${largura} ${altura}`} width={largura} height={altura} role="img"
+      aria-label={pt ? `Grade de contribuições no GitHub: ${dados.totalContributions} no último ano` : `GitHub contribution grid: ${dados.totalContributions} in the last year`}>
+      {meses.map((m) => <text class="gh-mes" x={m.x} y="11">{m.nome}</text>)}
+      {semanas.map((s, i) => (
+        <g class="gh-semana" data-i={i}>
+          {s.contributionDays.map((d) => (
+            <rect class={`gh-dia n${NIVEL[d.contributionLevel] ?? 0}`} x={i * PASSO} y={TOPO + new Date(d.date + "T00:00:00Z").getUTCDay() * PASSO} width={CEL} height={CEL} rx="2">
+              <title>{rotulo(d.contributionCount, d.date)}</title>
+            </rect>
+          ))}
+        </g>
+      ))}
+    </svg>
+  </div>
+  <div class="gh-legenda" aria-hidden="true">
+    <span>{pt ? "Menos" : "Less"}</span>
+    {[0, 1, 2, 3, 4].map((n) => <svg width="11" height="11"><rect class={`gh-dia n${n}`} width="11" height="11" rx="2" /></svg>)}
+    <span>{pt ? "Mais" : "More"}</span>
+  </div>
+</div>
+<script>
+  import "../scripts/github";
+</script>

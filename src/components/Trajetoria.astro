@@ -13,8 +13,8 @@ const { idioma } = Astro.props;
 
 const T = porIdioma(
   {
-    pt: { kicker: "Certifications", titulo: "Certificações", abrir: "Ler a trilha em texto", fechar: "Recolher a trilha", etapas: "etapas", graduacao: "Graduação", pos: "Pós-graduação", livre: "Curso livre", idioma: "Idioma", ver: "Ver na montanha", cert: "Ver certificado", abrirAba: "Abrir em nova aba", baixar: "Baixar", fechar2: "Fechar", semVisor: "Este aparelho não mostra PDF dentro da página. Abra o arquivo para ver o certificado.", abrirPdf: "Abrir o PDF", dica: "Toque num pico para ver o curso", mais: "Mais", menos: "Menos", maisRotulo: "Mostrar mais cursos livres", menosRotulo: "Esconder os cursos livres", dicaMouse: "Clique num pico para ver o curso" },
-    en: { kicker: "", titulo: "Certifications", abrir: "Read the trail as text", fechar: "Collapse the trail", etapas: "stops", graduacao: "Degree", pos: "Postgraduate", livre: "Short course", idioma: "Language", ver: "Show on the mountain", cert: "View certificate", abrirAba: "Open in a new tab", baixar: "Download", fechar2: "Close", semVisor: "This device does not show PDFs inside the page. Open the file to see the certificate.", abrirPdf: "Open the PDF", dica: "Tap a peak to see the course", mais: "More", menos: "Less", maisRotulo: "Show more short courses", menosRotulo: "Hide the short courses", dicaMouse: "Click a peak to see the course" },
+    pt: { kicker: "Certifications", titulo: "Certificações", abrir: "Ler a trilha em texto", fechar: "Recolher a trilha", etapas: "etapas", graduacao: "Graduação", pos: "Pós-graduação", livre: "Curso livre", idioma: "Idioma", ver: "Ver na montanha", cert: "Ver certificado", abrirAba: "Abrir em nova aba", baixar: "Baixar", fechar2: "Fechar", semVisor: "Este aparelho não mostra PDF dentro da página. Abra o arquivo para ver o certificado.", abrirPdf: "Abrir o PDF", dica: "Toque num pico para ver o curso", mais: "Mais", menos: "Menos", maisRotulo: "Mostrar mais cursos livres", menosRotulo: "Esconder os cursos livres", dicaMouse: "Clique num pico para ver o curso", concluido: "Concluído", andamento: "Em andamento" },
+    en: { kicker: "", titulo: "Certifications", abrir: "Read the trail as text", fechar: "Collapse the trail", etapas: "stops", graduacao: "Degree", pos: "Postgraduate", livre: "Short course", idioma: "Language", ver: "Show on the mountain", cert: "View certificate", abrirAba: "Open in a new tab", baixar: "Download", fechar2: "Close", semVisor: "This device does not show PDFs inside the page. Open the file to see the certificate.", abrirPdf: "Open the PDF", dica: "Tap a peak to see the course", mais: "More", menos: "Less", maisRotulo: "Show more short courses", menosRotulo: "Hide the short courses", dicaMouse: "Click a peak to see the course", concluido: "Completed", andamento: "In progress" },
   },
   idioma,
 );
@@ -23,8 +23,8 @@ const [formacao, cursos] = await Promise.all([secao("formacao"), secao("cursos")
 const inicio = (p: string) => Number(p.match(/\d{4}/)?.[0] ?? 0);
 // Só formação e cursos livres (decisão do Emanuel). Em empate de ano, a ordem do YAML decide.
 const etapas = [
-  ...formacao.map((f) => ({ id: f.id, titulo: t(f.curso, idioma), descricao: f.instituicao, logo: f.logo, icone: "formacao", periodo: t(f.periodo, idioma), ano: inicio(f.periodo.pt), ordem: 0, tipo: f.nivel === "graduacao" ? T.graduacao : T.pos, extra: [f.detalhe && t(f.detalhe, idioma), f.nota && t(f.nota, idioma)].filter(Boolean).join(" · "), principal: true, certificado: f.certificado })),
-  ...cursos.map((c) => ({ id: c.id, titulo: t(c.nome, idioma), descricao: c.instituicao, logo: c.logo, icone: "cursos", periodo: t(c.periodo, idioma), ano: inicio(c.periodo.pt), ordem: c.ordem, tipo: c.tipo === "idioma" ? T.idioma : T.livre, extra: "", principal: false, certificado: c.certificado })),
+  ...formacao.map((f) => ({ id: f.id, titulo: t(f.curso, idioma), descricao: f.instituicao, logo: f.logo, icone: "formacao", periodo: t(f.periodo, idioma), ano: inicio(f.periodo.pt), ordem: 0, tipo: f.nivel === "graduacao" ? T.graduacao : T.pos, extra: [f.detalhe && t(f.detalhe, idioma), f.nota && t(f.nota, idioma)].filter(Boolean).join(" · "), principal: true, certificado: f.certificado, concluido: true })),
+  ...cursos.map((c) => ({ id: c.id, titulo: t(c.nome, idioma), descricao: c.instituicao, logo: c.logo, icone: "cursos", periodo: t(c.periodo, idioma), ano: inicio(c.periodo.pt), ordem: c.ordem, tipo: c.tipo === "idioma" ? T.idioma : T.livre, extra: "", principal: false, certificado: c.certificado, concluido: c.tipo !== "idioma" })),
 ].sort((a, b) => a.ano - b.ano || a.ordem - b.ordem);
 
 // Picos do desenho (em pixels do viewBox 2172 x 724), da esquerda para a direita
@@ -57,7 +57,7 @@ const extras = [...etapas].reverse().filter((e) => !e.principal);
                       <span class="pico-descricao">{e.descricao}</span>
                     </span>
                   </span>
-                  <span class="pico-data">{e.periodo}</span>
+                  <span class="pico-data">{e.periodo}{e.concluido && <span class="selo-ok selo-mini" aria-hidden="true"><Icone nome="ok" /></span>}</span>
                 </button>
                 <span class="pico-haste" aria-hidden="true"></span>
               </li>
@@ -79,7 +79,7 @@ const extras = [...etapas].reverse().filter((e) => !e.principal);
               {e.logo ? <img src={`/logos/${e.logo}`} alt="" width="36" height="36" loading="lazy" decoding="async" /> : <Icone nome={e.icone} />}
             </button>
             <div class="trilha-texto">
-              <p class="trilha-tipo">{e.tipo} <span class="trilha-ano">{e.periodo}</span></p>
+              <p class="trilha-tipo">{e.tipo} <span class="trilha-ano">{e.periodo}</span>{e.concluido ? <span class="selo-ok" tabindex="0" role="img" aria-label={T.concluido} data-dica={T.concluido}><Icone nome="ok" /></span> : <span class="selo-andamento" tabindex="0" role="img" aria-label={T.andamento} data-dica={T.andamento}><Icone nome="relogio" /></span>}</p>
               <p class="trilha-titulo">{e.titulo}</p>
               <p class="trilha-extra">{[e.descricao, e.extra].filter(Boolean).join(" · ")}</p>
             </div>

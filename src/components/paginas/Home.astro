@@ -24,6 +24,7 @@ const T = porIdioma(
       habilidades: "Habilidades",
       kickerHab: "Skills",
       carreira: "Carreira",
+      github: "Contribuições",
     },
     en: {
       titulo: "Emanuel Maestre | Computer Engineer, AI & Automation",
@@ -36,12 +37,14 @@ const T = porIdioma(
       habilidades: "Skills",
       kickerHab: "",
       carreira: "Career",
+      github: "Contributions",
     },
   },
   idioma,
 );
 import Trajetoria from "../Trajetoria.astro";
 import GradeHabilidades from "../GradeHabilidades.astro";
+import GithubContribuicoes from "../GithubContribuicoes.astro";
 import Carreira from "../Carreira.astro";
 ---
 <Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="inicio" caminhos={ROTAS.inicio} jsonLd={[pessoa, site]}>
@@ -50,11 +53,20 @@ import Carreira from "../Carreira.astro";
     <p class="linha-descritiva"><span>{tx("linhaDescritiva1", idioma)}</span><span class="separador"> · </span><span>{tx("linhaDescritiva2", idioma)}</span></p>
     <p class="slogan sinal"><span class="slogan-entrada">{tx("slogan1", idioma)}</span> <canvas class="onda" aria-hidden="true"></canvas> <span class="slogan-saida">{tx("slogan2", idioma)}</span></p>
     <div class="acoes">
-      <a class="botao botao-cheio" href={PDF[idioma]} download data-umami-event="baixar-curriculo" data-umami-event-idioma={idioma}><Icone nome="baixar" />{tx("baixarCurriculo", idioma)}</a>
+      <a class="botao botao-cheio" href={PDF[idioma]} target="_blank" rel="noopener" data-cv-abrir data-umami-event="ver-curriculo" data-umami-event-idioma={idioma}><Icone nome="certificado" />{idioma === "pt" ? "Ver currículo" : "View resume"}</a>
       <a class="botao botao-contorno" href={rota("projetos", idioma)}>{tx("verProjetos", idioma)}</a>
       <Perfis idioma={idioma} />
     </div>
   </section>
+
+  <dialog class="cv-visor" data-cv-visor aria-labelledby="cv-visor-titulo">
+    <div class="cv-visor-topo">
+      <p id="cv-visor-titulo">{idioma === "pt" ? "Currículo" : "Resume"}</p>
+      <a class="botao botao-cheio" href={PDF[idioma]} download data-umami-event="baixar-curriculo" data-umami-event-idioma={idioma}><Icone nome="baixar" />{tx("baixarCurriculo", idioma)}</a>
+      <button class="botao-icone" type="button" data-cv-fechar aria-label={idioma === "pt" ? "Fechar" : "Close"}><Icone nome="fechar" /></button>
+    </div>
+    <iframe class="cv-visor-pdf" title={idioma === "pt" ? "Currículo em PDF" : "Resume PDF"} data-src={PDF[idioma]}></iframe>
+  </dialog>
 
   <section class="bloco sobre-abertura" id="sobre" aria-labelledby="t-sobre">
     <h2 class="titulo-secao" id="t-sobre">{T.sobre}</h2>
@@ -69,6 +81,11 @@ import Carreira from "../Carreira.astro";
     <GradeHabilidades idioma={idioma} />
   </section>
 
+  <section class="bloco" id="github" aria-labelledby="t-gh">
+    <h2 class="titulo-secao com-icone" id="t-gh"><Icone nome="github" />{T.github}</h2>
+    <GithubContribuicoes idioma={idioma} />
+  </section>
+
   <section class="bloco" id="carreira" aria-labelledby="t-exp">
     <h2 class="titulo-secao com-icone" id="t-exp"><Icone nome="experiencia" />{T.carreira}</h2>
     <Carreira idioma={idioma} />
@@ -77,4 +94,5 @@ import Carreira from "../Carreira.astro";
 </Base>
 <script>
   import "../../scripts/onda";
+  import "../../scripts/curriculo-visor";
 </script>

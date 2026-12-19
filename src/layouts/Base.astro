@@ -32,7 +32,7 @@ const atual = (p: Pagina) => (p === pagina ? "page" : undefined);
 type ItemMenu = Pagina | "sobre" | "contato";
 const href = (p: ItemMenu) => (p === "sobre" ? `${rota("inicio", idioma)}#sobre` : p === "contato" ? "#contato" : rota(p, idioma));
 const atualMenu = (p: ItemMenu) => (p === "sobre" || p === "contato" ? undefined : atual(p));
-const menu: ItemMenu[] = ["projetos", "sobre", "curriculo"];
+const menu: ItemMenu[] = ["projetos"];
 const nomeMenu: Record<ItemMenu, string> = {
   inicio: tx("menuInicio", idioma),
   projetos: tx("menuProjetos", idioma),
@@ -83,7 +83,6 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
             <Icone nome="sol" class="tema-sol" /><Icone nome="lua" class="tema-lua" />
           </button>
         </div>
-        <a class="botao botao-contorno botao-contato" href="#contato">{tx("menuContato", idioma)}</a>
         <button class="botao-icone botao-menu" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label={tx("abrirMenu", idioma)}>
           <Icone nome="menu" />
         </button>
@@ -96,7 +95,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
         <button class="botao-icone fechar-menu" type="button" aria-label={tx("fecharMenu", idioma)} autofocus><Icone nome="fechar" /></button>
       </div>
       <nav aria-label={tx("menuPrincipal", idioma)}>
-        {(["inicio", "sobre", "projetos", "curriculo", "contato"] as ItemMenu[]).map((p) => <a href={href(p)} aria-current={atualMenu(p)}>{nomeMenu[p]}</a>)}
+        {(["inicio", "projetos"] as ItemMenu[]).map((p) => <a href={href(p)} aria-current={atualMenu(p)}>{nomeMenu[p]}</a>)}
       </nav>
       <BotaoWhatsapp idioma={idioma} />
       <div class="menu-movel-rodape">

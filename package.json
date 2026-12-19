@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node ferramentas/gerar-pdf.ts",
+    "build": "node ferramentas/github.ts && astro build && node ferramentas/gerar-pdf.ts",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",

@@ -29,7 +29,7 @@ Informados pelo Emanuel em 19/12/2026 e usados no Sobre e no resumo do currícul
 |---|---|---|---|---|
 | Engenharia de Computação (título: Engenheiro da Computação) | Centro Universitário Estácio de Ribeirão Preto | 2016 a 2021, conclusão em 07/07/2021, colação de grau em 23/08/2021 | Formado | Diploma de 13/09/2021, registrado pela Universidade Estácio de Sá |
 | Pós-graduação lato sensu em IA e Automação, 360 h | Faculdade de Tecnologia Rocketseat (credenciada pelo MEC) | Concluída em 30/10/2026 | Formado | Certificado e histórico em PDF, com código de validação |
-| Pós-graduação em Big Data | Pós Descomplica | 2021 a 2022 | [PENDENTE: certificado de conclusão] | Por enquanto só a folha de correção do Pitch (nota 9,5, 30/09/2022) |
+| Pós-graduação em Big Data | Pós Descomplica | 2021 a 2022 | Concluída (confirmado pelo Emanuel em 19/12/2026; certificado ainda não enviado) | Por enquanto só a folha de correção do Pitch (nota 9,5, 30/09/2022) |
 
 Disciplinas da pós em IA e Automação, 120 h cada, com conceito:
 
@@ -40,9 +40,9 @@ Disciplinas da pós em IA e Automação, 120 h cada, com conceito:
 ## Cursos livres
 
 - Git e GitHub, Curso em Vídeo, 20 h, concluído em 07/12/2022. Certificado com código.
-- Python 3 Mundo 1, Curso em Vídeo, 2022 a 2023. [PENDENTE: certificado]
-- Desenvolvedor de App Android, SENAI-SP, 2017. [PENDENTE: certificado]
-- Programação em Java, SENAI-SP, 2017. [PENDENTE: certificado]
+- Python 3 Mundo 1, Curso em Vídeo, 2022 a 2023. Concluído (confirmado em 19/12/2026); certificado ainda não enviado.
+- Desenvolvedor de App Android, SENAI-SP, 2017. Concluído (confirmado em 19/12/2026); certificado ainda não enviado.
+- Programação em Java, SENAI-SP, 2017. Concluído (confirmado em 19/12/2026); certificado ainda não enviado.
 
 ## Experiência
 
