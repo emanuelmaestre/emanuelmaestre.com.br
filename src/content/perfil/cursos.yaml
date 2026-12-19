@@ -1,4 +1,5 @@
 - id: git-github
+  certificado: { tipo: pdf, url: "/certificados/git-e-github.pdf" }
   ordem: 1
   nome: { pt: "Git e GitHub, 20 h", en: "Git and GitHub, 20 hours" }
   instituicao: "Curso em Vídeo"

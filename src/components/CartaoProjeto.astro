@@ -23,11 +23,23 @@ const rotuloDestino = {
 };
 import Tecnologia from "./Tecnologia.astro";
 ---
-<article class="projeto">
-  <svg class="projeto-onda" viewBox="0 0 246 40" aria-hidden="true">
-    <path d="M0 20 L6 12 L10 29 L15 8 L20 26 L24 15 L30 31 L34 10 L40 24 L46 14 L52 27 L58 17 L64 23 L72 18 Q86 6 100 20 T128 20 T156 20 T184 20 T212 20 T240 20"></path>
-    <circle cx="240" cy="20" r="3.5"></circle>
-  </svg>
+<article class={d.capturas ? "projeto projeto-janela" : "projeto"}>
+  {
+    d.capturas ? (
+      <figure class="janela" aria-hidden="true">
+        <div class="janela-barra"><i></i><i></i><i></i><span>{(d.links.site ?? "").replace("https://", "")}</span></div>
+        <div class="janela-tela">
+          <img src={d.capturas.claro} alt="" width="960" height="600" loading="lazy" decoding="async" />
+          <img class="janela-escuro" src={d.capturas.escuro} alt="" width="960" height="600" loading="lazy" decoding="async" />
+        </div>
+      </figure>
+    ) : (
+      <svg class="projeto-onda" viewBox="0 0 246 40" aria-hidden="true">
+        <path d="M0 20 L6 12 L10 29 L15 8 L20 26 L24 15 L30 31 L34 10 L40 24 L46 14 L52 27 L58 17 L64 23 L72 18 Q86 6 100 20 T128 20 T156 20 T184 20 T212 20 T240 20"></path>
+        <circle cx="240" cy="20" r="3.5"></circle>
+      </svg>
+    )
+  }
   <div>
     <p class="leitura">{tipos[idioma][d.tipo]}, {d.ano}</p>
     <Titulo class="subtitulo projeto-titulo">
@@ -45,7 +57,23 @@ import Tecnologia from "./Tecnologia.astro";
       }
     </Titulo>
     <p>{d.resumo}</p>
-    <p class="leitura lista-tec">{d.tecnologias.slice(0, 5).map((n) => <Tecnologia nome={n} />)}</p>
-    {destino && <p class="projeto-destino" aria-hidden="true">{rotuloDestino[idioma]}<Icone nome="externo" /></p>}
+    {
+      d.fatos && (
+        <dl class="projeto-fatos">
+          {d.fatos.map((f) => (
+            <div><dt>{f.rotulo}</dt><dd>{f.valor}</dd></div>
+          ))}
+        </dl>
+      )
+    }
+    <p class="leitura lista-tec">{d.tecnologias.slice(0, 6).map((n) => <Tecnologia nome={n} />)}</p>
+    <p class="projeto-links">
+      {destino && <span class="projeto-destino" aria-hidden="true">{rotuloDestino[idioma]}<Icone nome="externo" /></span>}
+      {d.links.site && d.links.repositorio && (
+        <a class="projeto-codigo" href={d.links.repositorio} target="_blank" rel="noopener">
+          <Icone nome="github" marca />{idioma === "pt" ? "Código no GitHub" : "Code on GitHub"}<span class="so-leitor"> ({tx("novaAba", idioma)})</span>
+        </a>
+      )}
+    </p>
   </div>
 </article>

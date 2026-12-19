@@ -12,6 +12,7 @@ const LOGOS: Record<string, string> = {
   astro: "astro",
   typescript: "typescript",
   vercel: "vercel",
+  cloudflare: "cloudflare",
   umami: "umami",
   "prática no leetcode": "leetcode",
   "practice on leetcode": "leetcode",

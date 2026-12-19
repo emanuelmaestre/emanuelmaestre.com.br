@@ -15,6 +15,7 @@ const T = porIdioma(
       titulo: "Projetos | Emanuel Maestre",
       descricao: "Projetos de Emanuel Maestre, com links para o código.",
       h1: "Projetos",
+      slogan: "Seu problema, meu código.",
       intro: "Projetos que desenvolvi, com o link para o código ou para o site de cada um.",
       lista: "Lista de projetos",
     },
@@ -22,6 +23,7 @@ const T = porIdioma(
       titulo: "Projects | Emanuel Maestre",
       descricao: "Projects by Emanuel Maestre, with links to the code.",
       h1: "Projects",
+      slogan: "Your problem, my code.",
       intro: "Projects I have built, each with a link to its code or live site.",
       lista: "Project list",
     },
@@ -33,6 +35,7 @@ const lista = await projetos(idioma);
 <Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="projetos" caminhos={ROTAS.projetos}>
   <div class="pagina-topo">
     <h1 class="titulo-pagina">{T.h1}</h1>
+    <p class="slogan-projetos">{T.slogan}</p>
     <p class="destaque">{T.intro}</p>
   </div>
   <section class="bloco" aria-label={T.lista}>

@@ -13,8 +13,8 @@ const { idioma } = Astro.props;
 
 const T = porIdioma(
   {
-    pt: { kicker: "", titulo: "Certificações", abrir: "Ler a trilha em texto", fechar: "Recolher a trilha", etapas: "etapas", graduacao: "Graduação", pos: "Pós-graduação", livre: "Curso livre", idioma: "Idioma", ver: "Ver na montanha", cert: "Ver certificado", abrirAba: "Abrir em nova aba", baixar: "Baixar", fechar2: "Fechar", semVisor: "Este aparelho não mostra PDF dentro da página. Abra o arquivo para ver o certificado.", abrirPdf: "Abrir o PDF", dica: "Toque num pico para ver o curso", mais: "Mais", menos: "Menos", maisRotulo: "Mostrar mais cursos livres", menosRotulo: "Esconder os cursos livres", dicaMouse: "Clique num pico para ver o curso", concluido: "Concluído", andamento: "Em andamento" },
-    en: { kicker: "", titulo: "Certifications", abrir: "Read the trail as text", fechar: "Collapse the trail", etapas: "stops", graduacao: "Degree", pos: "Postgraduate", livre: "Short course", idioma: "Language", ver: "Show on the mountain", cert: "View certificate", abrirAba: "Open in a new tab", baixar: "Download", fechar2: "Close", semVisor: "This device does not show PDFs inside the page. Open the file to see the certificate.", abrirPdf: "Open the PDF", dica: "Tap a peak to see the course", mais: "More", menos: "Less", maisRotulo: "Show more short courses", menosRotulo: "Hide the short courses", dicaMouse: "Click a peak to see the course", concluido: "Completed", andamento: "In progress" },
+    pt: { kicker: "", titulo: "Certificações", abrir: "Ler a trilha em texto", fechar: "Recolher a trilha", etapas: "etapas", graduacao: "Graduação", pos: "Pós-graduação", livre: "Curso livre", idioma: "Idioma", ver: "Ver na montanha", cert: "Certificado", semCert: "Certificado ainda não publicado", abrirAba: "Abrir em nova aba", baixar: "Baixar", fechar2: "Fechar", semVisor: "Este aparelho não mostra PDF dentro da página. Abra o arquivo para ver o certificado.", abrirPdf: "Abrir o PDF", dica: "Toque num pico para ver o curso", mais: "Mais", menos: "Menos", maisRotulo: "Mostrar mais cursos livres", menosRotulo: "Esconder os cursos livres", dicaMouse: "Clique num pico para ver o curso", concluido: "Concluído", andamento: "Em andamento" },
+    en: { kicker: "", titulo: "Certifications", abrir: "Read the trail as text", fechar: "Collapse the trail", etapas: "stops", graduacao: "Degree", pos: "Postgraduate", livre: "Short course", idioma: "Language", ver: "Show on the mountain", cert: "Certificate", semCert: "Certificate not published yet", abrirAba: "Open in a new tab", baixar: "Download", fechar2: "Close", semVisor: "This device does not show PDFs inside the page. Open the file to see the certificate.", abrirPdf: "Open the PDF", dica: "Tap a peak to see the course", mais: "More", menos: "Less", maisRotulo: "Show more short courses", menosRotulo: "Hide the short courses", dicaMouse: "Click a peak to see the course", concluido: "Completed", andamento: "In progress" },
   },
   idioma,
 );
@@ -82,18 +82,20 @@ const extras = [...etapas].reverse().filter((e) => !e.principal);
               <p class="trilha-tipo">{e.tipo} <span class="trilha-ano">{e.periodo}</span>{e.concluido ? <span class="selo-ok" tabindex="0" role="img" aria-label={T.concluido} data-dica={T.concluido}><Icone nome="capelo" /></span> : <span class="selo-andamento" tabindex="0" role="img" aria-label={T.andamento} data-dica={T.andamento}><Icone nome="relogio" /></span>}</p>
               <p class="trilha-titulo">{e.titulo}</p>
               <p class="trilha-extra">{[e.descricao, e.extra].filter(Boolean).join(" · ")}</p>
-            </div>
-            {
+                {
               e.certificado?.tipo === "link" ? (
                 <a class="trilha-cert" href={e.certificado.url} target="_blank" rel="noopener noreferrer" data-umami-event="certificado-link">
-                  <Icone nome="certificado" /><span>{T.cert}</span><Icone nome="externo" />
+                  <Icone nome="certificado" /><span>{T.cert}</span>
                 </a>
               ) : e.certificado ? (
                 <button type="button" class="trilha-cert" data-cert-url={e.certificado.url} data-cert-tipo={e.certificado.tipo} data-cert-titulo={e.titulo} data-umami-event={`certificado-${e.certificado.tipo}`}>
                   <Icone nome="certificado" /><span>{T.cert}</span>
                 </button>
-              ) : null
+              ) : (
+                <span class="trilha-cert trilha-cert-falta" title={T.semCert}><Icone nome="certificado" /><span>{T.cert}</span><span class="so-leitor">: {T.semCert}</span></span>
+              )
             }
+            </div>
           </li>
         ))
       }

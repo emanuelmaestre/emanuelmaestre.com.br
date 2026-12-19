@@ -98,6 +98,8 @@ const projetos = defineCollection({
     resumo: z.string(),
     tecnologias: z.array(z.string()),
     links: z.object({ repositorio: z.url().optional(), site: z.url().optional(), video: z.url().optional() }).default({}),
+    capturas: z.object({ claro: z.string(), escuro: z.string() }).optional(),
+    fatos: z.array(z.object({ valor: z.string(), rotulo: z.string() })).optional(),
     destaque: z.boolean().default(false),
     ordem: z.number().default(100),
     rascunho: z.boolean().default(false),
