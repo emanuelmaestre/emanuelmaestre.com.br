@@ -1,0 +1,165 @@
+# Casos da carreira no método STAR (Situação, Tarefa, Ação, Resultado).
+# Fonte: entrevista com o Emanuel, revisada por ele em 20/12/2026.
+# Os casos agrupam iniciativas relacionadas; não são projetos numerados.
+# "metrica" só leva números confirmados por ele.
+
+# Padrão Prático, Gerente Administrativo
+- id: atendimento-ia
+  cargo: padrao-pratico-gerente
+  ordem: 1
+  destaque: true
+  titulo: { pt: "Atendimento de contatos orgânicos com IA", en: "AI agent for inbound sales contacts" }
+  metrica: { pt: "30–50 → 80–130 contatos por dia", en: "30–50 → 80–130 contacts a day" }
+  s: { pt: "Uma atendente de vendas diretas conseguia realizar de 30 a 50 atendimentos por dia, com grande esforço. Eram pessoas que procuravam a empresa espontaneamente.", en: "One direct-sales agent could handle 30 to 50 contacts a day, with a lot of effort. These were people who reached out to the company on their own." }
+  t: { pt: "Busquei ampliar a capacidade de resposta e atender no mesmo dia todos que entrassem em contato.", en: "I set out to increase our response capacity and answer everyone on the same day they got in touch." }
+  a: { pt: "Implementei um agente de inteligência artificial no atendimento receptivo e reorganizei o trabalho da equipe comercial em torno desse fluxo.", en: "I put an AI agent in charge of inbound contacts and reorganized the sales team's work around that flow." }
+  r: { pt: "Passamos a atender de 80 a 130 contatos orgânicos por dia, com toda a demanda atendida no próprio dia. Essa contagem considera apenas o atendimento receptivo.", en: "We went to 80 to 130 inbound contacts a day, all answered on the same day. This count covers inbound contacts only." }
+- id: sistema-ferramentas
+  cargo: padrao-pratico-gerente
+  ordem: 2
+  destaque: true
+  titulo: { pt: "Sistema próprio de ferramentas e gestão patrimonial", en: "In-house tool tracking and asset management" }
+  s: { pt: "O sistema anterior, Singular SE, atendia principalmente a vendas e cadastro de produtos. A mudança para o Citel ampliou a visibilidade sobre consumo e perdas, mas a configuração usada pela empresa não cobria o controle de ferramentas.", en: "The previous system, Singular SE, mainly handled sales and product records. Moving to Citel gave more visibility into consumption and losses, but the company's setup did not cover tool control." }
+  t: { pt: "Dar ao almoxarifado condições de identificar os equipamentos e acompanhar sua conservação e manutenção.", en: "Give the storeroom a way to identify equipment and follow its condition and maintenance." }
+  a: { pt: "Participei da mudança de sistema e desenvolvi uma solução própria para o controle de ferramentas. Organizei o inventário e a identificação individual dos bens, ampliei as atribuições do almoxarifado, contratei um profissional com formação pelo SENAI e aprofundei o treinamento da equipe.", en: "I took part in the system change and built our own tool-control solution. I organized the inventory and tagged each item, expanded the storeroom's duties, hired a SENAI-trained professional and deepened the team's training." }
+  r: { pt: "O almoxarifado passou a contar com um sistema específico, ferramentas identificadas e responsáveis definidos pelo acompanhamento dos equipamentos e de sua manutenção.", en: "The storeroom now had a dedicated system, tagged tools and clear owners for equipment follow-up and maintenance." }
+- id: relacionamento-profissionais
+  cargo: padrao-pratico-gerente
+  ordem: 3
+  titulo: { pt: "Relacionamento com profissionais e campanhas segmentadas", en: "Relationships with professionals and segmented campaigns" }
+  s: { pt: "Além dos proprietários em obra, eletricistas, arquitetos e engenheiros influenciavam as compras. O contato com esses profissionais precisava continuar entre uma obra e outra, inclusive nos meses de menor movimento.", en: "Besides homeowners, electricians, architects and engineers influenced purchases. We needed to stay in touch with them between jobs, including in slower months." }
+  t: { pt: "Assumi a iniciativa de manter a empresa presente nas decisões de compra e facilitar o acesso a informações técnicas.", en: "I took it on myself to keep the company present in buying decisions and make technical information easy to reach." }
+  a: { pt: "Automatizei a coleta do telefone no atendimento, identifiquei quem atuava profissionalmente no setor e organizei os cadastros por profissão. Configurei campanhas de ofertas, promoções e novidades para cada grupo. Estudei as normas da CPFL para esclarecer dúvidas dos profissionais. Com o tempo liberado pela automação, treinei a funcionária do comercial no uso do ChatGPT para desenvolver ideias de conteúdo internamente.", en: "I automated phone-number capture during service, identified who worked professionally in the field and grouped contacts by profession. I set up offer, promotion and product-news campaigns for each group. I studied CPFL's standards to answer professionals' questions. With the time the automation freed up, I trained our sales employee to use ChatGPT to develop content ideas in-house." }
+  r: { pt: "Observei aumento nas vendas, maior confiança dos profissionais e mais lembrança da empresa nas oportunidades de compra. A equipe também passou a desenvolver ideias de conteúdo com os recursos disponíveis.", en: "I saw higher sales, more trust from professionals and stronger recall of the company when they had a purchase to make. The team also started producing content ideas with the resources at hand." }
+- id: prospeccao-agente
+  cargo: padrao-pratico-gerente
+  ordem: 4
+  titulo: { pt: "Prospecção ativa com agente automatizado", en: "Outbound prospecting with an automated agent" }
+  s: { pt: "Perto do fim da minha gestão, identifiquei uma oportunidade de iniciar conversas com novos profissionais a partir dos canais de captação de leads.", en: "Near the end of my time as manager, I saw a chance to start conversations with new professionals coming from our lead channels." }
+  t: { pt: "Criar um processo de contato ativo que complementasse o atendimento de quem já procurava a empresa.", en: "Create an outbound process to complement the service we gave to people who already reached out." }
+  a: { pt: "Desenvolvi e coloquei em operação um sistema com um agente que iniciava o contato com profissionais captados por esses canais e permitia dar continuidade às conversas.", en: "I built and launched a system with an agent that started conversations with professionals from those channels and let us carry the conversations forward." }
+  r: { pt: "Entreguei o sistema em funcionamento. Percebi uma melhora inicial, mas saí da empresa antes de consolidar os indicadores de conversão e vendas.", en: "I delivered the system up and running. I noticed an early improvement, but I left before conversion and sales figures were consolidated." }
+- id: pos-venda-avaliacoes
+  cargo: padrao-pratico-gerente
+  ordem: 5
+  titulo: { pt: "Pós-venda e avaliações no Google", en: "After-sales and Google reviews" }
+  metrica: { pt: "38 → 243 avaliações", en: "38 → 243 reviews" }
+  s: { pt: "A empresa tinha 38 avaliações no Google e havia diferenças na qualidade do atendimento entre vendedores.", en: "The company had 38 Google reviews, and service quality varied between salespeople." }
+  t: { pt: "Melhorar a experiência do cliente e facilitar o envio de uma avaliação após o contato.", en: "Improve the customer experience and make it easy to leave a review after each contact." }
+  a: { pt: "Reorganizei a equipe comercial, treinei os atendentes e automatizei o envio do link de avaliação do Google ao fim de cada atendimento.", en: "I reorganized the sales team, trained the agents and automated sending the Google review link at the end of every contact." }
+  r: { pt: "Até minha saída, o perfil passou de 38 para 243 avaliações, um acréscimo de 205. Também observei mais avaliações de cinco estrelas.", en: "By the time I left, the profile had gone from 38 to 243 reviews, 205 more. I also saw more five-star reviews." }
+- id: organizacao-lideranca
+  cargo: padrao-pratico-gerente
+  ordem: 6
+  titulo: { pt: "Organização do trabalho e liderança", en: "Work organization and leadership" }
+  metrica: { pt: "26 → 13 pessoas, mesmo volume", en: "26 → 13 people, same output" }
+  s: { pt: "Orientações importantes ficavam implícitas. Quando surgia uma mudança, as pessoas seguiam interpretações diferentes, inclusive no contato com clientes.", en: "Important guidance was left unspoken. When something changed, people followed different interpretations, including when dealing with customers." }
+  t: { pt: "Dar clareza às responsabilidades, manter as entregas e reconhecer a contribuição de quem executava o trabalho.", en: "Make responsibilities clear, keep deliveries on track and recognize the people doing the work." }
+  a: { pt: "Reorganizei as funções, revi a composição das equipes, conduzi treinamentos e alinhei com os responsáveis como comunicar mudanças e resolver pendências. Destinei parte da economia obtida com a reorganização ao aumento das bonificações da equipe.", en: "I reorganized roles, reviewed team composition, ran training and agreed with team leads on how to communicate changes and close open issues. I put part of the savings from the reorganization into higher team bonuses." }
+  r: { pt: "Ao longo da reorganização, mantivemos o volume de entregas com a passagem de 26 para 13 colaboradores. Observei melhora na qualidade do atendimento.", en: "Through the reorganization, we kept the same delivery volume while going from 26 to 13 employees. I saw service quality improve." }
+- id: desperdicio-epis
+  cargo: padrao-pratico-gerente
+  ordem: 7
+  titulo: { pt: "Redução de desperdício e controle de EPIs", en: "Less waste and better control of protective equipment" }
+  metrica: { pt: "160 → 40 luvas por mês", en: "160 → 40 gloves a month" }
+  s: { pt: "Havia consumo excessivo de materiais em várias áreas. Na produção, o uso de um modelo de luva em atividades inadequadas acelerava o desgaste. Faltavam metas e critérios de acompanhamento.", en: "Several areas used too much material. In production, one glove model was used for unsuitable tasks, which wore it out faster. There were no targets or tracking criteria." }
+  t: { pt: "Entender as causas do consumo e orientar o uso do equipamento adequado a cada atividade.", en: "Understand what drove consumption and guide people to use the right equipment for each task." }
+  a: { pt: "Usei um mês representativo como referência. Conduzi dois meses de treinamento e acompanhamento e criei um incentivo de três meses vinculado à economia do setor. Organizei a devolução dos itens usados nas trocas para conferir desgaste, tempo de uso e descarte.", en: "I used a representative month as a baseline. I ran two months of training and follow-up and created a three-month incentive tied to each area's savings. I set up the return of used items at each exchange to check wear, time in use and disposal." }
+  r: { pt: "O consumo mensal de um modelo de luva caiu de 160 para 40 unidades. Foram 120 unidades a menos por mês, uma redução de 75% nesse item.", en: "Monthly use of one glove model fell from 160 to 40 units. That is 120 fewer units a month, a 75% drop for that item." }
+- id: ponto-eletronico
+  cargo: padrao-pratico-gerente
+  ordem: 8
+  titulo: { pt: "Ponto eletrônico e assistência técnica", en: "Electronic time clock and technical support" }
+  s: { pt: "Os cartões de ponto recebiam anotações à caneta e correções que geravam contestações. A empresa pagava pelas visitas de manutenção separadamente.", en: "Timecards got handwritten notes and corrections that led to disputes. The company paid for each maintenance visit separately." }
+  t: { pt: "Tornar o registro da jornada mais confiável e dar previsibilidade ao custo de suporte.", en: "Make time records more reliable and make support costs predictable." }
+  a: { pt: "Comparei as despesas com chamados avulsos e o preço de um plano fixo. Solicitei a mudança e acompanhei a adoção do ponto eletrônico com registro por celular com localização, impressão digital ou cartão.", en: "I compared the cost of one-off service calls with a fixed plan. I requested the change and followed the rollout of an electronic time clock with clock-in by phone with location, fingerprint or card." }
+  r: { pt: "Todos os funcionários passaram a ter três alternativas de registro. Mesmo sem cartão ou celular, era possível registrar a jornada por biometria. O plano passou a cobrir assistência presencial e remota.", en: "Every employee had three ways to clock in. Even without a card or phone, they could clock in by fingerprint. The plan covered both on-site and remote support." }
+- id: organizacao-industrial
+  cargo: padrao-pratico-gerente
+  ordem: 9
+  titulo: { pt: "Organização industrial e redução de sobras", en: "Factory organization and less leftover material" }
+  s: { pt: "Materiais sem identificação ocupavam o piso. A fábrica também gerava sobras de concreto na última mistura e de cabo na montagem dos kits elétricos.", en: "Unlabeled materials took up floor space. The factory also had leftover concrete from the last mix and leftover cable when assembling electrical kits." }
+  t: { pt: "Melhorar a organização dos setores e reduzir perdas na origem.", en: "Organize the work areas better and cut losses at the source." }
+  a: { pt: "Ampliei a aplicação do 5S com a equipe. Reformamos áreas, vendemos ou descartamos itens sem uso, identificamos os locais de guarda e fixamos móveis e ferramentas nas paredes. Conduzi com a equipe, por cerca de dois meses, um treinamento prático e gradual para calcular a última mistura de concreto. Adotei a medição dos cabos antes do corte e trabalhei com o supervisor de produção na revisão das correções de mistura que exigiam cimento adicional.", en: "I expanded 5S with the team. We renovated areas, sold or discarded unused items, labeled storage spots and mounted furniture and tools on the walls. For about two months, I ran hands-on, step-by-step training with the team on calculating the last concrete mix. I introduced measuring cables before cutting and worked with the production supervisor to review mix corrections that needed extra cement." }
+  r: { pt: "Liberamos áreas do piso para limpeza e inspeção, reduzimos locais de abrigo para escorpiões e melhoramos a precisão no uso dos materiais. Com o supervisor, observei menor necessidade de acrescentar cimento para corrigir a mistura e um acabamento mais liso. A equipe passou a atuar na prevenção das sobras de concreto que antes reaproveitávamos em bloquetes.", en: "We cleared floor space for cleaning and inspection, removed hiding spots for scorpions and used materials more precisely. With the supervisor, I saw less need to add cement to correct the mix and a smoother finish. The team started preventing the leftover concrete we used to turn into paving blocks." }
+- id: parcerias-industriais
+  cargo: padrao-pratico-gerente
+  ordem: 10
+  titulo: { pt: "Parcerias industriais e aproveitamento de recursos", en: "Industrial partnerships and better use of resources" }
+  s: { pt: "A empresa precisava capacitar as equipes, conhecer equipamentos e controlar despesas com insumos, energia e frota.", en: "The company needed to train its teams, learn about equipment and control spending on supplies, energy and its truck fleet." }
+  t: { pt: "Buscar formas de aproveitar a estrutura existente e negociar melhores condições de aquisição e uso.", en: "Find ways to make use of the existing facilities and negotiate better purchase and usage terms." }
+  a: { pt: "Articulei com o SENAI o uso da fábrica para testes de novas ferramentas. Negociei contrapartidas para a empresa. Também contratei a ampliação da geração solar e avaliei os dados técnicos de fornecedores de recapagem para a frota de caminhões.", en: "I arranged with SENAI to use the factory for testing new tools and negotiated benefits for the company in return. I also contracted an expansion of our solar generation and assessed technical data from tire-retreading suppliers for the truck fleet." }
+  r: { pt: "As equipes administrativa e de produção receberam treinamentos. A parceria abriu a possibilidade de comprar equipamentos participantes por 50% do preço integral. O uso da estrutura para testes com uma empresa parceira também viabilizou um ano de fornecimento de areia. A recapagem prolongou o uso dos pneus aproveitáveis.", en: "The office and production teams received training. The partnership opened the option to buy participating equipment at 50% of full price. Lending the facilities for tests with a partner company also secured a year of sand supply. Retreading extended the life of usable tires." }
+- id: novo-produto
+  cargo: padrao-pratico-gerente
+  ordem: 11
+  titulo: { pt: "Novo produto e exposição dos postes residenciais", en: "New product and a street display for residential poles" }
+  s: { pt: "Clientes enfrentavam furtos dos cabos de cobre em postes instalados. Quem passava pela empresa também não encontrava uma amostra externa do poste residencial.", en: "Customers were having copper cables stolen from installed poles. People passing by the company also had no outdoor sample of the residential pole to look at." }
+  t: { pt: "Oferecer uma alternativa de proteção e facilitar a apresentação dos produtos ao público.", en: "Offer a way to protect the cables and make it easier to show our products to the public." }
+  a: { pt: "Propus a criação de uma grade de proteção e desenvolvi a ideia com colegas que a aperfeiçoaram. Busquei fornecedores com preços melhores, calculei a margem e defini uma comissão de 15% para a venda das grades. Também solicitei a instalação de postes de demonstração na esquina do estabelecimento.", en: "I proposed a protective grille and developed the idea with colleagues who refined it. I found suppliers with better prices, calculated the margin and set a 15% commission on grille sales. I also requested display poles on the corner of our premises." }
+  r: { pt: "A grade entrou no catálogo como uma nova opção de venda com margem favorável. Os postes expostos passaram a mostrar o produto em escala real a quem circulava pela rua.", en: "The grille joined the catalog as a new product with a good margin. The display poles showed the product at full scale to people on the street." }
+
+# Keiji Nissan, Operador de Máquina
+- id: backups-nuvem
+  cargo: keiji-nissan
+  ordem: 1
+  destaque: true
+  titulo: { pt: "Migração de backups de fitas para a nuvem", en: "Moving backups from tape to the cloud" }
+  s: { pt: "Os backups do servidor ficavam em fitas HP. O volume de mídias crescia e o espaço físico era limitado.", en: "Server backups were kept on HP tapes. The number of tapes kept growing and physical space was limited." }
+  t: { pt: "Avaliar com a equipe uma alternativa que poupasse tempo e espaço, considerando que a nuvem custaria mais.", en: "Assess, with the team, an option that saved time and space, knowing the cloud would cost more." }
+  a: { pt: "Ajudei a demonstrar à gerência os ganhos operacionais e participei da migração do acervo das fitas e da transferência da rotina de novos backups para a nuvem.", en: "I helped show management the operational gains and took part in migrating the tape archive and moving the routine for new backups to the cloud." }
+  r: { pt: "A equipe passou a gastar menos tempo com as mídias e reduziu a necessidade de espaço local para armazenar as cópias.", en: "The team spent less time handling media and needed less local space to store copies." }
+- id: capacitacao-usuarios
+  cargo: keiji-nissan
+  ordem: 2
+  destaque: true
+  titulo: { pt: "Capacitação de usuários e redução de chamados", en: "User training and fewer support tickets" }
+  metrica: { pt: "cerca de 30% menos chamados", en: "about 30% fewer tickets" }
+  s: { pt: "A equipe recebia muitos pedidos de suporte sobre tarefas básicas, como ligar o computador ou verificar se o monitor estava ligado.", en: "The team got many support requests for basic things, like turning on the computer or checking whether the monitor was on." }
+  t: { pt: "Dar autonomia aos usuários para fazer verificações simples e reconhecer quando precisavam de assistência.", en: "Help users run simple checks on their own and recognize when they really needed help." }
+  a: { pt: "Com a equipe de TI, elaborei e ministrei treinamentos graduais de informática para vendas, administração e demais setores. Trabalhamos o uso do sistema operacional e verificações básicas antes da abertura de um chamado.", en: "With the IT team, I designed and taught step-by-step computer training for sales, administration and other departments. We covered using the operating system and basic checks before opening a ticket." }
+  r: { pt: "Após os treinamentos, observamos uma redução de cerca de 30% na abertura de chamados.", en: "After the training, we saw about 30% fewer tickets opened." }
+- id: destinacao-equipamentos
+  cargo: keiji-nissan
+  ordem: 3
+  titulo: { pt: "Destinação de equipamentos e reposição de periféricos", en: "Selling idle equipment and choosing sturdier peripherals" }
+  s: { pt: "Mais de 250 equipamentos, entre computadores e monitores, estavam parados havia cerca de quatro anos. Em paralelo, mouses e teclados de baixa durabilidade exigiam reposições frequentes.", en: "More than 250 computers and monitors had been sitting idle for about four years. Meanwhile, low-quality mice and keyboards needed frequent replacement." }
+  t: { pt: "Ajudar a dar destino ao material acumulado e rever o critério de compra dos periféricos.", en: "Help find a destination for the stored equipment and rethink how peripherals were bought." }
+  a: { pt: "Participei da triagem e busquei interessados. Oferecemos os equipamentos primeiro aos funcionários de todos os setores e depois ao público externo. A gerência fechou as vendas. Em uma iniciativa separada, usei a experiência de uso intensivo da equipe de TI para defender a adoção de mouses e teclados Microsoft.", en: "I took part in sorting the equipment and finding buyers. We offered it first to employees in every department and then to the public. Management closed the sales. Separately, I used the IT team's heavy-use experience to make the case for Microsoft mice and keyboards." }
+  r: { pt: "A venda gerou receita com equipamentos ociosos. Os novos periféricos duraram mais e precisaram de reposição com menor frequência.", en: "The sale brought in revenue from idle equipment. The new peripherals lasted longer and needed replacing less often." }
+- id: ti-financeiro
+  cargo: keiji-nissan
+  ordem: 4
+  titulo: { pt: "Divisão de responsabilidades entre TI e financeiro", en: "Splitting duties between IT and finance" }
+  s: { pt: "Eu dedicava parte do tempo de suporte a tarefas financeiras ligadas a contas do setor de TI.", en: "I spent part of my support time on finance tasks related to IT department bills." }
+  t: { pt: "Recuperar tempo para o atendimento técnico e esclarecer a responsabilidade por essas rotinas.", en: "Get that time back for technical support and make it clear who owned those routines." }
+  a: { pt: "Mostrei ao gerente quanto tempo as atividades financeiras consumiam e expliquei por que o setor financeiro poderia assumi-las.", en: "I showed my manager how much time the finance tasks took and explained why the finance department could take them over." }
+  r: { pt: "A gerência retirou essas tarefas da minha rotina, liberando tempo para as demandas de TI.", en: "Management removed those tasks from my routine, freeing time for IT work." }
+
+# Padrão Prático, Assistente Administrativo
+- id: comunicacao-setores
+  cargo: padrao-pratico-assistente
+  ordem: 1
+  destaque: true
+  titulo: { pt: "Comunicação entre setores e cobertura de ausências", en: "Communication between departments and covering absences" }
+  s: { pt: "Informações incompletas levavam os setores a interpretar pedidos de formas diferentes. Férias e afastamentos podiam atrasar a produção e as entregas.", en: "Incomplete information led departments to read requests in different ways. Vacations and leave could delay production and deliveries." }
+  t: { pt: "Cobrir ausências, organizar prioridades e fazer as informações chegarem a quem precisava agir.", en: "Cover absences, set priorities and get information to the people who needed to act on it." }
+  a: { pt: "Acompanhei diariamente produção, qualidade e almoxarifado e semanalmente as demais áreas. Conversei individualmente com os responsáveis, alinhei prazos e acompanhei as pendências até a solução. Consolidei informações para a direção e a equipe, com registros em caderno e, em alguns casos, planilhas de Excel para terceiros. Priorizei riscos de interrupção da produção, atrasos e impactos no cliente. Apresentei à direção propostas de contratação e de preparo de substitutos para diferentes atividades.", en: "I followed production, quality and the storeroom daily and the other areas weekly. I talked one-on-one with each lead, agreed on deadlines and followed open issues until they were solved. I put information together for management and the team, in notebooks and, in some cases, Excel sheets for outside parties. I prioritized risks of stopping production, delays and customer impact. I presented management with proposals to hire people and train backups for different tasks." }
+  r: { pt: "Observei menos erros de comunicação. A empresa contratou pessoas para reforçar a cobertura de férias e afastamentos, e a equipe passou a contar com uma referência para mediar divergências.", en: "I saw fewer communication errors. The company hired people to cover vacations and leave, and the team had a go-to person to settle disagreements." }
+- id: controles-digitais
+  cargo: padrao-pratico-assistente
+  ordem: 2
+  destaque: true
+  titulo: { pt: "Primeiros controles digitais e suporte de TI", en: "First digital controls and IT support" }
+  s: { pt: "Durante a preparação para a certificação ISO, a empresa dependia de cadernos e de arquivos dispersos em Word e Excel. Os funcionários tinham dúvidas sobre ferramentas e procedimentos.", en: "While preparing for ISO certification, the company relied on notebooks and scattered Word and Excel files. Employees had questions about tools and procedures." }
+  t: { pt: "Mostrar à diretoria onde os controles manuais consumiam tempo e ajudar os colegas a seguir os processos.", en: "Show the directors where manual controls were costing time and help colleagues follow the processes." }
+  a: { pt: "Quando ocorria uma falha, mostrava à diretoria como o controle manual havia contribuído para ela e quanto tempo ou dinheiro poderíamos poupar com um sistema. Passei a orientar os colegas sobre procedimentos, políticas e ferramentas. Assumi gradualmente suporte a computadores, impressoras, rede, programas, cadastros e acessos. Solicitei também a atualização do endereço, dos distribuidores e dos novos produtos no site da empresa.", en: "When something went wrong, I showed the directors how the manual control had contributed and how much time or money a system could save. I started guiding colleagues on procedures, policies and tools. I gradually took over support for computers, printers, network, software, records and access. I also requested updates to the company website's address, distributors and new products." }
+  r: { pt: "A empresa adotou o Singular SE para vendas e cadastro de produtos. Os colegas passaram a ter apoio interno para dúvidas técnicas e operacionais.", en: "The company adopted Singular SE for sales and product records. Colleagues now had in-house help with technical and operational questions." }
+- id: concreto-compras
+  cargo: padrao-pratico-assistente
+  ordem: 3
+  titulo: { pt: "Aproveitamento de concreto e revisão de compras", en: "Reusing leftover concrete and rethinking purchases" }
+  s: { pt: "Ao fim da produção de postes, a sobra de concreto da betoneira era descartada no chão. Nas compras, o menor preço unitário frequentemente pesava mais que o rendimento do material.", en: "At the end of pole production, leftover concrete from the mixer was dumped on the ground. In purchasing, the lowest unit price often mattered more than how far the material went." }
+  t: { pt: "Aproveitar melhor os insumos e demonstrar à direção o custo do consumo excessivo.", en: "Make better use of supplies and show management the cost of overconsumption." }
+  a: { pt: "Comprei formas para transformar o concreto excedente em bloquetes. Organizei com a equipe a instalação do piso nos períodos de baixa demanda. Também apresentei comparações de rendimento, durabilidade e consumo de insumos industriais e produtos de uso diário.", en: "I bought molds to turn leftover concrete into paving blocks. With the team, I organized laying the paving during slow periods. I also presented comparisons of yield, durability and consumption for industrial supplies and everyday products." }
+  r: { pt: "As sobras passaram a virar pavimentação para a própria fábrica. As análises deram à direção exemplos concretos de produtos cujo menor preço de compra não compensava o consumo maior.", en: "Leftovers became paving for the factory itself. The comparisons gave management concrete examples of products whose lower price did not make up for higher consumption." }

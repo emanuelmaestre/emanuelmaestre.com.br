@@ -777,14 +777,15 @@ a.hab-quadro { cursor: pointer; }
 
 /* Carreira: lista com logo, cargo, empresa e período */
 .carreira-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; max-width: 760px; }
-.carreira-item { display: grid; grid-template-columns: 44px 1fr auto; gap: 16px; align-items: center; }
+.carreira-item { display: grid; gap: 14px; }
+.carreira-topo { display: grid; grid-template-columns: 44px 1fr auto; gap: 16px; align-items: center; }
 .carreira-item img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: #fff; }
 .carreira-texto p { margin: 0; }
 .carreira-cargo { font-weight: 700; }
 .carreira-empresa { color: var(--cor-apoio); }
 .carreira-periodo { margin: 0; font-family: var(--fonte-mono); color: var(--cor-apoio); white-space: nowrap; }
 @media (max-width: 520px) {
-  .carreira-item { grid-template-columns: 44px 1fr; row-gap: 2px; }
+  .carreira-topo { grid-template-columns: 44px 1fr; row-gap: 2px; }
   .carreira-periodo { grid-column: 2; font-size: 0.875rem; }
 }
 
@@ -1158,3 +1159,60 @@ a.hab-quadro { cursor: pointer; }
 /* Certificado: azul quando abre, cinza quando ainda não foi publicado */
 .trilha-texto .trilha-cert-falta { color: var(--cor-apoio); opacity: .55; text-decoration: none; cursor: default; font-weight: 500; }
 @media (hover: hover) { .trilha-texto .trilha-cert-falta:hover { color: var(--cor-apoio); } }
+
+/* Carreira com casos STAR */
+.carreira-lista { gap: 48px; }
+.carreira-sintese { margin: 0; padding-left: 60px; max-width: 68ch; color: var(--cor-texto); }
+.casos { display: grid; gap: 10px; padding-left: 60px; }
+.caso { border: 1px solid var(--cor-linha); border-radius: 12px; background: var(--cor-superficie); overflow: hidden; }
+.caso > summary { list-style: none; display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; min-height: 52px; padding: 12px 16px; cursor: pointer; }
+.caso > summary::-webkit-details-marker { display: none; }
+.caso-titulo { font-weight: 600; }
+.caso-metrica { padding: 4px 10px; border-radius: 999px; font: 600 12.5px var(--fonte-mono); color: light-dark(#0E5A2A, #A7F3C4); background: light-dark(#E6F4EA, #10241A); white-space: nowrap; }
+.caso-seta { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--cor-link); transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .2s; }
+.caso-seta .icone { width: 18px; height: 18px; }
+.caso[open] .caso-seta { transform: rotate(180deg); background: light-dark(#E8EDFC, #1E2A4A); }
+.caso > summary:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -2px; border-radius: 12px; }
+@media (hover: hover) { .caso > summary:hover .caso-titulo { color: var(--cor-link-hover); } }
+.star { list-style: none; margin: 0; padding: 4px 16px 18px; display: grid; gap: 14px; position: relative; }
+.star::before { content: ""; position: absolute; left: 29px; top: 14px; bottom: 34px; width: 2px; background: linear-gradient(var(--cor-linha), var(--cor-link)); transform-origin: top; }
+.star li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; position: relative; }
+.star-letra { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font: 700 13px var(--fonte-mono); color: var(--cor-link); background: var(--cor-fundo); border: 1.5px solid var(--cor-link); }
+.star-r .star-letra { color: #fff; background: var(--cor-link); }
+.star-rotulo { margin: 3px 0 2px; font: 12px var(--fonte-mono); color: var(--cor-apoio); text-transform: uppercase; letter-spacing: .06em; }
+.star-texto { margin: 0; max-width: 64ch; }
+.star-r .star-texto { font-weight: 600; }
+.casos-mais > summary { list-style: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; font-weight: 600; color: var(--cor-link); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.casos-mais > summary::-webkit-details-marker { display: none; }
+.casos-mais > summary:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+.casos-mais [data-aberto], .casos-mais[open] [data-fechado] { display: none; }
+.casos-mais[open] [data-aberto] { display: inline; }
+.casos-mais[open] > summary { order: 2; }
+.casos-mais[open] { display: flex; flex-direction: column; }
+.casos-mais-lista { display: grid; gap: 10px; margin-bottom: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .caso, .casos-mais { interpolate-size: allow-keywords; }
+  .caso::details-content, .casos-mais::details-content { block-size: 0; overflow: hidden; transition: block-size .45s cubic-bezier(.2,.8,.2,1), content-visibility .45s allow-discrete; }
+  .caso[open]::details-content, .casos-mais[open]::details-content { block-size: auto; }
+  .caso[open] .star li { animation: star-entra .5s cubic-bezier(.2,.8,.2,1) both; }
+  .caso[open] .star li:nth-child(2) { animation-delay: .08s; }
+  .caso[open] .star li:nth-child(3) { animation-delay: .16s; }
+  .caso[open] .star li:nth-child(4) { animation-delay: .26s; }
+  .caso[open] .star::before { animation: star-linha .6s cubic-bezier(.2,.8,.2,1) both; }
+  .caso[open] .star-r .star-letra { animation: star-pulso .6s .45s ease-out both; }
+  .casos-mais[open] .casos-mais-lista > .caso { animation: star-entra .45s cubic-bezier(.2,.8,.2,1) both; }
+  .casos-mais[open] .casos-mais-lista > .caso:nth-child(2) { animation-delay: .05s; }
+  .casos-mais[open] .casos-mais-lista > .caso:nth-child(3) { animation-delay: .1s; }
+  .casos-mais[open] .casos-mais-lista > .caso:nth-child(n+4) { animation-delay: .15s; }
+}
+@keyframes star-entra { from { opacity: 0; transform: translateY(8px); } }
+@keyframes star-linha { from { transform: scaleY(0); } }
+@keyframes star-pulso { 0% { box-shadow: 0 0 0 0 light-dark(rgba(65,105,225,.45), rgba(122,150,240,.5)); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@media (max-width: 640px) {
+  .carreira-sintese, .casos { padding-left: 0; }
+  .caso > summary { grid-template-columns: 1fr auto; }
+  .caso-metrica { grid-column: 1; grid-row: 2; justify-self: start; }
+  .caso-seta { grid-row: 1 / span 2; grid-column: 2; }
+  .star { padding: 2px 12px 16px; }
+  .star::before { left: 25px; }
+}

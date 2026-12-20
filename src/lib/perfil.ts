@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import type { Idioma } from "../i18n/rotas";
 
-type ComOrdem = "formacao" | "experiencia" | "cursos" | "certificados" | "idiomas" | "habilidades";
+type ComOrdem = "formacao" | "experiencia" | "casos" | "cursos" | "certificados" | "idiomas" | "habilidades";
 
 /** Itens de uma seção do perfil, na ordem definida no YAML. */
 export async function secao<C extends ComOrdem>(nome: C): Promise<(CollectionEntry<C>["data"] & { id: string })[]> {

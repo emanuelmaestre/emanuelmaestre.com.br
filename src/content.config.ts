@@ -40,6 +40,23 @@ const experiencia = defineCollection({
     logo: z.string().optional(),
     periodo: bi,
     atual: z.boolean().default(false),
+    sintese: bi.optional(),
+  }),
+});
+
+// Casos da carreira no método STAR, ligados a um cargo de experiencia.yaml
+const casos = defineCollection({
+  loader: file("src/content/perfil/casos.yaml"),
+  schema: z.object({
+    cargo: z.string(),
+    ordem: z.number(),
+    destaque: z.boolean().default(false),
+    titulo: bi,
+    metrica: bi.optional(),
+    s: bi,
+    t: bi,
+    a: bi,
+    r: bi,
   }),
 });
 
@@ -106,4 +123,4 @@ const projetos = defineCollection({
   }),
 });
 
-export const collections = { formacao, experiencia, cursos, certificados, idiomas, habilidades, projetos };
+export const collections = { formacao, experiencia, casos, cursos, certificados, idiomas, habilidades, projetos };

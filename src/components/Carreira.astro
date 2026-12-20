@@ -1,23 +1,49 @@
 ---
-// Carreira em lista: logo, cargo e empresa, período à direita (escolha do Emanuel).
+// Carreira: cada cargo mostra a síntese e os casos no método STAR.
+// Os casos em destaque aparecem primeiro; os demais ficam em "Ver mais casos".
+import CasoStar from "./CasoStar.astro";
 import { t } from "../i18n/textos";
 import type { Idioma } from "../i18n/rotas";
 import { secao } from "../lib/perfil";
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const cargos = await secao("experiencia");
+const casos = await secao("casos");
+const T = {
+  pt: { mais: (n: number) => (n === 1 ? "Ver mais 1 caso" : `Ver mais ${n} casos`), menos: "Mostrar menos" },
+  en: { mais: (n: number) => (n === 1 ? "See 1 more case" : `See ${n} more cases`), menos: "Show less" },
+}[idioma];
 ---
 <ol class="carreira-lista">
   {
-    cargos.map((c) => (
-      <li class="carreira-item">
-        {c.logo ? <img src={`/logos/${c.logo}`} alt="" width="44" height="44" loading="lazy" decoding="async" /> : <span class="carreira-sem-logo" />}
-        <div class="carreira-texto">
-          <p class="carreira-cargo">{t(c.cargo, idioma)}</p>
-          <p class="carreira-empresa">{c.empresa}</p>
-        </div>
-        <p class="carreira-periodo">{t(c.periodo, idioma)}</p>
-      </li>
-    ))
+    cargos.map((c) => {
+      const deste = casos.filter((x) => x.cargo === c.id);
+      const destaque = deste.filter((x) => x.destaque);
+      const outros = deste.filter((x) => !x.destaque);
+      return (
+        <li class="carreira-item">
+          <div class="carreira-topo">
+            {c.logo ? <img src={`/logos/${c.logo}`} alt="" width="44" height="44" loading="lazy" decoding="async" /> : <span class="carreira-sem-logo" />}
+            <div class="carreira-texto">
+              <p class="carreira-cargo">{t(c.cargo, idioma)}</p>
+              <p class="carreira-empresa">{c.empresa}</p>
+            </div>
+            <p class="carreira-periodo">{t(c.periodo, idioma)}</p>
+          </div>
+          {c.sintese && <p class="carreira-sintese">{t(c.sintese, idioma)}</p>}
+          {deste.length > 0 && (
+            <div class="casos">
+              {destaque.map((x) => <CasoStar caso={x} grupo={`casos-${c.id}`} idioma={idioma} />)}
+              {outros.length > 0 && (
+                <details class="casos-mais">
+                  <summary><span data-fechado>{T.mais(outros.length)}</span><span data-aberto>{T.menos}</span></summary>
+                  <div class="casos-mais-lista">{outros.map((x) => <CasoStar caso={x} grupo={`casos-${c.id}`} idioma={idioma} />)}</div>
+                </details>
+              )}
+            </div>
+          )}
+        </li>
+      );
+    })
   }
 </ol>

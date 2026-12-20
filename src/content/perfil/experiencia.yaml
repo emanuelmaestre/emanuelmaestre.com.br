@@ -1,19 +1,22 @@
-# Experiência: só cargo, empresa e período, por decisão do Emanuel.
+# Experiência: cargo, empresa, período e uma síntese. Os casos STAR ficam em casos.yaml.
 - id: padrao-pratico-gerente
   ordem: 1
   cargo: { pt: "Gerente Administrativo", en: "Administrative Manager" }
   empresa: "Padrão Prático Postes de Concreto"
   logo: "padrao-pratico.png"
   periodo: { pt: "2017 a 2026", en: "2017 to 2026" }
+  sintese: { pt: "Durante a gerência, comecei a estudar automação e inteligência artificial e a aplicá-las a problemas que eu acompanhava no dia a dia. Com um agente de IA, o atendimento comercial passou de 30–50 para 80–130 contatos orgânicos por dia. Também desenvolvi um sistema para controlar as ferramentas do almoxarifado.", en: "As manager, I started studying automation and AI and applying them to problems I saw every day. With an AI agent, inbound sales went from 30–50 to 80–130 contacts a day. I also built a system to track the storeroom's tools." }
 - id: keiji-nissan
   ordem: 2
   cargo: { pt: "Operador de Máquina", en: "Machine Operator" }
   empresa: "Keiji Nissan"
   logo: "keiji-nissan.jpg"
   periodo: { pt: "2015 a 2017", en: "2015 to 2017" }
+  sintese: { pt: "Atuei com suporte de TI em quatro unidades. Participei da migração dos backups para a nuvem e da capacitação dos usuários, após a qual os chamados caíram cerca de 30%.", en: "I worked in IT support across four sites. I helped move backups to the cloud and train users, after which support tickets fell by about 30%." }
 - id: padrao-pratico-assistente
   ordem: 3
   cargo: { pt: "Assistente Administrativo", en: "Administrative Assistant" }
   empresa: "Padrão Prático Postes de Concreto"
   logo: "padrao-pratico.png"
   periodo: { pt: "2011 a 2014", en: "2011 to 2014" }
+  sintese: { pt: "Entrei para cobrir férias e ausências. Ao acompanhar diferentes setores, identifiquei falhas de comunicação, propus a informatização dos controles e assumi responsabilidades de suporte de TI.", en: "I joined to cover vacations and absences. Working across departments, I spotted communication gaps, proposed digitizing the controls and took on IT support duties." }

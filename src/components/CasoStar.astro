@@ -1,0 +1,29 @@
+---
+// Um caso da carreira no método STAR, aberto e fechado com <details>.
+import Icone from "./Icone.astro";
+import { t } from "../i18n/textos";
+import type { Idioma } from "../i18n/rotas";
+import type { CollectionEntry } from "astro:content";
+interface Props { caso: CollectionEntry<"casos">["data"]; grupo: string; idioma: Idioma }
+const { caso: x, grupo, idioma } = Astro.props;
+const R = {
+  pt: { s: "Situação", t: "Tarefa", a: "Ação", r: "Resultado" },
+  en: { s: "Situation", t: "Task", a: "Action", r: "Result" },
+}[idioma];
+const etapas = ["s", "t", "a", "r"] as const;
+---
+<details class="caso" name={grupo}>
+  <summary>
+    <span class="caso-titulo">{t(x.titulo, idioma)}</span>
+    {x.metrica && <span class="caso-metrica">{t(x.metrica, idioma)}</span>}
+    <span class="caso-seta" aria-hidden="true"><Icone nome="seta-baixo" /></span>
+  </summary>
+  <ol class="star">
+    {etapas.map((e) => (
+      <li class={`star-${e}`}>
+        <span class="star-letra" aria-hidden="true">{e.toUpperCase()}</span>
+        <div><p class="star-rotulo">{R[e]}</p><p class="star-texto">{t(x[e], idioma)}</p></div>
+      </li>
+    ))}
+  </ol>
+</details>
