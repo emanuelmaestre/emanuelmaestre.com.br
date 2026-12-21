@@ -16,16 +16,17 @@
 
 :root {
   /* Cores: superfícies */
-  --cor-fundo: light-dark(#F5F7FA, #171A21);
+  --cor-fundo: light-dark(#FFFFFF, #171A21);
   --cor-superficie: light-dark(#FFFFFF, #1E222B);
-  --cor-superficie-2: light-dark(#EBEEF3, #262B36);
+  --cor-superficie-2: light-dark(#F4F4F5, #262B36);
 
   /* Cores: texto */
-  --cor-texto: light-dark(#171A21, #F5F7FA);
-  --cor-apoio: light-dark(#5B6372, #A8B0BE);
+  --cor-texto: light-dark(#242424, #F5F7FA);
+  --cor-apoio: light-dark(#6A6E78, #A8B0BE);
 
   /* Cores: linhas e bordas */
-  --cor-linha: light-dark(rgb(23 26 33 / 0.14), rgb(168 176 190 / 0.22));
+  --cor-linha: light-dark(rgb(36 36 36 / 0.10), rgb(168 176 190 / 0.22));
+  --cor-linha-forte: light-dark(rgb(36 36 36 / 0.18), rgb(168 176 190 / 0.36));
 
   /* Cores: sinal (a marca em ação) */
   --cor-link: light-dark(#233E9C, #7A96F0);
@@ -44,14 +45,14 @@
   --cor-selecao: light-dark(rgb(65 105 225 / 0.2), rgb(122 150 240 / 0.32));
 
   /* Tipografia: famílias */
-  --fonte-titulo: var(--f-anton), Impact, "Arial Narrow", sans-serif;
+  --fonte-titulo: var(--f-cal-sans), system-ui, sans-serif;
   --fonte-texto: var(--f-geist), system-ui, sans-serif;
   --fonte-mono: var(--f-geist-mono), ui-monospace, "Cascadia Mono", Menlo, monospace;
 
   /* Tipografia: escala fluida (mín. em 360 px, máx. em 1440 px) */
-  --fs-nome: clamp(3.6rem, 1.9rem + 7.6vw, 8.5rem);
-  --fs-titulo-pagina: clamp(2.6rem, 1.1rem + 6.6vw, 6.5rem);
-  --fs-slogan: clamp(2rem, 1.25rem + 3.3vw, 4rem);
+  --fs-nome: clamp(2.8rem, 1.6rem + 5.4vw, 6.4rem);
+  --fs-titulo-pagina: clamp(2.3rem, 1.2rem + 4.6vw, 5rem);
+  --fs-slogan: clamp(1.8rem, 1.2rem + 2.6vw, 3.2rem);
   --fs-secao: clamp(2rem, 1.6rem + 1.8vw, 3rem);
   --fs-subtitulo: clamp(1.35rem, 1.2rem + 0.65vw, 1.75rem);
   --fs-destaque: clamp(1.05rem, 0.98rem + 0.33vw, 1.3rem);
@@ -62,7 +63,7 @@
   --lh-titulo: 0.92;
   --lh-subtitulo: 1.15;
   --lh-corpo: 1.6;
-  --medida: 62ch;
+  --medida: 60ch;
 
   /* Espaço: base de 4 px */
   --e-1: 0.25rem;
@@ -74,13 +75,15 @@
   --e-7: 3rem;
   --e-8: 4rem;
   --e-9: 6rem;
-  --e-secao: clamp(3.5rem, 2.5rem + 4.5vw, 7rem);
+  --e-secao: clamp(4rem, 2.6rem + 6vw, 8rem);
   --e-lateral: clamp(1.25rem, 0.6rem + 2.9vw, 4.5rem);
   --largura-max: 77.5rem;
 
   /* Formas */
   --raio-pilula: 999px;
-  --raio-cartao: 10px;
+  --raio-cartao: 12px;
+  --raio-botao: 12px;
+  --sombra-cartao: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 1px rgb(0 0 0 / 0.03);
   --raio-pequeno: 8px;
   --borda: 1px;
   --borda-forte: 1.5px;

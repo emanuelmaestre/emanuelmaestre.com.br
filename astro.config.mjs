@@ -12,13 +12,13 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: "Anton",
-      cssVariable: "--f-anton",
+      name: "Cal Sans",
+      cssVariable: "--f-cal-sans",
       provider: fontProviders.google(),
       weights: [400],
       styles: ["normal"],
       subsets: ["latin"],
-      fallbacks: ["Impact", "sans-serif"],
+      fallbacks: ["system-ui", "sans-serif"],
     },
     {
       name: "Geist",

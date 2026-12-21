@@ -115,8 +115,8 @@ const extras = [...etapas].reverse().filter((e) => !e.principal);
   <dialog class="cert-visor" data-cert-visor aria-labelledby="cert-titulo">
     <div class="cert-topo">
       <p class="cert-titulo" id="cert-titulo" data-cert-nome></p>
-      <a class="cert-acao" data-cert-aba target="_blank" rel="noopener noreferrer"><Icone nome="externo" /><span>{T.abrirAba}</span></a>
-      <a class="cert-acao" data-cert-baixar download><Icone nome="baixar" /><span>{T.baixar}</span></a>
+      <a class="cert-acao" href="#" data-cert-aba target="_blank" rel="noopener noreferrer"><Icone nome="externo" /><span>{T.abrirAba}</span></a>
+      <a class="cert-acao" href="#" data-cert-baixar download><Icone nome="baixar" /><span>{T.baixar}</span></a>
       <button type="button" class="cert-fechar" data-cert-fechar aria-label={T.fechar2}><Icone nome="fechar" /></button>
     </div>
     <div class="cert-corpo" data-cert-corpo></div>

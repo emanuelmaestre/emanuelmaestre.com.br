@@ -58,3 +58,15 @@ Decisão nova entra no topo, com data e motivo.
 | 19/12/2026 | Minijogo original (dinossauro pulando bugs) na 404 e sem internet, via service worker; selo de capelo nos concluídos; efeitos de mouse só em aparelhos com mouse | Pedido do Emanuel; o jogo segue o gênero do jogo do Chrome sem copiar personagem nem visual |
 | 19/12/2026 | Certificados publicados só como cópias com RG, CPF, data de nascimento, RA e assinatura removidos; linha "Certificado" azul quando existe e cinza quando falta; card de Projetos como janela de navegador; Cloudflare no lugar da Vercel | Pedido do Emanuel e regra 4 (LGPD) |
 | 20/12/2026 | Carreira com síntese por cargo e 18 casos no método STAR (2 em destaque por cargo, o resto em "Ver mais casos"); currículo não mudou | Pedido do Emanuel; fonte: entrevista revisada por ele. O briefing privado não entra no repositório |
+
+## 21/12/2026: Cal Sans nos títulos
+
+Anton saiu e a Cal Sans (fonte do cal.com, licença OFL, via Google Fonts) entrou nos títulos, sem caixa alta e com espaçamento negativo. O texto corrido continua em Geist, porque a Cal Sans só tem um peso e foi feita para títulos. Motivo: pedido do Emanuel de espelhar o cal.com. Plano das próximas etapas em `docs/plano-ajuste-calcom.md`.
+
+## 21/12/2026: etapas 2 a 4 do ajuste pelo cal.com
+
+Botões com cantos de 12 px, borda de 1 px e peso 500. Cards com borda fina e sombra leve. No tema claro, o fundo passou a branco, o texto a #242424 e o apoio a #6A6E78 (contraste 5,1:1). O azul fica nos links e no botão principal. O espaço entre seções aumentou e a medida do texto passou a 60 caracteres. O tema escuro não mudou. Motivo: pedido do Emanuel, aprovado no chat.
+
+## 21/12/2026: auditoria final do ajuste pelo cal.com
+
+Lighthouse (celular): acessibilidade 100, boas práticas 100. Os links de ação do visor de certificados ganharam href="#" porque eram âncoras sem destino até o JavaScript preencher. A imagem de compartilhamento (OG) e os prints do card do portfólio foram refeitos com a Cal Sans. Testes: 12 unitários e 69 de ponta a ponta passaram.

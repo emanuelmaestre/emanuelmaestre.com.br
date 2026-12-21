@@ -26,7 +26,7 @@ Resumo: site estático em Astro, hospedado na Vercel, sem servidor e sem banco d
 | CSS nativo | sem pacote | Design tokens em custom properties, `@layer`, container queries e `clamp()`, com estilos isolados por componente |
 | JavaScript e TypeScript | sem pacote | Menu, copiar e-mail, troca de tema e demais interações |
 | View Transitions | já vem com o Astro | Transições entre páginas |
-| API de fontes do Astro | já vem com o Astro | Baixa Anton, Geist e Geist Mono no build, serve do próprio domínio e gera fontes de reserva com métricas ajustadas |
+| API de fontes do Astro | já vem com o Astro | Baixa Cal Sans (OFL, a fonte de títulos do cal.com), Geist e Geist Mono no build, serve do próprio domínio e gera fontes de reserva com métricas ajustadas |
 | three | 0.187.0 | Entra apenas se o conceito visual aprovado pedir WebGL |
 | simple-icons | 16.41.0 | Ícones de GitHub, LeetCode, Duolingo, WhatsApp e tecnologias. O LinkedIn não está no Simple Icons; o ícone dele vem do kit oficial de marca do LinkedIn |
 

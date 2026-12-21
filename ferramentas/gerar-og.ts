@@ -21,13 +21,13 @@ const onda = (() => {
 })();
 
 const html = (t: (typeof TEXTOS)["pt"]) => `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@400;500&family=Geist+Mono&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Geist:wght@400;500&family=Geist+Mono&display=block" rel="stylesheet">
 <style>
   * { margin: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; background: #171A21; color: #F5F7FA; font-family: Geist, sans-serif; padding: 72px 80px; display: flex; flex-direction: column; justify-content: space-between; }
-  h1 { font: 400 128px/0.92 Anton, sans-serif; text-transform: uppercase; letter-spacing: 0.005em; }
+  h1 { font: 400 112px/1 "Cal Sans", sans-serif; letter-spacing: -0.02em; }
   .linha { margin-top: 20px; font-size: 30px; color: #A8B0BE; }
-  .sinal { display: grid; grid-template-columns: max-content 1fr max-content; align-items: center; gap: 28px; font: 400 56px/1 Anton, sans-serif; text-transform: uppercase; }
+  .sinal { display: grid; grid-template-columns: max-content 1fr max-content; align-items: center; gap: 28px; font: 400 52px/1 "Cal Sans", sans-serif; letter-spacing: -0.01em; }
   .sinal span:first-child { color: #A8B0BE; }
   svg { width: 100%; height: 120px; }
   .rodape { font: 24px "Geist Mono", monospace; color: #A8B0BE; }
