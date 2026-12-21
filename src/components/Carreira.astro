@@ -1,25 +1,28 @@
 ---
-// Carreira: cada cargo mostra a síntese e os casos no método STAR.
-// Os casos em destaque aparecem primeiro; os demais ficam em "Ver mais casos".
+// Carreira: cada cargo mostra uma linha de resumo e uma grade de casos.
+// Os casos com resultado medido vêm primeiro; o STAR completo abre num visor.
 import CasoStar from "./CasoStar.astro";
+import Icone from "./Icone.astro";
 import { t } from "../i18n/textos";
 import type { Idioma } from "../i18n/rotas";
 import { secao } from "../lib/perfil";
+import { getCollection } from "astro:content";
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const cargos = await secao("experiencia");
-const casos = await secao("casos");
+const ordem = new Map((await secao("casos")).map((c, i) => [c.id, i]));
+const casos = (await getCollection("casos")).sort((a, b) => (ordem.get(a.id) ?? 0) - (ordem.get(b.id) ?? 0));
+const peso = (c: (typeof casos)[number]) => (c.data.destaque ? 0 : 2) + (c.data.metrica ? 0 : 1);
 const T = {
-  pt: { mais: (n: number) => (n === 1 ? "Ver mais 1 caso" : `Ver mais ${n} casos`), menos: "Mostrar menos" },
-  en: { mais: (n: number) => (n === 1 ? "See 1 more case" : `See ${n} more cases`), menos: "Show less" },
+  pt: { fechar: "Fechar", ant: "Caso anterior", prox: "Próximo caso" },
+  en: { fechar: "Close", ant: "Previous case", prox: "Next case" },
 }[idioma];
 ---
 <ol class="carreira-lista">
   {
     cargos.map((c) => {
-      const deste = casos.filter((x) => x.cargo === c.id);
-      const destaque = deste.filter((x) => x.destaque);
-      const outros = deste.filter((x) => !x.destaque);
+      const deste = casos.filter((x) => x.data.cargo === c.id).sort((a, b) => peso(a) - peso(b));
+      const contexto = `${t(c.cargo, idioma)}, ${c.empresa}`;
       return (
         <li class="carreira-item">
           <div class="carreira-topo">
@@ -32,18 +35,25 @@ const T = {
           </div>
           {c.sintese && <p class="carreira-sintese">{t(c.sintese, idioma)}</p>}
           {deste.length > 0 && (
-            <div class="casos">
-              {destaque.map((x) => <CasoStar caso={x} grupo={`casos-${c.id}`} idioma={idioma} />)}
-              {outros.length > 0 && (
-                <details class="casos-mais">
-                  <summary><span data-fechado>{T.mais(outros.length)}</span><span data-aberto>{T.menos}</span></summary>
-                  <div class="casos-mais-lista">{outros.map((x) => <CasoStar caso={x} grupo={`casos-${c.id}`} idioma={idioma} />)}</div>
-                </details>
-              )}
-            </div>
+            <ul class="casos-grade">
+              {deste.map((x) => <li><CasoStar caso={x} contexto={contexto} idioma={idioma} /></li>)}
+            </ul>
           )}
         </li>
       );
     })
   }
 </ol>
+<dialog class="caso-visor" data-caso-visor aria-labelledby="caso-visor-titulo">
+  <div class="caso-visor-topo">
+    <p class="caso-visor-contexto" data-contexto></p>
+    <button type="button" class="caso-visor-botao" data-fechar aria-label={T.fechar}><Icone nome="fechar" /></button>
+  </div>
+  <div class="caso-visor-corpo" data-conteudo></div>
+  <div class="caso-visor-nav">
+    <button type="button" class="caso-visor-botao caso-visor-ant" data-ant aria-label={T.ant}><Icone nome="seta" /></button>
+    <span data-pos aria-live="polite"></span>
+    <button type="button" class="caso-visor-botao" data-prox aria-label={T.prox}><Icone nome="seta" /></button>
+  </div>
+</dialog>
+<script>import "../scripts/casos.ts";</script>

@@ -695,12 +695,12 @@ html.menu-aberto { overflow: hidden; }
 
 /* Habilidades em quadrados, com a animação de cada logo */
 /* 10 quadrados em 2 linhas de 5, em qualquer tela */
-.hab-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; max-width: 620px; margin-inline: auto; padding-top: 44px; }
-@media (max-width: 520px) { .hab-grade { gap: 8px; } }
+.hab-grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; max-width: 740px; margin-inline: auto; padding-top: 44px; }
+@media (max-width: 520px) { .hab-grade { gap: 8px; grid-template-columns: repeat(4, 1fr); } }
 .hab { position: relative; --cor: var(--cor-texto); }
 .hab-python { --cor: #3776AB; } .hab-javascript { --cor: #F7DF1E; } .hab-java { --cor: #E76F00; } .hab-ia { --cor: #7C3AED; }
 .hab-agentes { --cor: #0E7490; } .hab-automacao { --cor: #3558D6; } .hab-dados { --cor: #16A34A; } .hab-mysql { --cor: #4479A1; }
-.hab-git { --cor: #F05032; } .hab-github { --cor: var(--cor-texto); } .hab-leetcode { --cor: #FFA116; }
+.hab-claude { --cor: #D97757; } .hab-codex { --cor: var(--cor-texto); } .hab-git { --cor: #F05032; } .hab-github { --cor: var(--cor-texto); } .hab-leetcode { --cor: #FFA116; }
 :root[data-tema="escuro"] .hab-ia { --cor: #A78BFA; } :root[data-tema="escuro"] .hab-agentes { --cor: #22D3EE; } :root[data-tema="escuro"] .hab-automacao { --cor: #7B96F0; } :root[data-tema="escuro"] .hab-mysql { --cor: #6FA3CC; }
 .hab-quadro {
   display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px; background: var(--cor-superficie); border: 1px solid var(--cor-linha);
@@ -718,6 +718,7 @@ a.hab-quadro { cursor: pointer; }
 .hab-ramo { stroke: #F05032; stroke-dasharray: 60; stroke-dashoffset: 60; }
 .hab-ok { stroke: #16A34A; stroke-width: 3; stroke-dasharray: 20; stroke-dashoffset: 20; }
 .hab-duke { transform-box: fill-box; transform-origin: 50% 100%; }
+.hab-logo-gira { transform-box: fill-box; transform-origin: center; }
 .hab-barra { transform-origin: bottom; }
 /* Ao passar o mouse, focar ou tocar, o nome sobe num cartão igual aos das montanhas */
 .hab::after {
@@ -729,11 +730,19 @@ a.hab-quadro { cursor: pointer; }
   transition: opacity 0.25s, translate 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
 }
 .hab:has(.hab-quadro:is(.pairar, :focus-visible, .toca))::after { opacity: 1; translate: -50% 0; }
-/* Nos cantos da grade o cartão não sai da tela */
-.hab:nth-child(5n + 1)::after { left: 0; translate: 0 10px; }
-.hab:nth-child(5n + 1):has(.hab-quadro:is(.pairar, :focus-visible, .toca))::after { translate: 0 0; }
-.hab:nth-child(5n)::after { left: auto; right: 0; translate: 0 10px; }
-.hab:nth-child(5n):has(.hab-quadro:is(.pairar, :focus-visible, .toca))::after { translate: 0 0; }
+/* Nos cantos da grade o cartão não sai da tela (6 colunas; 4 no celular) */
+@media (min-width: 521px) {
+  .hab:nth-child(6n + 1)::after { left: 0; translate: 0 10px; }
+  .hab:nth-child(6n + 1):has(.hab-quadro:is(.pairar, :focus-visible, .toca))::after { translate: 0 0; }
+  .hab:nth-child(6n)::after { left: auto; right: 0; translate: 0 10px; }
+  .hab:nth-child(6n):has(.hab-quadro:is(.pairar, :focus-visible, .toca))::after { translate: 0 0; }
+}
+@media (max-width: 520px) {
+  .hab:nth-child(4n + 1)::after { left: 0; translate: 0 10px; }
+  .hab:nth-child(4n + 1):has(.hab-quadro:is(.pairar, :focus-visible, .toca))::after { translate: 0 0; }
+  .hab:nth-child(4n)::after { left: auto; right: 0; translate: 0 10px; }
+  .hab:nth-child(4n):has(.hab-quadro:is(.pairar, :focus-visible, .toca))::after { translate: 0 0; }
+}
 .hab-quadro:is(.pairar, :focus-visible, .toca) { transform: translateY(-4px); border-color: var(--cor); box-shadow: 0 12px 24px -14px var(--cor); }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -745,11 +754,14 @@ a.hab-quadro { cursor: pointer; }
   .hab-grade.visivel .hab:nth-child(6) { animation-delay: 0.25s; } .hab-grade.visivel .hab:nth-child(7) { animation-delay: 0.3s; }
   .hab-grade.visivel .hab:nth-child(8) { animation-delay: 0.35s; } .hab-grade.visivel .hab:nth-child(9) { animation-delay: 0.4s; }
   .hab-grade.visivel .hab:nth-child(10) { animation-delay: 0.45s; } .hab-grade.visivel .hab:nth-child(11) { animation-delay: 0.5s; }
+  .hab-grade.visivel .hab:nth-child(12) { animation-delay: 0.55s; }
 
   /* Cada um com a sua animação */
   .hab-quadro:is(.pairar, :focus-visible, .toca) .hab-gira { animation: py-gira 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
   .hab-quadro:is(.pairar, :focus-visible, .toca) .hab-cursor { animation: js-cursor 1s steps(2) 2; }
   .hab-quadro:is(.pairar, :focus-visible, .toca) .hab-duke { animation: duke-acena 1s ease-in-out; }
+  .hab-quadro:is(.pairar, :focus-visible, .toca) .hab-logo-gira { animation: logo-gira 1s cubic-bezier(0.65, 0, 0.35, 1); }
+  @keyframes logo-gira { to { rotate: 1turn; } }
   .hab-quadro:is(.pairar, :focus-visible, .toca) .hab-faisca { animation: ia-faisca 0.9s ease-out both; }
   .hab-quadro:is(.pairar, :focus-visible, .toca) .f2 { animation-delay: 0.3s; }
   .hab-quadro:is(.pairar, :focus-visible, .toca) .e1 { animation: eng-gira var(--hab-dur) var(--hab-ease); }

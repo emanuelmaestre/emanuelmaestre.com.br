@@ -12,6 +12,8 @@
   itens:
     - { pt: "IA generativa", en: "Generative AI" }
     - { pt: "agentes", en: "AI agents" }
+    - { pt: "Claude Code", en: "Claude Code" }
+    - { pt: "Codex", en: "Codex" }
     - { pt: "automação de processos", en: "process automation" }
 - id: dados
   ordem: 3

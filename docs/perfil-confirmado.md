@@ -29,6 +29,7 @@ Informados pelo Emanuel em 19/12/2026 e usados no Sobre e no resumo do currícul
 |---|---|---|---|---|
 | Engenharia de Computação (título: Engenheiro da Computação) | Centro Universitário Estácio de Ribeirão Preto | 2016 a 2021, conclusão em 07/07/2021, colação de grau em 23/08/2021 | Formado | Diploma de 13/09/2021, registrado pela Universidade Estácio de Sá |
 | Pós-graduação lato sensu em IA e Automação, 360 h | Faculdade de Tecnologia Rocketseat (credenciada pelo MEC) | Concluída em 30/10/2026 | Formado | Certificado e histórico em PDF, com código de validação |
+| Bacharelado em Administração | Centro Universitário União das Américas Descomplica (UniAmérica) | Conclusão em 02/04/2026, colação em 20/05/2026 | Concluída (diploma digital enviado em 21/12/2026; tem RG e data de nascimento, não publicar como está) | Diploma registrado em 25/08/2026 |
 | Pós-graduação em Big Data | Pós Descomplica | 2021 a 2022 | Concluída (confirmado pelo Emanuel em 19/12/2026; certificado ainda não enviado) | Por enquanto só a folha de correção do Pitch (nota 9,5, 30/09/2022) |
 
 Disciplinas da pós em IA e Automação, 120 h cada, com conceito:
@@ -57,6 +58,8 @@ Por decisão do Emanuel, o site mostra por enquanto só empresa, cargo e períod
 ## Habilidades citadas no currículo
 
 Python, Java, MySQL, Git e GitHub. Inglês: [PENDENTE: Emanuel vai fazer o teste; o site mostra a nota e o link oficial do resultado].
+
+Claude Code e Codex entraram a pedido do Emanuel em 21/12/2026, como ferramentas de desenvolvimento com agentes de IA que ele usa. O Codex aparece com a logo da OpenAI, porque não há logo própria no Simple Icons.
 
 JavaScript entrou a pedido do Emanuel em 17/12/2026. Ele aparece no site ligado a projetos que o usem, e o próprio portfólio (escrito em TypeScript e JavaScript) já serve de primeira prova.
 

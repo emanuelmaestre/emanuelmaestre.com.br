@@ -1,23 +1,31 @@
 ---
-// Um caso da carreira no método STAR, aberto e fechado com <details>.
-import Icone from "./Icone.astro";
+// Um caso da carreira: cartão na grade e, num <template>, o conteúdo STAR que o visor mostra.
 import { t } from "../i18n/textos";
 import type { Idioma } from "../i18n/rotas";
 import type { CollectionEntry } from "astro:content";
-interface Props { caso: CollectionEntry<"casos">["data"]; grupo: string; idioma: Idioma }
-const { caso: x, grupo, idioma } = Astro.props;
+interface Props { caso: CollectionEntry<"casos">; contexto: string; idioma: Idioma }
+const { caso, contexto, idioma } = Astro.props;
+const x = caso.data;
 const R = {
-  pt: { s: "Situação", t: "Tarefa", a: "Ação", r: "Resultado" },
-  en: { s: "Situation", t: "Task", a: "Action", r: "Result" },
+  pt: { s: "Situação", t: "Tarefa", a: "Ação", r: "Resultado", abrir: "Ver o caso" },
+  en: { s: "Situation", t: "Task", a: "Action", r: "Result", abrir: "Read the case" },
 }[idioma];
 const etapas = ["s", "t", "a", "r"] as const;
+const metrica = x.metrica ? t(x.metrica, idioma) : null;
+const partes = metrica?.includes("→") ? metrica.split("→").map((p) => p.trim()) : null;
 ---
-<details class="caso" name={grupo}>
-  <summary>
-    <span class="caso-titulo">{t(x.titulo, idioma)}</span>
-    {x.metrica && <span class="caso-metrica">{t(x.metrica, idioma)}</span>}
-    <span class="caso-seta" aria-hidden="true"><Icone nome="seta-baixo" /></span>
-  </summary>
+<button type="button" class:list={["caso-cartao", metrica && "tem-metrica"]} data-caso={caso.id} data-cargo={x.cargo} data-contexto={contexto} aria-haspopup="dialog">
+  {metrica && (
+    <span class="caso-numero">
+      {partes ? (<><span class="caso-antes">{partes[0]}</span><span class="caso-flecha" aria-hidden="true">→</span><span class="caso-depois">{partes[1]}</span></>) : <span class="caso-depois">{metrica}</span>}
+    </span>
+  )}
+  <span class="caso-titulo">{t(x.titulo, idioma)}</span>
+  <span class="caso-abrir">{R.abrir}</span>
+</button>
+<template data-caso-template={caso.id}>
+  <h3 class="caso-visor-titulo" id="caso-visor-titulo">{t(x.titulo, idioma)}</h3>
+  {metrica && <p class="caso-metrica">{metrica}</p>}
   <ol class="star">
     {etapas.map((e) => (
       <li class={`star-${e}`}>
@@ -26,4 +34,4 @@ const etapas = ["s", "t", "a", "r"] as const;
       </li>
     ))}
   </ol>
-</details>
+</template>
