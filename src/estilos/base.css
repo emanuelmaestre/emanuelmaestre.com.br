@@ -498,8 +498,8 @@ html.menu-aberto { overflow: hidden; }
 /* Estado de repouso e estado ativo */
 /* O cartão fica opaco (esconde as hastes atrás dele); só o conteúdo esmaece */
 .montado .pico-cartao[aria-pressed="false"] { transform: translateY(-40px); box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.12); }
-.montado .pico-cartao[aria-pressed="false"] > * { opacity: 0.5; transition: opacity 0.3s; }
-@media (hover: hover) { .montado .pico-cartao[aria-pressed="false"]:is(:hover, :focus-visible) > * { opacity: 0.85; } }
+.montado .pico-cartao[aria-pressed="false"] > * { color: var(--cor-apoio); transition: color 0.3s; }
+@media (hover: hover) { .montado .pico-cartao[aria-pressed="false"]:is(:hover, :focus-visible) > * { color: var(--cor-texto); } }
 .montado .pico-cartao[aria-pressed="true"] { z-index: 3; }
 .montado .pico-cartao[aria-pressed="false"] :is(.pico-descricao, .pico-data) { display: none; }
 .montado .pico:has([aria-pressed="false"]) .pico-haste { transform: translateY(-40px); margin-bottom: -40px; }
