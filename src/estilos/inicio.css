@@ -8,7 +8,6 @@
   --marca-indigo: light-dark(#233e9c, #9aaef4);
   --chip: light-dark(#f2f1ede6, #171717d9);
   --tecla: light-dark(#1b1b1b, #ffc800);
-  --contorno: light-dark(#1b1b1b, #3a3d47);
   --inverso: light-dark(#f2f1ed, #1b1b1b);
   --solido: light-dark(#1b1b1b, #f2f1ed);
   --sans: var(--f-geist), "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -373,6 +372,34 @@ html.com-loader { overflow: hidden; }
   vertical-align: top;
 }
 
+/* "meu código" em fonte de código, entre chaves. */
+.rotator__codigo {
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  white-space: pre;
+  font: 500 0.84em / 1.28 var(--mono);
+  letter-spacing: -0.05em;
+}
+
+.rotator__codigo > span { display: inline-block; white-space: pre; }
+.rotator__codigo .chave { color: light-dark(#2f5bff, #ffc800); }
+
+.rotator__cursor {
+  position: absolute;
+  left: 0;
+  top: 0.16em;
+  width: 0.07em;
+  height: 0.96em;
+  background: #ff2e88;
+}
+
+.rotator__cursor.piscando { animation: mark-cursor 0.9s steps(1, end) infinite; }
+
+@media (width <= 900px) {
+  .rotator__phrase:has(.rotator__codigo) { flex-direction: column; align-items: center; }
+}
+
 .rotator__char {
   display: inline-block;
   will-change: transform;
@@ -652,67 +679,6 @@ html:not(.com-loader, .revelado) .loader {
 
 @keyframes opener-cursor { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
 
-/* ---------- Mascote do Sobre ---------- */
-
-.mascote {
-  position: absolute;
-  right: calc(var(--edge) + 1vw);
-  bottom: calc(var(--edge) + 62px);
-  width: clamp(120px, 11vw, 170px);
-}
-
-.tem-js .mascote:not(.vivo) { visibility: hidden; }
-
-.mascote__corpo {
-  display: block;
-  width: 100%;
-  overflow: visible;
-  transform-origin: 50% 90%;
-  cursor: pointer;
-}
-
-.mascote__membros { stroke: var(--ink); transform-box: view-box; transform-origin: 60px 90px; }
-.mascote__miolo { fill: var(--contorno); stroke: var(--contorno); }
-.mascote [data-olhos], .mascote [data-rosto] { transform-box: view-box; transform-origin: 60px 72px; }
-.mascote [data-braco] { transform-box: view-box; transform-origin: 102px 74px; }
-
-.mascote__balao {
-  position: absolute;
-  right: 40%;
-  bottom: calc(100% + 6px);
-  margin: 0;
-  padding: 10px 14px;
-  border-radius: 10px;
-  color: var(--inverso);
-  font: 400 15px / 1.3 var(--f-cal-sans), var(--sans);
-  white-space: nowrap;
-  text-align: left;
-  background: var(--solido);
-  opacity: 0;
-  transform: translateY(8px) scale(0.9);
-  transform-origin: 100% 100%;
-  transition: opacity 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  pointer-events: none;
-}
-
-.mascote__balao::after {
-  content: "";
-  position: absolute;
-  right: 18px;
-  top: 100%;
-  border: 8px solid transparent;
-  border-top-color: var(--solido);
-  border-right-color: var(--solido);
-  border-bottom-width: 4px;
-}
-
-.mascote__balao.aberto { opacity: 1; transform: none; }
-
-@media (width <= 700px) {
-  .mascote { right: 26px; bottom: 40px; width: 92px; }
-  .mascote__balao { display: none; }
-}
-
 /* Baixar currículo: fixo no canto em telas largas; no celular, no fim do Sobre. */
 .baixar-cv {
   display: inline-flex;
@@ -822,6 +788,12 @@ html:not(.com-loader, .revelado) .loader {
 .topbar .lang a { border-bottom: 0; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .topbar .lang a[aria-current] { text-decoration-line: underline; }
 
+/* Uma faixa só atrás dos controles, em vez de um fundo por botão. */
+.topbar__right { margin: -10px -12px; padding: 0 12px; border-radius: 3px; background-color: var(--chip); }
+.topbar .topbar__right > * { margin: 0; padding: 0; background-color: transparent; }
+.menu-open .topbar__right, .topbar.solido .topbar__right { background-color: transparent; }
+.topbar.solido .topbar__right { margin-block: 0; }
+
 /* Fora das duas primeiras telas o topo vira barra, para não brigar com o conteúdo. */
 .topbar.solido {
   inset: 0 0 auto;
@@ -848,11 +820,32 @@ html:not(.com-loader, .revelado) .loader {
 /* scroll-padding do site é de 2rem; aqui a tela precisa encostar no topo. */
 #sobre.statement { margin-top: 0; scroll-margin-top: calc(-1 * var(--e-6)); }
 
-/* O atalho do WhatsApp fica no canto; o currículo e o mascote dão lugar a ele. */
+/* Nas duas primeiras telas, currículo e WhatsApp formam um grupo só: mesma altura, mesma cor, cantos emendados. */
 @media (width > 700px) {
-  body:has(.wa-flutuante) .baixar-cv--fixo { right: 84px; }
+  body:has(.wa-flutuante) .baixar-cv--fixo {
+    right: calc(var(--edge) + 50px);
+    height: 44px;
+    border-radius: 6px 0 0 6px;
+  }
+  html:not(.saiu-do-palco) .wa-flutuante {
+    right: var(--edge);
+    bottom: calc(var(--edge) - 10px);
+    height: 44px;
+    border: 0;
+    border-radius: 0 6px 6px 0;
+    color: var(--inverso);
+    background: var(--solido);
+    box-shadow: none;
+    opacity: 1;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  html:not(.saiu-do-palco) .wa-flutuante:is(:hover, :focus-visible) {
+    color: #1b1b1b;
+    background: #25d366;
+    transform: none;
+  }
+  .menu-open .wa-flutuante { visibility: hidden; }
 }
 @media (width <= 700px) {
-  body:has(.wa-flutuante) .mascote { right: 84px; }
   .topbar__right { gap: 18px; }
 }

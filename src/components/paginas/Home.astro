@@ -3,7 +3,6 @@ import Base from "../../layouts/Base.astro";
 import Icone from "../Icone.astro";
 import Topo from "../inicio/Topo.astro";
 import Loader from "../inicio/Loader.astro";
-import Mascote from "../inicio/Mascote.astro";
 import BaixarCurriculo from "../inicio/BaixarCurriculo.astro";
 import { tx, porIdioma } from "../../i18n/textos";
 import { ROTAS, rota, type Idioma } from "../../i18n/rotas";
@@ -24,7 +23,7 @@ const T = porIdioma(
         "Engenheiro da Computação, com pós-graduação em IA e Automação pela Rocketseat e em Big Data pela Descomplica. Meu foco é engenharia de software e de IA, Forward Deployed Engineering e infraestrutura (DevOps, cloud e plataforma).",
         "Tenho uma longa carreira em gestão. Como gerente administrativo na Padrão Prático, cuidei de finanças, compras, área fiscal e equipe. Entendo como a empresa opera por dentro e traduzo processos em software.",
       ],
-      frases: [["Oi,", "eu sou", "Emanuel"], ["Seu problema,", "meu código."], ["Role", "para ver", "mais ↓"]],
+      frases: [["Oi,", "eu sou", "Emanuel"], ["Seu problema,", "{ meu código }"], ["Role", "para ver", "mais ↓"]],
       descer: "Role para baixo",
       todos: "Ver todos os projetos",
       habilidades: "Habilidades",
@@ -40,7 +39,7 @@ const T = porIdioma(
         "Computer Engineer with a postgraduate specialization in AI and Automation from Rocketseat and postgraduate studies in Big Data from Descomplica. My focus is software and AI engineering, forward deployed engineering, and infrastructure (DevOps, cloud and platform).",
         "I have a long career in management. As administrative manager at Padrão Prático, I handled finance, purchasing, tax and the team. I understand how a company operates from the inside and turn its processes into software.",
       ],
-      frases: [["Hi,", "I'm", "Emanuel"], ["Your problem,", "my code."], ["Scroll", "to see", "more ↓"]],
+      frases: [["Hi,", "I'm", "Emanuel"], ["Your problem,", "{ my code }"], ["Scroll", "to see", "more ↓"]],
       descer: "Scroll down",
       todos: "See all projects",
       habilidades: "Skills",
@@ -79,7 +78,6 @@ import Carreira from "../Carreira.astro";
     </section>
 
     <section class="statement" id="sobre" aria-labelledby="t-sobre">
-      <Mascote idioma={idioma} />
       <div class="sobre">
         <h2 id="t-sobre">{T.sobre}</h2>
         {T.texto.map((p) => <p>{p}</p>)}

@@ -394,11 +394,6 @@ export function criarFundo(tela: HTMLCanvasElement, reduzido: boolean, soOndas =
       if (!soOndas) desenharCubo(agora, dt);
       return { sobreCubo: sobre };
     },
-    /** Abre o cubo num tranco e diz de onde um bloco pode saltar. */
-    soltarBloco() {
-      abertura += 0.45;
-      return { x: cubo.x, y: cubo.y, lado: 100 * cubo.s };
-    },
     revelar: () => (revelado = performance.now() + 100),
     resolver: (sim: boolean) => irPara(sim ? RESOLVIDO : EMBARALHADO),
   };

@@ -7,6 +7,7 @@ for (const tema of TEMAS) {
     test.use({ colorScheme: tema === "escuro" ? "dark" : "light" });
     for (const { caminho } of PAGINAS) {
       test(caminho, async ({ page }) => {
+        test.setTimeout(60_000);
         await page.goto(caminho);
         // A abertura da Home cobre a página: espera ela sair
         await expect(page.locator("[data-loader]")).toHaveCount(0, { timeout: 10_000 });

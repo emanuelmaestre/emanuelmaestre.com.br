@@ -1,6 +1,5 @@
-// Home: abertura, título rotativo, menu e cursor. O fundo fica em fundo.ts e o mascote em mascote.ts.
+// Home: abertura, título rotativo, menu e cursor. O fundo fica em fundo.ts.
 import { criarFundo, RITMO_LOADER } from "./fundo";
-import { criarMascote } from "./mascote";
 
 const html = document.documentElement;
 const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -97,9 +96,23 @@ function montarFrase(i: number) {
   let grupos = frases[i];
   if (i === 0 && matchMedia("(max-aspect-ratio: 5/4)").matches) grupos = [grupos[0], grupos.slice(1).join(" ")];
   const letras: HTMLElement[] = [];
+  let codigo: HTMLElement | undefined;
   for (const g of grupos) {
     const palavra = document.createElement("span");
     palavra.className = "rotator__word";
+    // Trecho entre chaves: fonte de código, para ser digitado.
+    if (g.startsWith("{")) {
+      palavra.classList.add("rotator__codigo");
+      for (const ch of g) {
+        const s = document.createElement("span");
+        s.className = "{}".includes(ch) ? "chave" : "";
+        s.textContent = ch;
+        palavra.append(s);
+      }
+      codigo = palavra;
+      camada.append(palavra);
+      continue;
+    }
     g.split(" ").forEach((w, k) => {
       if (k) palavra.append(" ");
       const mascara = document.createElement("span");
@@ -116,7 +129,23 @@ function montarFrase(i: number) {
     camada.append(palavra);
   }
   rotador?.append(camada);
-  return { camada, letras };
+  return { camada, letras, codigo };
+}
+
+/** Escreve o trecho letra por letra, com o cursor andando junto. */
+async function digitar(codigo: HTMLElement) {
+  const teclas = [...codigo.children] as HTMLElement[];
+  const cursor = document.createElement("i");
+  cursor.className = "rotator__cursor";
+  codigo.append(cursor);
+  teclas.forEach((s) => (s.style.opacity = "0"));
+  await new Promise((r) => setTimeout(r, 520));
+  for (const s of teclas) {
+    s.style.opacity = "1";
+    cursor.style.left = `${s.offsetLeft + s.offsetWidth}px`;
+    await new Promise((r) => setTimeout(r, 55 + Math.random() * 60));
+  }
+  cursor.classList.add("piscando");
 }
 
 const ENTRA = { duracao: 800, curva: "cubic-bezier(0.23, 1, 0.32, 1)", escalonar: 22 };
@@ -124,15 +153,17 @@ const SAI = { duracao: 500, curva: "cubic-bezier(0.55, 0.055, 0.675, 0.19)", esc
 const SEGURA = 2800;
 
 async function tocar(i: number) {
-  const { camada, letras } = montarFrase(i);
+  const { camada, letras, codigo } = montarFrase(i);
   camada.classList.add("ativa");
   // "Seu problema, meu código.": o cubo se resolve nessa frase e embaralha nas outras.
   setTimeout(() => fundo?.resolver(i === 1), 700);
   const entradas = letras.map((l, k) =>
     l.animate([{ transform: "translateY(110%)" }, { transform: "translateY(0)" }], { duration: ENTRA.duracao, delay: k * ENTRA.escalonar, easing: ENTRA.curva, fill: "both" }),
   );
-  await Promise.all(entradas.map((a) => a.finished));
+  await Promise.all([...entradas.map((a) => a.finished), codigo && digitar(codigo)]);
   await new Promise((r) => setTimeout(r, SEGURA));
+  codigo?.querySelector(".rotator__cursor")?.remove();
+  if (codigo) letras.push(...([...codigo.children] as HTMLElement[]));
   const saidas = letras.map((l, k) =>
     l.animate([{ transform: "translateY(0)" }, { transform: "translateY(-110%)" }], { duration: SAI.duracao, delay: k * SAI.escalonar, easing: SAI.curva, fill: "both" }),
   );
@@ -268,9 +299,6 @@ async function abrirLoader() {
 
 // Atraso de cada faixa de pixels do nome (via CSSOM, porque a CSP bloqueia style no HTML).
 document.querySelectorAll<SVGPathElement>(".wordmark__shape").forEach((el, i) => el.style.setProperty("--i", String(i)));
-
-const mascote = document.querySelector<HTMLElement>("[data-mascote]");
-if (mascote) criarMascote(mascote, reduzido, () => fundo?.soltarBloco() ?? { x: 0, y: 0, lado: 60 });
 
 granulacao();
 fundo?.ajustar();
