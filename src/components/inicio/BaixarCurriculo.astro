@@ -1,0 +1,7 @@
+---
+import { PDF } from "../../lib/perfil";
+import type { Idioma } from "../../i18n/rotas";
+interface Props { idioma: Idioma; class: string }
+const { idioma, class: classe } = Astro.props;
+---
+<a class:list={["baixar-cv", classe]} href={PDF[idioma]} download aria-label={idioma === "pt" ? "Currículo: baixar em PDF" : "Resume: download PDF"} data-umami-event="baixar-curriculo" data-umami-event-idioma={idioma}>{idioma === "pt" ? "Currículo" : "Resume"}<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v8M3.5 5.8 7 9.3l3.5-3.5M2 12.6h10" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a>

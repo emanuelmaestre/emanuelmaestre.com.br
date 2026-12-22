@@ -8,6 +8,8 @@ for (const tema of TEMAS) {
     for (const { caminho } of PAGINAS) {
       test(caminho, async ({ page }) => {
         await page.goto(caminho);
+        // A abertura da Home cobre a página: espera ela sair
+        await expect(page.locator("[data-loader]")).toHaveCount(0, { timeout: 10_000 });
         // Espera as animações de entrada (finitas) terminarem: no meio do fade o axe mede contraste com o texto semitransparente
         await page.evaluate(() =>
           Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))),

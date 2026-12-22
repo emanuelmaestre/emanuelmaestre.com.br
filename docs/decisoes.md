@@ -70,3 +70,7 @@ Botões com cantos de 12 px, borda de 1 px e peso 500. Cards com borda fina e so
 ## 21/12/2026: auditoria final do ajuste pelo cal.com
 
 Lighthouse (celular): acessibilidade 100, boas práticas 100. Os links de ação do visor de certificados ganharam href="#" porque eram âncoras sem destino até o JavaScript preencher. A imagem de compartilhamento (OG) e os prints do card do portfólio foram refeitos com a Cal Sans. Testes: 12 unitários e 69 de ponta a ponta passaram.
+
+## 22/12/2026: abertura nova na Home
+
+A Home ganhou uma abertura animada, o hero com ondas e cubo desenhados pelo Emanuel e o Sobre com um mascote original. Do Sobre para baixo nada mudou, e as outras páginas seguem com o cabeçalho antigo. A abertura aparece uma vez por visita, pode ser pulada com clique ou tecla e não aparece em links para uma seção, para quem vai contratar não esperar toda vez. O texto do Sobre foi encurtado e a cidade ficou só no rodapé. Com movimento reduzido, as animações ficam paradas. Testes: 12 unitários e 72 de ponta a ponta passaram. Motivo: pedido do Emanuel.

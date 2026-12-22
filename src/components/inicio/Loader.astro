@@ -1,0 +1,40 @@
+---
+// Abertura da Home: três ondas, três ilustrações e o texto em letras de pixel. A sequência fica em scripts/inicio/hero.ts.
+import Ilustracao from "./Ilustracao.astro";
+import { letrasPixel } from "../../scripts/inicio/pixel";
+import type { Idioma } from "../../i18n/rotas";
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const tons = ["#2f5bff", "#ff2e88", "#ffc800"];
+const PX = 17;
+const compilando = letrasPixel(idioma === "pt" ? "COMPILANDO" : "COMPILING", PX);
+const saida = letrasPixel(idioma === "pt" ? "{OLÁ MUNDO!}" : "{HELLO WORLD!}", PX);
+const start = letrasPixel("PRESS START", 6);
+const CURSOR = { vao: PX * 2, largura: PX * 4 };
+const larguraSaida = saida.largura + CURSOR.vao + CURSOR.largura;
+const LW = Math.max(larguraSaida, compilando.largura);
+const cx = (w: number) => (LW - w) / 2;
+---
+<div class="loader" data-loader aria-hidden="true">
+  <div class="loader__logo">
+    <div class="opener__art">
+      <canvas class="opener__ondas" data-ondas></canvas>
+      <Ilustracao nome="computador-retro" class="opener__shape opener__shape--computador" />
+      <Ilustracao nome="cubo-logico" class="opener__shape opener__shape--cubo" />
+      <Ilustracao nome="microchip" class="opener__shape opener__shape--chip" />
+    </div>
+    <svg class="opener__word" viewBox={`0 0 ${LW} 330`}>
+      <g class="opener__colour" transform={`translate(${cx(compilando.largura)} 90)`}>
+        {compilando.letras.map((l, i) => <g transform={`translate(${l.x} 0)`}><path d={l.d} fill={tons[i % 3]}></path></g>)}
+      </g>
+      <g transform={`translate(${cx(larguraSaida)} 90)`} fill="currentColor">
+        {saida.letras.map((l, i) => <g transform={`translate(${l.x} 0)`}><path class={`opener__letter l${i}`} d={l.d} fill={"{}".includes(l.ch) ? "#ffc800" : undefined}></path></g>)}
+        <rect class="opener__cursor" x={saida.largura + CURSOR.vao} y={PX * 4} width={CURSOR.largura} height={PX * 4} fill="#ffc800"></rect>
+      </g>
+      <g class="opener__start" transform={`translate(${(LW - start.largura - 54) / 2} 270)`} fill="#ff2e88">
+        <path d="M0 0h12v6h12v6h12v6h6v12h-6v6h-12v6h-12v6h-12z"></path>
+        <g transform="translate(54 0)">{start.letras.map((l) => <path transform={`translate(${l.x} 0)`} d={l.d}></path>)}</g>
+      </g>
+    </svg>
+  </div>
+</div>

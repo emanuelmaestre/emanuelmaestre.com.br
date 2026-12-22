@@ -1,11 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Icone from "../Icone.astro";
-import Perfis from "../Perfis.astro";
+import Topo from "../inicio/Topo.astro";
+import Loader from "../inicio/Loader.astro";
+import Mascote from "../inicio/Mascote.astro";
+import BaixarCurriculo from "../inicio/BaixarCurriculo.astro";
 import { tx, porIdioma } from "../../i18n/textos";
 import { ROTAS, rota, type Idioma } from "../../i18n/rotas";
-import { PDF } from "../../lib/perfil";
 import { pessoa, site } from "../../lib/jsonld";
+import "../../estilos/inicio.css";
 
 interface Props {
   idioma: Idioma;
@@ -18,9 +21,12 @@ const T = porIdioma(
       descricao: "Portfólio de Emanuel Maestre, Engenheiro da Computação com pós em IA e Automação. Projetos, currículo e contato.",
       sobre: "Sobre",
       texto: [
-        "Engenheiro da Computação, com pós-graduação em IA e Automação pela Rocketseat e em Big Data pela Descomplica. Meu foco profissional é engenharia de software e de IA, Forward Deployed Engineering e infraestrutura (DevOps, cloud e plataforma). Este site é um dos projetos em que aplico essa base.",
-        "Trago também uma longa carreira em gestão na Padrão Prático, onde fui gerente administrativo e respondi por finanças, compras, área fiscal e equipe. Essa vivência me dá visão de negócio: entendo como a empresa opera por dentro e traduzo processos em software que resolve problemas reais. Baseado em Ribeirão Preto (SP).",
+        "Engenheiro da Computação, com pós-graduação em IA e Automação pela Rocketseat e em Big Data pela Descomplica. Meu foco é engenharia de software e de IA, Forward Deployed Engineering e infraestrutura (DevOps, cloud e plataforma).",
+        "Tenho uma longa carreira em gestão. Como gerente administrativo na Padrão Prático, cuidei de finanças, compras, área fiscal e equipe. Entendo como a empresa opera por dentro e traduzo processos em software.",
       ],
+      frases: [["Oi,", "eu sou", "Emanuel"], ["Seu problema,", "meu código."], ["Role", "para ver", "mais ↓"]],
+      descer: "Role para baixo",
+      todos: "Ver todos os projetos",
       habilidades: "Habilidades",
       kickerHab: "",
       carreira: "Carreira",
@@ -31,9 +37,12 @@ const T = porIdioma(
       descricao: "Portfolio of Emanuel Maestre, Computer Engineer with a postgraduate specialization in AI and Automation. Projects, resume and contact.",
       sobre: "About",
       texto: [
-        "Computer Engineer with a postgraduate specialization in AI and Automation from Rocketseat and postgraduate studies in Big Data from Descomplica. My professional focus is software and AI engineering, forward deployed engineering, and infrastructure (DevOps, cloud and platform). This site is one of the projects where I apply that foundation.",
-        "I also bring a long career in management at Padrão Prático, where I served as administrative manager responsible for finance, purchasing, tax and the team. That gives me a business perspective: I understand how a company operates from the inside and turn its processes into software that solves real problems. Based in Ribeirão Preto, Brazil.",
+        "Computer Engineer with a postgraduate specialization in AI and Automation from Rocketseat and postgraduate studies in Big Data from Descomplica. My focus is software and AI engineering, forward deployed engineering, and infrastructure (DevOps, cloud and platform).",
+        "I have a long career in management. As administrative manager at Padrão Prático, I handled finance, purchasing, tax and the team. I understand how a company operates from the inside and turn its processes into software.",
       ],
+      frases: [["Hi,", "I'm", "Emanuel"], ["Your problem,", "my code."], ["Scroll", "to see", "more ↓"]],
+      descer: "Scroll down",
+      todos: "See all projects",
       habilidades: "Skills",
       kickerHab: "",
       carreira: "Career",
@@ -47,32 +56,43 @@ import GradeHabilidades from "../GradeHabilidades.astro";
 import GithubContribuicoes from "../GithubContribuicoes.astro";
 import Carreira from "../Carreira.astro";
 ---
-<Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="inicio" caminhos={ROTAS.inicio} jsonLd={[pessoa, site]}>
-  <section class="abertura" aria-labelledby="nome">
-    <h1 class="titulo-nome" id="nome">Emanuel Maestre</h1>
-    <p class="linha-descritiva"><span>{tx("linhaDescritiva1", idioma)}</span><span class="separador"> · </span><span>{tx("linhaDescritiva2", idioma)}</span></p>
-    <p class="slogan sinal"><span class="slogan-entrada">{tx("slogan1", idioma)}</span> <canvas class="onda" aria-hidden="true"></canvas> <span class="slogan-saida">{tx("slogan2", idioma)}</span></p>
-    <div class="acoes">
-      <a class="botao botao-cheio" href={PDF[idioma]} target="_blank" rel="noopener" data-cv-abrir data-umami-event="ver-curriculo" data-umami-event-idioma={idioma}><Icone nome="certificado" />{idioma === "pt" ? "Ver currículo" : "View resume"}</a>
-      <a class="botao botao-contorno" href={rota("projetos", idioma)}>{tx("verProjetos", idioma)}</a>
-      <Perfis idioma={idioma} />
+<Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="inicio" caminhos={ROTAS.inicio} jsonLd={[pessoa, site]} mainLargo>
+  <script is:inline src="/inicio.js" slot="head"></script>
+  <Fragment slot="cabecalho">
+    <div class="bg" aria-hidden="true">
+      <canvas class="bg__particles" data-canvas></canvas>
+      <div class="bg__grain" data-grao></div>
     </div>
-  </section>
+    <Topo idioma={idioma} />
+    <div class="cursor" data-cursor aria-hidden="true"></div>
+    <Loader idioma={idioma} />
+  </Fragment>
 
-  <dialog class="cv-visor" data-cv-visor aria-labelledby="cv-visor-titulo">
-    <div class="cv-visor-topo">
-      <p id="cv-visor-titulo">{idioma === "pt" ? "Currículo" : "Resume"}</p>
-      <a class="botao botao-cheio" href={PDF[idioma]} download data-umami-event="baixar-curriculo" data-umami-event-idioma={idioma}><Icone nome="baixar" />{tx("baixarCurriculo", idioma)}</a>
-      <button class="botao-icone" type="button" data-cv-fechar aria-label={idioma === "pt" ? "Fechar" : "Close"}><Icone nome="fechar" /></button>
-    </div>
-    <iframe class="cv-visor-pdf" title={idioma === "pt" ? "Currículo em PDF" : "Resume PDF"} data-src={PDF[idioma]}></iframe>
-  </dialog>
+  <div class="palco" data-palco>
+    <section class="hero" aria-labelledby="nome">
+      <p class="hero__role">{tx("linhaDescritiva1", idioma)}<br />{tx("linhaDescritiva2", idioma)}</p>
+      <h1 class="rotator" id="nome" data-rotador data-frases={JSON.stringify(T.frases)}><span class="so-leitor">Emanuel Maestre. {tx("sloganInteiro", idioma)}</span><span class="rotator__phrase ativa" aria-hidden="true">Emanuel Maestre</span></h1>
+      <a class="button" href="#sobre">
+        {T.descer}
+        <svg class="button__seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 0h4v5h4v2h-2v2h-2v2h-4v-2h-2v-2h-2v-2h4z" fill="currentColor"></path></svg>
+      </a>
+    </section>
 
-  <section class="bloco sobre-abertura" id="sobre" aria-labelledby="t-sobre">
-    <h2 class="titulo-secao" id="t-sobre">{T.sobre}</h2>
-    {T.texto.map((p) => <p class="sobre-texto">{p}</p>)}
-  </section>
+    <section class="statement" id="sobre" aria-labelledby="t-sobre">
+      <Mascote idioma={idioma} />
+      <div class="sobre">
+        <h2 id="t-sobre">{T.sobre}</h2>
+        {T.texto.map((p) => <p>{p}</p>)}
+        <BaixarCurriculo idioma={idioma} class="baixar-cv--sobre" />
+      </div>
+    </section>
 
+    <a class="all" href={rota("projetos", idioma)}><span>{T.todos}</span><span aria-hidden="true">↗</span></a>
+    <BaixarCurriculo idioma={idioma} class="baixar-cv--fixo" />
+  </div>
+
+  <div class="resto">
+  <div class="envoltorio">
   <Trajetoria idioma={idioma} />
 
   <section class="bloco" id="habilidades" aria-labelledby="t-hab">
@@ -90,9 +110,9 @@ import Carreira from "../Carreira.astro";
     <h2 class="titulo-secao com-icone" id="t-exp"><Icone nome="experiencia" />{T.carreira}</h2>
     <Carreira idioma={idioma} />
   </section>
-
+  </div>
+  </div>
 </Base>
 <script>
-  import "../../scripts/onda";
-  import "../../scripts/curriculo-visor";
+  import "../../scripts/inicio/hero";
 </script>

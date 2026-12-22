@@ -1,0 +1,33 @@
+---
+// Cabeçalho da Home: logo em pixels, idioma, tema e menu em tela cheia.
+import { palavraPixel } from "../../scripts/inicio/pixel";
+import { tx } from "../../i18n/textos";
+import { ROTAS, rota, type Idioma } from "../../i18n/rotas";
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const nome = palavraPixel("EMANUEL");
+const inicio = rota("inicio", idioma);
+---
+<header class="topbar" data-topo>
+  <a class="mark" href={inicio} aria-label={`Emanuel Maestre, ${tx("menuInicio", idioma)}`}>
+    <svg class="mark__word" viewBox={`0 0 ${nome.largura} ${nome.altura}`} width={nome.largura * 2} height={nome.altura * 2} aria-hidden="true">{nome.faixas.map((d, i) => <path class={`wordmark__shape t${Math.floor(i / 9) % 3}`} d={d} />)}</svg>
+    <span class="mark__surname">Maestre</span>
+  </a>
+  <div class="topbar__right">
+    <div class="lang" role="group" aria-label={tx("idioma", idioma)}>
+      <a href={ROTAS.inicio.pt} aria-current={idioma === "pt" ? "true" : undefined} lang="pt-BR" hreflang="pt-BR" aria-label="PT, Português">PT</a>
+      <a href={ROTAS.inicio.en} aria-current={idioma === "en" ? "true" : undefined} lang="en" hreflang="en" aria-label="EN, English">EN</a>
+    </div>
+    <button class="theme botao-tema" type="button" aria-label={tx("mudarTema", idioma)} data-rotulo-claro={tx("temaClaro", idioma)} data-rotulo-escuro={tx("temaEscuro", idioma)}>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4Z" fill="currentColor"></path></svg>
+    </button>
+    <button type="button" data-menu data-fechar={idioma === "pt" ? "Fechar" : "Close"} aria-expanded="false" aria-controls="menu-inicio">{tx("menu", idioma)}</button>
+  </div>
+</header>
+<nav class="menu" id="menu-inicio" aria-label={tx("menuPrincipal", idioma)} inert>
+  <a href={inicio} aria-current="page">{tx("menuInicio", idioma)}</a>
+  <a href="#sobre">{tx("menuSobre", idioma)}</a>
+  <a href={rota("projetos", idioma)}>{tx("menuProjetos", idioma)}</a>
+  <a href={rota("curriculo", idioma)}>{tx("menuCurriculo", idioma)}</a>
+  <a href="#contato">{tx("menuContato", idioma)}</a>
+</nav>

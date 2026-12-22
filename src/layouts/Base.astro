@@ -26,8 +26,10 @@ interface Props {
   jsonLd?: object[];
   semIndice?: boolean;
   classeMain?: string;
+  /** A Home ocupa a largura toda e põe o "envoltorio" por dentro. */
+  mainLargo?: boolean;
 }
-const { idioma, titulo, descricao, pagina, caminhos, jsonLd, semIndice, classeMain } = Astro.props;
+const { idioma, titulo, descricao, pagina, caminhos, jsonLd, semIndice, classeMain, mainLargo } = Astro.props;
 const atual = (p: Pagina) => (p === pagina ? "page" : undefined);
 type ItemMenu = Pagina | "sobre" | "contato";
 const href = (p: ItemMenu) => (p === "sobre" ? `${rota("inicio", idioma)}#sobre` : p === "contato" ? "#contato" : rota(p, idioma));
@@ -63,11 +65,13 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
     <Font cssVariable="--f-cal-sans" preload />
     <Font cssVariable="--f-geist" preload={[{ weight: "400" }]} />
     <Font cssVariable="--f-geist-mono" />
+    <slot name="head" />
     {umami && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={PUBLIC_UMAMI_ID} />}
   </head>
   <body>
     <a class="pular" href="#conteudo">{tx("pular", idioma)}</a>
     <Icones />
+    <slot name="cabecalho">
     <header class="topo">
       <div class="envoltorio topo-dentro">
         <a class="marca" href={rota("inicio", idioma)}><abbr title="Emanuel Maestre">EM</abbr></a>
@@ -111,8 +115,9 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
         </div>
       </div>
     </dialog>
+    </slot>
 
-    <main id="conteudo" class:list={["envoltorio", classeMain]}>
+    <main id="conteudo" class:list={[!mainLargo && "envoltorio", classeMain]}>
       <slot />
     </main>
 

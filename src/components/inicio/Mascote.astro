@@ -1,0 +1,35 @@
+---
+// Mascote original: um bloquinho que se solta do cubo e vem ler o Sobre. A animação fica em scripts/inicio/mascote.ts.
+import type { Idioma } from "../../i18n/rotas";
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+---
+<div class="mascote" data-mascote aria-hidden="true">
+  <p class="mascote__balao" data-balao>{idioma === "pt" ? <>O currículo está<br />aqui embaixo</> : <>My resume is<br />right down here</>}</p>
+  <div class="mascote__arco" data-arco>
+    <svg class="mascote__corpo" data-corpo viewBox="0 0 120 150">
+      <g data-inclina>
+        <g class="mascote__membros" data-membros fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M44 100V134H36"></path>
+          <path d="M76 100V134H84"></path>
+          <path d="M18 74Q6 82 8 94"></path>
+          <path data-braco d="M102 74Q114 82 112 94"></path>
+        </g>
+        <path class="mascote__miolo" d="M60 14L102 38V86L60 110L18 86V38Z" stroke-width="8" stroke-linejoin="round"></path>
+        <g stroke-width="5" stroke-linejoin="round">
+          <path d="M60 18L94 37.5L60 57L26 37.5Z" fill="#ffc800" stroke="#ffc800"></path>
+          <path d="M21 45L56 65V103L21 83Z" fill="#2f5bff" stroke="#2f5bff"></path>
+          <path d="M99 45L64 65V103L99 83Z" fill="#ff2e88" stroke="#ff2e88"></path>
+        </g>
+        <g data-rosto>
+          <g data-olhos>
+            <circle cx="42" cy="72" r="14" fill="#fff"></circle><circle cx="78" cy="72" r="14" fill="#fff"></circle>
+            <g data-pupilas fill="#1b1b1b"><circle cx="42" cy="72" r="7"></circle><circle cx="78" cy="72" r="7"></circle>
+              <g fill="#fff"><circle cx="44.5" cy="69.5" r="2.2"></circle><circle cx="80.5" cy="69.5" r="2.2"></circle></g></g>
+          </g>
+          <path d="M53 93Q60 100 67 93" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"></path>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>

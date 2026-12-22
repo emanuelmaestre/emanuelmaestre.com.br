@@ -1,0 +1,6 @@
+---
+import { ilustracao } from "../../scripts/inicio/ilustracoes";
+interface Props { nome: string; class?: string }
+const { nome, class: classe } = Astro.props;
+---
+<svg class:list={["ilus", `ilus--${nome}`, classe]} viewBox="0 0 128 128" aria-hidden="true"><g class="ilus__corpo" set:html={ilustracao(nome)} /></svg>
