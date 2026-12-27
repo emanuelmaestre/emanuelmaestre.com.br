@@ -221,7 +221,7 @@ export function criarFundo(tela: HTMLCanvasElement, reduzido: boolean, loader = 
   let tempo = 0, ultimo = performance.now(), revelado = reduzido ? -1e9 : Infinity;
   // Os laços na página: caminho de ida, caminho espelhado, paradas da rolagem e a cabeça de cada laço (px andados).
   let rotas: ReturnType<typeof tracarCaminho>[] = [], paradas: number[] = [], respiro = 100;
-  let lacos: { comp: number; dados: Float32Array; temFrase: boolean }[] = [], ladoLetra = 4, letrasY = 0, forma = 0;
+  let lacos: { comp: number; dados: Float32Array; temFrase: boolean }[] = [], ladoLetra = 4, letrasY = 0, alturaFrase = 130, forma = 0;
   const cabeca = [0, 0, 0];
   let rolagem = 0, fimPagina = 0, impulso = 0, rolagemAnterior = scrollY;
 
@@ -348,7 +348,7 @@ export function criarFundo(tela: HTMLCanvasElement, reduzido: boolean, loader = 
     const c = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
     const familia = getComputedStyle(document.querySelector(".resto h2")!).fontFamily, frase = partes.join(" ");
     c.font = `100px ${familia}`;
-    const larg = Math.min(base.clientWidth, 940), corpo = Math.min((larg / c.measureText(frase).width) * 100, parseFloat(getComputedStyle(base).paddingBottom) * 0.62);
+    const larg = Math.min(base.clientWidth, 940), corpo = Math.min((larg / c.measureText(frase).width) * 100, alturaFrase * 0.62);
     const alto = Math.ceil(corpo * 1.5), g = limitar(corpo * 0.037, 2.1, 5.4), pontosDe: number[][] = [[], [], []];
     c.canvas.width = Math.ceil(larg);
     c.canvas.height = alto;
@@ -449,7 +449,10 @@ export function criarFundo(tela: HTMLCanvasElement, reduzido: boolean, loader = 
     const caixa = secoes[0].getBoundingClientRect(), margem = Math.max(4, caixa.left * 0.3);
     const ys = secoes.map((s) => s.getBoundingClientRect().top + scrollY + respiro * 0.46);
     const base = document.querySelector<HTMLElement>(".rodape-base");
-    letrasY = html.scrollHeight - (base ? parseFloat(getComputedStyle(base).paddingBottom) : respiro) / 2;
+    // A frase fica no alto do espaço vazio do rodapé; o que sobra embaixo é do botão do WhatsApp.
+    const vao = base ? parseFloat(getComputedStyle(base).paddingBottom) : respiro;
+    alturaFrase = Math.min(vao, Math.max(130, W * 0.17));
+    letrasY = html.scrollHeight - vao + alturaFrase / 2;
     rotas = [true, false].map((dir) => tracarCaminho(ys, letrasY, W, margem, Math.min(respiro * 0.42, 50), dir));
     // Cada parada é a rolagem em que o respiro está um pouco abaixo do meio da tela.
     paradas = [...ys.map((y) => y - H * 0.55), fimPagina].map((v) => limitar(v, 0, fimPagina));

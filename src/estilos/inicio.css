@@ -55,6 +55,8 @@ main ~ .rodape {
 main ~ .rodape { margin-top: 0; }
 /* Espaço no fim para os laços escreverem a frase (fundo.ts). */
 body:has(.bg) .rodape-base { padding-bottom: clamp(130px, 17vw, 230px); }
+/* No celular a frase ocupa a largura toda: fica acima do botão do WhatsApp. */
+@media (width <= 700px) { body:has(.bg):has(.wa-flutuante) .rodape-base { padding-bottom: 196px; } }
 
 html.com-loader { overflow: hidden; }
 
