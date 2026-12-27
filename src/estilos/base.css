@@ -746,15 +746,9 @@ a.hab-quadro { cursor: pointer; }
 .hab-quadro:is(.pairar, :focus-visible, .toca) { transform: translateY(-4px); border-color: var(--cor); box-shadow: 0 12px 24px -14px var(--cor); }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Entrada em sequência quando a grade aparece */
-  .hab-grade:not(.visivel) .hab { opacity: 0; }
-  .hab-grade.visivel .hab { animation: hab-entra 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-  .hab-grade.visivel .hab:nth-child(2) { animation-delay: 0.05s; } .hab-grade.visivel .hab:nth-child(3) { animation-delay: 0.1s; }
-  .hab-grade.visivel .hab:nth-child(4) { animation-delay: 0.15s; } .hab-grade.visivel .hab:nth-child(5) { animation-delay: 0.2s; }
-  .hab-grade.visivel .hab:nth-child(6) { animation-delay: 0.25s; } .hab-grade.visivel .hab:nth-child(7) { animation-delay: 0.3s; }
-  .hab-grade.visivel .hab:nth-child(8) { animation-delay: 0.35s; } .hab-grade.visivel .hab:nth-child(9) { animation-delay: 0.4s; }
-  .hab-grade.visivel .hab:nth-child(10) { animation-delay: 0.45s; } .hab-grade.visivel .hab:nth-child(11) { animation-delay: 0.5s; }
-  .hab-grade.visivel .hab:nth-child(12) { animation-delay: 0.55s; }
+  /* Entrada: um quadro por vez, na ordem (GradeHabilidades.astro). */
+  @media (scripting: enabled) { .hab:not(.entrou) { opacity: 0; } }
+  .hab.entrou { animation: hab-entra 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 
   /* Cada um com a sua animação */
   .hab-quadro:is(.pairar, :focus-visible, .toca) .hab-gira { animation: py-gira 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
@@ -788,20 +782,6 @@ a.hab-quadro { cursor: pointer; }
 @keyframes gh-acena { 25% { transform: rotate(-10deg); } 50% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
 @keyframes lc-resolve { 50% { transform: scale(0.85); } }
 @keyframes lc-ok { 0% { opacity: 1; stroke-dashoffset: 20; } 40% { opacity: 1; stroke-dashoffset: 0; } 80% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: 0; } }
-
-/* Carreira: lista com logo, cargo, empresa e período */
-.carreira-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; max-width: 760px; }
-.carreira-item { display: grid; gap: 14px; }
-.carreira-topo { display: grid; grid-template-columns: 44px 1fr auto; gap: 16px; align-items: center; }
-.carreira-item img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: #fff; }
-.carreira-texto p { margin: 0; }
-.carreira-cargo { font-weight: 700; }
-.carreira-empresa { color: var(--cor-apoio); }
-.carreira-periodo { margin: 0; font-family: var(--fonte-mono); color: var(--cor-apoio); white-space: nowrap; }
-@media (max-width: 520px) {
-  .carreira-topo { grid-template-columns: 44px 1fr; row-gap: 2px; }
-  .carreira-periodo { grid-column: 2; font-size: 0.875rem; }
-}
 
 .car-tique:first-child b { translate: 0 0; }
 .car-tique.hoje b { translate: -100% 0; }
@@ -1000,64 +980,6 @@ a.hab-quadro { cursor: pointer; }
 .gh-grade .gh-dia:hover { stroke: var(--cor-texto); stroke-width: 1.5; }
 .gh-legenda { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 10px; font: var(--fs-pequeno) var(--fonte-mono); color: var(--cor-apoio); }
 .gh-legenda span { margin: 0 4px; }
-@media (prefers-reduced-motion: no-preference) {
-  .gh-espera .gh-semana { opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s ease; }
-  .gh-visivel .gh-semana { opacity: 1; transform: none; }
-.gh-visivel .gh-semana[data-i="0"] { transition-delay: 0ms; }
-.gh-visivel .gh-semana[data-i="1"] { transition-delay: 12ms; }
-.gh-visivel .gh-semana[data-i="2"] { transition-delay: 24ms; }
-.gh-visivel .gh-semana[data-i="3"] { transition-delay: 36ms; }
-.gh-visivel .gh-semana[data-i="4"] { transition-delay: 48ms; }
-.gh-visivel .gh-semana[data-i="5"] { transition-delay: 60ms; }
-.gh-visivel .gh-semana[data-i="6"] { transition-delay: 72ms; }
-.gh-visivel .gh-semana[data-i="7"] { transition-delay: 84ms; }
-.gh-visivel .gh-semana[data-i="8"] { transition-delay: 96ms; }
-.gh-visivel .gh-semana[data-i="9"] { transition-delay: 108ms; }
-.gh-visivel .gh-semana[data-i="10"] { transition-delay: 120ms; }
-.gh-visivel .gh-semana[data-i="11"] { transition-delay: 132ms; }
-.gh-visivel .gh-semana[data-i="12"] { transition-delay: 144ms; }
-.gh-visivel .gh-semana[data-i="13"] { transition-delay: 156ms; }
-.gh-visivel .gh-semana[data-i="14"] { transition-delay: 168ms; }
-.gh-visivel .gh-semana[data-i="15"] { transition-delay: 180ms; }
-.gh-visivel .gh-semana[data-i="16"] { transition-delay: 192ms; }
-.gh-visivel .gh-semana[data-i="17"] { transition-delay: 204ms; }
-.gh-visivel .gh-semana[data-i="18"] { transition-delay: 216ms; }
-.gh-visivel .gh-semana[data-i="19"] { transition-delay: 228ms; }
-.gh-visivel .gh-semana[data-i="20"] { transition-delay: 240ms; }
-.gh-visivel .gh-semana[data-i="21"] { transition-delay: 252ms; }
-.gh-visivel .gh-semana[data-i="22"] { transition-delay: 264ms; }
-.gh-visivel .gh-semana[data-i="23"] { transition-delay: 276ms; }
-.gh-visivel .gh-semana[data-i="24"] { transition-delay: 288ms; }
-.gh-visivel .gh-semana[data-i="25"] { transition-delay: 300ms; }
-.gh-visivel .gh-semana[data-i="26"] { transition-delay: 312ms; }
-.gh-visivel .gh-semana[data-i="27"] { transition-delay: 324ms; }
-.gh-visivel .gh-semana[data-i="28"] { transition-delay: 336ms; }
-.gh-visivel .gh-semana[data-i="29"] { transition-delay: 348ms; }
-.gh-visivel .gh-semana[data-i="30"] { transition-delay: 360ms; }
-.gh-visivel .gh-semana[data-i="31"] { transition-delay: 372ms; }
-.gh-visivel .gh-semana[data-i="32"] { transition-delay: 384ms; }
-.gh-visivel .gh-semana[data-i="33"] { transition-delay: 396ms; }
-.gh-visivel .gh-semana[data-i="34"] { transition-delay: 408ms; }
-.gh-visivel .gh-semana[data-i="35"] { transition-delay: 420ms; }
-.gh-visivel .gh-semana[data-i="36"] { transition-delay: 432ms; }
-.gh-visivel .gh-semana[data-i="37"] { transition-delay: 444ms; }
-.gh-visivel .gh-semana[data-i="38"] { transition-delay: 456ms; }
-.gh-visivel .gh-semana[data-i="39"] { transition-delay: 468ms; }
-.gh-visivel .gh-semana[data-i="40"] { transition-delay: 480ms; }
-.gh-visivel .gh-semana[data-i="41"] { transition-delay: 492ms; }
-.gh-visivel .gh-semana[data-i="42"] { transition-delay: 504ms; }
-.gh-visivel .gh-semana[data-i="43"] { transition-delay: 516ms; }
-.gh-visivel .gh-semana[data-i="44"] { transition-delay: 528ms; }
-.gh-visivel .gh-semana[data-i="45"] { transition-delay: 540ms; }
-.gh-visivel .gh-semana[data-i="46"] { transition-delay: 552ms; }
-.gh-visivel .gh-semana[data-i="47"] { transition-delay: 564ms; }
-.gh-visivel .gh-semana[data-i="48"] { transition-delay: 576ms; }
-.gh-visivel .gh-semana[data-i="49"] { transition-delay: 588ms; }
-.gh-visivel .gh-semana[data-i="50"] { transition-delay: 600ms; }
-.gh-visivel .gh-semana[data-i="51"] { transition-delay: 612ms; }
-.gh-visivel .gh-semana[data-i="52"] { transition-delay: 624ms; }
-}
-
 /* Visor do currículo */
 .cv-visor { width: min(960px, 94vw); height: 92vh; padding: 0; border: 1px solid var(--cor-linha); border-radius: 12px; background: var(--cor-superficie); color: var(--cor-texto); }
 .cv-visor::backdrop { background: rgb(10 12 16 / 0.6); }
@@ -1174,72 +1096,11 @@ a.hab-quadro { cursor: pointer; }
 .trilha-texto .trilha-cert-falta { color: var(--cor-apoio); opacity: .55; text-decoration: none; cursor: default; font-weight: 500; }
 @media (hover: hover) { .trilha-texto .trilha-cert-falta:hover { color: var(--cor-apoio); } }
 
-/* Carreira com casos STAR */
-.carreira-lista { gap: 48px; }
-.carreira-sintese { margin: 0; padding-left: 60px; max-width: 68ch; color: var(--cor-texto); }
-.caso-titulo { font-weight: 600; }
-.caso-metrica { padding: 4px 10px; border-radius: 999px; font: 600 12.5px var(--fonte-mono); color: light-dark(#0E5A2A, #A7F3C4); background: light-dark(#E6F4EA, #10241A); white-space: nowrap; }
-.star { list-style: none; margin: 0; padding: 4px 16px 18px; display: grid; gap: 14px; position: relative; }
-.star::before { content: ""; position: absolute; left: 29px; top: 14px; bottom: 34px; width: 2px; background: linear-gradient(var(--cor-linha), var(--cor-link)); transform-origin: top; }
-.star li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; position: relative; }
-.star-letra { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; font: 700 13px var(--fonte-mono); color: var(--cor-link); background: var(--cor-fundo); border: 1.5px solid var(--cor-link); }
-.star-r .star-letra { color: #fff; background: var(--cor-link); }
-.star-rotulo { margin: 3px 0 2px; font: 12px var(--fonte-mono); color: var(--cor-apoio); text-transform: uppercase; letter-spacing: .06em; }
-.star-texto { margin: 0; max-width: 64ch; }
-.star-r .star-texto { font-weight: 600; }
-@media (prefers-reduced-motion: no-preference) {
+/* Aparecer ao rolar (scripts/aparecer.ts). */
+@media screen { .vai-aparecer { opacity: 0; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .pagina-topo > * { animation: aparece 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .pagina-topo > :nth-child(2) { animation-delay: 0.11s; }
+  .pagina-topo > :nth-child(n + 3) { animation-delay: 0.22s; }
 }
-@keyframes star-entra { from { opacity: 0; transform: translateY(8px); } }
-@keyframes star-linha { from { transform: scaleY(0); } }
-@keyframes star-pulso { 0% { box-shadow: 0 0 0 0 light-dark(rgba(65,105,225,.45), rgba(122,150,240,.5)); } 100% { box-shadow: 0 0 0 10px transparent; } }
-@media (max-width: 640px) {
-  .carreira-sintese { padding-left: 0; }
-  .star { padding: 2px 12px 16px; }
-  .star::before { left: 25px; }
-}
-
-/* Carreira: grade de casos e visor STAR */
-.casos-grade { list-style: none; margin: 0; padding: 0 0 0 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-.casos-grade > li { display: flex; }
-.caso-cartao { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 104px; padding: 14px 16px; text-align: left; font: inherit; color: var(--cor-texto); background: var(--cor-superficie); border: 1px solid var(--cor-linha); border-radius: 12px; cursor: pointer; transition: border-color .2s; }
-.caso-cartao:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
-.caso-cartao.tem-metrica { border-left: 3px solid light-dark(#1E8A47, #4ADE80); }
-.caso-numero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font: 600 15px var(--fonte-mono); }
-.caso-antes { color: var(--cor-apoio); text-decoration: line-through; text-decoration-thickness: 1px; }
-.caso-flecha { color: var(--cor-apoio); }
-.caso-depois { color: light-dark(#0E5A2A, #A7F3C4); }
-.caso-cartao .caso-titulo { line-height: 1.35; }
-.caso-abrir { margin-top: auto; font-size: 13.5px; font-weight: 600; color: var(--cor-link); }
-@media (hover: hover) { .caso-cartao:hover { border-color: var(--cor-link); } .caso-cartao.tem-metrica:hover { border-left-color: light-dark(#1E8A47, #4ADE80); } .caso-cartao:hover .caso-abrir { text-decoration: underline; } }
-.caso-visor { width: min(640px, 100vw - 24px); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--cor-linha); border-radius: 16px; background: var(--cor-superficie); color: var(--cor-texto); box-shadow: 0 30px 80px rgb(0 0 0 / .35); }
-.caso-visor[open] { display: grid; grid-template-rows: auto 1fr auto; }
-.caso-visor::backdrop { background: rgb(10 12 18 / .6); backdrop-filter: blur(4px); }
-html:has(.caso-visor[open]) { overflow: hidden; }
-.caso-visor-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 0 22px; }
-.caso-visor-contexto { margin: 0; font-size: 13.5px; color: var(--cor-apoio); }
-.caso-visor-botao { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--cor-texto); cursor: pointer; }
-.caso-visor-botao .icone { width: 20px; height: 20px; }
-.caso-visor-botao:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: -2px; }
-@media (hover: hover) { .caso-visor-botao:hover { background: light-dark(#EEF1F8, #1E2333); } }
-.caso-visor-ant .icone { transform: rotate(180deg); }
-.caso-visor-corpo { overflow-y: auto; padding: 2px 22px 16px; }
-.caso-visor-titulo { margin: 2px 0 10px; font-size: 22px; line-height: 1.25; }
-.caso-visor-corpo .caso-metrica { display: inline-block; margin: 0 0 14px; }
-.caso-visor-corpo .star { padding: 4px 0 0; }
-.caso-visor-corpo .star::before { left: 13px; }
-.caso-visor-nav { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-top: 1px solid var(--cor-linha); }
-.caso-visor-nav [data-pos] { font: 13px var(--fonte-mono); color: var(--cor-apoio); }
-@media (prefers-reduced-motion: no-preference) {
-  .caso-visor[open] { animation: star-entra .3s cubic-bezier(.2,.8,.2,1); }
-  .entra .star li { animation: star-entra .5s cubic-bezier(.2,.8,.2,1) both; }
-  .entra .star li:nth-child(2) { animation-delay: .08s; }
-  .entra .star li:nth-child(3) { animation-delay: .16s; }
-  .entra .star li:nth-child(4) { animation-delay: .26s; }
-  .entra .star::before { animation: star-linha .6s cubic-bezier(.2,.8,.2,1) both; }
-  .entra .star-r .star-letra { animation: star-pulso .6s .45s ease-out both; }
-}
-@media (max-width: 640px) {
-  .casos-grade { padding-left: 0; grid-template-columns: 1fr; }
-  .caso-cartao { min-height: 0; }
-  .caso-visor { width: 100vw; max-width: 100vw; margin: auto 0 0; max-height: 90dvh; border-radius: 16px 16px 0 0; }
-}
+@keyframes aparece { from { opacity: 0; translate: 0 24px; } }

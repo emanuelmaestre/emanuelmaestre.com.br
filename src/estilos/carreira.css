@@ -1,0 +1,97 @@
+/* Carreira na Home (um card com a trajetória) e página de casos (antes, depois e STAR). */
+.trajetoria, .caso { background: var(--cor-superficie); color: var(--cor-texto); border: 1px solid color-mix(in srgb, var(--cor-texto) 26%, transparent); border-radius: 24px; }
+.trajetoria { margin: 0; padding: 0 40px; list-style: none; }
+.trajetoria-empresa { display: grid; grid-template-columns: 1fr 2fr; gap: 24px 48px; padding: 36px 0; }
+.trajetoria-empresa + .trajetoria-empresa { border-top: 1px solid color-mix(in srgb, var(--cor-texto) 16%, transparent); }
+.trajetoria-marca { display: flex; align-items: center; align-self: start; gap: 16px; }
+.trajetoria-marca img { flex: none; width: 56px; height: 56px; object-fit: contain; border-radius: 14px; background: #fff; }
+.trajetoria-marca h3 { margin: 0; font: 400 22px/1.2 var(--fonte-titulo); text-wrap: balance; }
+.trajetoria-cargos { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.trajetoria-cargos li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 8px 24px; }
+.trajetoria-cargos p { margin: 0; }
+.carreira-cargo { margin: 0; font: 400 22px/1.2 var(--fonte-titulo); }
+.trajetoria-periodo { color: var(--cor-apoio); font: 500 14px/1.4 var(--mono, monospace); white-space: nowrap; }
+.trajetoria-sintese { grid-column: 1 / -1; max-width: 62ch; }
+
+/* Link dos casos, no estilo do "Certificado". A estrela lembra o nome do método (STAR). */
+.botao-star { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; padding-right: 12px; border-radius: 6px; color: light-dark(#2f5bff, #8fa8ff); font: 600 16px/1.2 var(--fonte-texto); text-decoration: none; }
+.botao-star__estrela { flex: none; width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.botao-star__nome { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.botao-star:focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .botao-star__estrela { transition: rotate 0.5s cubic-bezier(0.3, 1.5, 0.5, 1), scale 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .botao-star:hover .botao-star__estrela { rotate: 72deg; scale: 1.15; }
+}
+
+.casos { display: grid; gap: 16px; margin-top: 24px; }
+/* Título e o que foi feito à esquerda; Antes e Depois lado a lado à direita. */
+.caso { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0 16px; padding: 24px 24px 24px 40px; }
+.caso p { margin: 0; line-height: 1.5; }
+.caso-cabeca { padding: 8px 32px 8px 0; }
+.caso-onde { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.caso-onde img, .casos-indice img { flex: none; width: 36px; height: 36px; object-fit: contain; border-radius: 9px; background: #fff; }
+.casos-indice img { width: 28px; height: 28px; border-radius: 7px; }
+.caso .caso-empresa { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.caso .caso-area { margin-top: 2px; color: var(--cor-apoio); font-size: 14px; line-height: 1.3; }
+.caso-titulo { margin: 0; font: 400 26px/1.2 var(--fonte-titulo); text-wrap: balance; }
+.caso-lado { padding: 20px 24px; border-radius: 14px; background: color-mix(in srgb, var(--cor-texto) 5%, transparent); }
+.caso-depois { --cor-valor: light-dark(#0b8043, #3ddc84); background: color-mix(in srgb, var(--cor-valor) 9%, transparent); }
+.caso .caso-rotulo { font-size: 14px; font-weight: 600; }
+.caso .caso-valor { display: grid; gap: 6px; margin-top: 12px; }
+.caso-valor strong { color: var(--cor-valor, var(--cor-apoio)); font: 400 44px/1.1 var(--fonte-titulo); }
+.caso-valor span { font-size: 14px; line-height: 1.4; }
+.caso-frase strong { font-size: 24px; line-height: 1.2; text-wrap: balance; }
+.caso .caso-nota { grid-column: 1 / -1; margin-top: 16px; color: var(--cor-apoio); font-size: 13px; line-height: 1.45; }
+
+/* Página de casos */
+.casos-indice { margin-top: 40px; }
+.casos-indice ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in srgb, var(--cor-texto) 16%, transparent); }
+.casos-indice li { border-bottom: 1px solid color-mix(in srgb, var(--cor-texto) 16%, transparent); }
+.casos-indice a { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 8px 0; color: var(--cor-texto); text-decoration: none; }
+.casos-indice a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.casos-grupo { margin-top: 64px; scroll-margin-top: -24px; }
+.casos-grupo h2 { margin: 0; font: 400 28px/1.15 var(--fonte-titulo); }
+.casos-grupo .trajetoria-marca p { margin: 4px 0 0; color: var(--cor-apoio); }
+.caso { scroll-margin-top: 24px; }
+.caso-star { grid-column: 1 / -1; margin: 28px 16px 8px 0; }
+.caso-star div { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 8px 24px; padding: 16px 0; border-top: 1px solid color-mix(in srgb, var(--cor-texto) 16%, transparent); }
+.caso-star dt { display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.star-letra { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--cor-fundo); background: var(--cor-texto); font: 400 20px/1 var(--fonte-titulo); }
+.star-r .star-letra { color: light-dark(#fff, #0b2416); background: light-dark(#0b8043, #3ddc84); }
+.caso-star dd { margin: 0; max-width: 72ch; line-height: 1.55; }
+.casos-fim { display: flex; flex-wrap: wrap; gap: 12px; margin: 40px 0 0; }
+
+@media (700px <= width < 1000px) {
+  .trajetoria { padding: 0 28px; }
+  .trajetoria-empresa { gap: 20px 32px; }
+  .caso { grid-template-columns: 1fr 1fr; padding: 28px; }
+  .caso-cabeca { grid-column: 1 / -1; padding: 0 0 20px; }
+}
+@media (width < 700px) {
+  .trajetoria { padding: 0 16px; }
+  .trajetoria, .caso { border-radius: 16px; }
+  .trajetoria-empresa { grid-template-columns: 1fr; gap: 20px; padding: 24px 0; }
+  .trajetoria-marca { gap: 14px; }
+  .trajetoria-marca img { width: 48px; height: 48px; border-radius: 12px; }
+  .trajetoria-marca h3, .carreira-cargo { font-size: 20px; }
+  .trajetoria-cargos { gap: 24px; }
+  .trajetoria-cargos li { grid-template-columns: 1fr; gap: 4px; }
+  .trajetoria-sintese { margin-top: 4px; }
+  .casos { gap: 12px; }
+  .caso { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; padding: 20px 16px 16px; }
+  .caso-cabeca { grid-column: 1 / -1; padding: 0 0 16px; }
+  .caso-titulo { font-size: 22px; }
+  .caso-lado { padding: 12px; border-radius: 12px; }
+  .caso .caso-valor { gap: 4px; margin-top: 6px; }
+  .caso-valor strong { font-size: clamp(25px, 7.6vw, 36px); }
+  .caso-valor span { font-size: 13px; }
+  .caso-frase strong { font-size: clamp(15px, 4.7vw, 18px); }
+  .caso .caso-nota { margin-top: 12px; }
+  .casos-indice { margin-top: 28px; }
+  .casos-grupo { margin-top: 48px; }
+  .casos-grupo h2 { font-size: 24px; }
+  .star-letra { width: 32px; height: 32px; border-radius: 10px; font-size: 17px; }
+  .caso-star { margin: 20px 0 0; }
+  .caso-star div { grid-template-columns: 1fr; padding: 12px 0; }
+  .casos-fim .botao { flex: 1 1 100%; }
+}

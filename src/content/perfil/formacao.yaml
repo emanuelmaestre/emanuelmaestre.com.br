@@ -4,7 +4,7 @@
   ordem: 1
   curso: { pt: "Pós-graduação em IA e Automação", en: "Postgraduate specialization in AI and Automation" }
   instituicao: "Faculdade de Tecnologia Rocketseat"
-  logo: "rocketseat.png"
+  logo: "rocketseat.svg"
   detalhe: { pt: "360 h", en: "360 hours" }
   periodo: { pt: "2026", en: "2026" }
   resumo: { pt: "pós em IA e Automação (2026)", en: "postgraduate specialization in AI and Automation (2026)" }

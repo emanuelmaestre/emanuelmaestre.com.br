@@ -27,6 +27,7 @@ Resumo: site estático em Astro, hospedado na Vercel, sem servidor e sem banco d
 | JavaScript e TypeScript | sem pacote | Menu, copiar e-mail, troca de tema e demais interações |
 | View Transitions | já vem com o Astro | Transições entre páginas |
 | API de fontes do Astro | já vem com o Astro | Baixa Cal Sans (OFL, a fonte de títulos do cal.com), Geist e Geist Mono no build, serve do próprio domínio e gera fontes de reserva com métricas ajustadas |
+| motion | 15.0.3 | Molas do card de Contribuições e dos casos da Carreira (pedido do Emanuel). Conferida no npm e instalada em 26/12/2026. Entram só `spring` e `springValue`, baixados quando o card se aproxima da tela |
 | three | 0.187.0 | Entra apenas se o conceito visual aprovado pedir WebGL |
 | simple-icons | 16.41.0 | Ícones de GitHub, LeetCode, Duolingo, WhatsApp e tecnologias. O LinkedIn não está no Simple Icons; o ícone dele vem do kit oficial de marca do LinkedIn |
 
@@ -82,7 +83,6 @@ Os termos da Vercel restringem o plano Hobby a uso pessoal e não comercial. Com
 
 - Tailwind CSS 4.3.5: o design system autoral fica mais limpo em CSS nativo com tokens. Pode voltar se Emanuel preferir.
 - GSAP 3.15.1 (proposta da Etapa 06): nos wireframes, toda a animação coube em CSS e num canvas pequeno. Volta se alguma animação futura precisar.
-- Motion 15.0.3: mesmo motivo da GSAP.
 - Next.js: o site não precisa de servidor.
 - @astrojs/vercel 12.0.2: sem formulário, o site não tem rota de servidor, e a documentação do Astro diz que site estático vai para a Vercel sem adaptador. Volta se o site usar rotas sob demanda ou a otimização de imagens da Vercel.
 - Astro Actions, Resend e Cloudflare Turnstile: só serviam ao formulário, que saiu.

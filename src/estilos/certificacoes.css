@@ -1,0 +1,184 @@
+/* Certificações: face 3x3 sobre o papel do site. */
+.resto:has(.certificacoes) { overflow-x: clip; }
+
+.certificacoes {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+}
+
+.face {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.peca {
+  /* Preto e branco; cor só no selo, no link do certificado e nos logos. */
+  --sobre: var(--ink);
+  --azul: light-dark(#2f5bff, #8fa8ff);
+  --verde: light-dark(#0b8043, #3ddc84);
+  --desenho: 68px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 146px;
+  padding: 12px 14px;
+  border: 2px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 6px;
+  color: var(--sobre);
+  background: light-dark(#fff, #1f1f1f);
+  font-family: var(--sans);
+  transition: translate 0.18s ease-out, box-shadow 0.18s ease-out;
+}
+
+.peca--andamento { border-style: dashed; border-color: color-mix(in srgb, var(--ink) 38%, transparent); }
+
+.peca > :not(.peca__marca) { position: relative; }
+
+.peca__tipo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 22px; margin: 0; font: 500 11.5px/1.5 var(--mono); }
+.peca__tipo .selo-ok, .peca__tipo .selo-andamento { z-index: 2; margin: 0 0 0 -6px; color: inherit; }
+.peca__tipo .selo-ok { color: var(--verde); }
+.peca__tipo .selo-ok .capelo-topo { fill: none; }
+
+.peca__titulo { max-width: calc(100% - var(--desenho) - 8px); margin: 4px 0 2px; font: 400 18px / 1.15 var(--f-cal-sans), var(--sans); letter-spacing: 0.005em; text-wrap: balance; }
+.peca__casa { max-width: calc(100% - var(--desenho) - 4px); margin: 0; font-size: 13px; line-height: 1.35; text-wrap: balance; }
+.peca__casa { color: var(--cor-apoio); }
+
+.peca__pe { display: flex; align-items: center; gap: 9px; margin-top: auto; padding-top: 8px; }
+.peca__icone { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Logo da instituição no canto. No escuro ele ganha um fundo branco. */
+.peca__marca { position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: var(--desenho); height: var(--desenho); overflow: hidden; border-radius: 8px; background: light-dark(transparent, #fff); pointer-events: none; }
+.peca__marca img { width: 84%; height: 84%; object-fit: contain; }
+/* Arquivos com margem em branco dentro da imagem. */
+.peca__marca--descomplica img { scale: 1.75; }
+.peca__marca--senai img { width: 112%; max-width: none; }
+
+.peca__cert { min-height: 44px; margin-block: -8px; padding: 0; border: 0; color: var(--azul); background: none; font: 600 13px/1.2 var(--sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.peca__cert--falta { display: inline-flex; align-items: center; color: var(--cor-apoio); font-weight: 500; text-decoration: none; cursor: default; }
+
+/* A peça inteira abre o certificado. */
+.peca--abre .peca__pe { position: static; }
+.peca--abre .peca__cert::after { content: ""; position: absolute; inset: -2px; border-radius: 6px; }
+.peca__cert:focus-visible { outline: none; }
+.peca__cert:focus-visible::after { outline: 3px solid var(--cor-foco); outline-offset: 3px; }
+
+@media (hover: hover) {
+  .peca--abre:hover { z-index: 3; translate: -4px -4px; box-shadow: 6px 6px 0 var(--ink); }
+}
+
+/* Entrada: as peças chegam soltas e encaixam, como as do cubo. */
+.face.solta .peca { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--giro)); }
+.face.encaixa .peca { transition: transform 0.75s cubic-bezier(0.2, 0.9, 0.25, 1) var(--espera), opacity 0.25s var(--espera), translate 0.18s ease-out, box-shadow 0.18s ease-out; }
+
+/* Tablet: formação em duas colunas, cursos em três e depois dois. */
+@media (width < 1000px) {
+  .face { grid-template-columns: repeat(6, 1fr); }
+  .peca { grid-column: span 3; }
+  .peca--livre { grid-column: span 2; --desenho: 60px; }
+  .peca--livre:nth-last-child(-n + 2) { grid-column: span 3; }
+}
+
+/* Celular: duas colunas de peças compactas; a última fecha a grade na largura toda. */
+@media (width < 640px) {
+  .face { gap: 8px; }
+  .peca, .peca--livre, .peca--livre:nth-last-child(-n + 2) { grid-column: span 3; min-height: 128px; padding: 9px 10px; --desenho: 38px; }
+  .peca:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 100px; }
+  .peca__tipo { display: grid; grid-template-columns: auto 1fr; gap: 0; min-height: 0; font-size: 10.5px; line-height: 1.45; }
+  .peca__tipo > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
+  .peca__tipo .selo-ok, .peca__tipo .selo-andamento { align-self: center; justify-self: start; height: 15px; margin: 0 0 0 4px; }
+  .peca__tipo .selo-ok .icone, .peca__tipo .selo-andamento .icone { display: block; width: 15px; height: 15px; }
+  .peca__titulo { max-width: none; margin: 5px 0 3px; font-size: 15.5px; }
+  .peca__casa { max-width: none; font-size: 12px; line-height: 1.3; }
+  .peca__pe { gap: 6px; padding-top: 10px; }
+  .peca__icone { width: 20px; height: 20px; }
+  .peca__marca { right: 8px; bottom: 9px; border-radius: 6px; }
+  .peca__cert { font-size: 12px; }
+}
+
+@media (width < 350px) { .peca, .peca--livre, .peca--livre:nth-last-child(-n + 2) { --desenho: 28px; } .peca__icone { width: 17px; height: 17px; } .peca__pe { gap: 4px; } }
+
+/* ---------- Cordilheira (só no computador) ---------- */
+
+.monte { display: none; }
+
+@media (width >= 940px) {
+  .monte { --andar: 80px; position: relative; display: block; margin: 0 0 14px; padding-top: 150px; }
+  .certificacoes .m-silhueta path { fill: var(--papel); }
+  .certificacoes .m-linhas path, .certificacoes .m-silhueta path { animation: none; }
+
+  .monte__pinos { position: absolute; inset: 150px 0 0; margin: 0; padding: 0; list-style: none; container-type: size; }
+
+  /* A caixa do pino vai da crista até a placa; o que está abaixo da crista fica cortado. */
+  .pino { --alt: calc((var(--y) - 22) * 1cqh + var(--n) * var(--andar) + 8px); position: absolute; left: calc(var(--x) * 1%); bottom: calc((100 - var(--y)) * 1%); width: 0; height: var(--alt); clip-path: inset(-120px -260px 0); }
+  .pino:not([style]) { display: none; }
+  .pino__sobe { position: absolute; left: 0; bottom: 0; width: 0; height: 100%; }
+  .pino__risco { position: absolute; left: -1px; top: 0; bottom: -40px; width: 2px; background: #f0322b; }
+
+  .placa { position: absolute; bottom: 100%; left: 0; display: flex; align-items: center; gap: 8px; width: max-content; max-width: min(210px, 18.4cqw); min-height: 44px; padding: 5px 10px 5px 6px; border: 2px solid light-dark(#cfcdc8, #444); border-radius: 6px; translate: -50% 0; color: var(--ink); background: light-dark(#fff, #1f1f1f); font-family: var(--sans); text-decoration: none; }
+  .pino:first-child .placa { translate: -34% 0; }
+  .pino:last-child .placa { translate: -62% 0; }
+  .placa__logo { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; background: #fff; }
+  .placa__logo img { width: 18px; height: 18px; object-fit: contain; }
+  .placa__logo--descomplica img { scale: 1.6; }
+  .placa__logo--senai img { scale: 1.45; }
+  .placa__texto { display: grid; }
+  .placa__nome { font-size: 12px; text-wrap: balance; font-weight: 600; line-height: 1.2; }
+  .placa__data { font: 500 10.5px/1.4 var(--mono); white-space: nowrap; }
+  .placa:focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+  .pino:has(.placa:is(:hover, :focus-visible)) { z-index: 3; }
+
+  .peca { scroll-margin-top: 110px; }
+}
+
+@media (width >= 940px) and (prefers-reduced-motion: no-preference) {
+  /* Antes de aparecer: placas atrás da montanha. */
+  .monte.espera .pino__sobe { transform: translateY(calc(var(--alt) + 90px)); }
+  .monte.espera .cordilheira { clip-path: inset(0 100% 0 0); }
+  .monte.sobe .cordilheira { animation: monte-abre 0.9s cubic-bezier(0.3, 0, 0.2, 1) both; }
+  .monte.sobe .pino__sobe { animation: pino-sobe 0.72s calc(0.25s + var(--i) * 0.13s) both; }
+  .monte.sobe .placa { animation: placa-amassa 0.72s calc(0.25s + var(--i) * 0.13s) both; transform-origin: 50% 100%; }
+  .placa:hover { animation: placa-pula 0.42s !important; }
+  .peca:target { animation: peca-chama 0.6s 0.35s; }
+}
+
+@keyframes monte-abre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Sobe rápido, passa do ponto, encaixa e dá dois pulinhos menores. */
+@keyframes pino-sobe {
+  0% { transform: translateY(calc(var(--alt) + 90px)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  42% { transform: translateY(-20px); animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.5); }
+  60% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+  74% { transform: translateY(-8px); animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.5); }
+  88% { transform: translateY(0); animation-timing-function: ease-out; }
+  94% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes placa-amassa {
+  0%, 42% { transform: scale(0.96, 1.06); }
+  60% { transform: scale(1.07, 0.88); }
+  74% { transform: scale(0.99, 1.03); }
+  88% { transform: scale(1.03, 0.95); }
+  100% { transform: none; }
+}
+
+@keyframes placa-pula {
+  40% { transform: translateY(-7px); }
+  70% { transform: translateY(0) scale(1.04, 0.94); }
+  100% { transform: none; }
+}
+
+@keyframes peca-chama {
+  35% { transform: translateY(-14px); }
+  65% { transform: translateY(0) scale(1.02, 0.97); }
+  82% { transform: translateY(-4px); }
+}
+
+/* ---------- Blocos antes do rodapé ---------- */
+
+.mare { position: absolute; inset: auto 0 0; width: 100%; height: var(--e-secao); pointer-events: none; }

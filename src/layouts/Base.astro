@@ -38,6 +38,7 @@ const menu: ItemMenu[] = ["projetos"];
 const nomeMenu: Record<ItemMenu, string> = {
   inicio: tx("menuInicio", idioma),
   projetos: tx("menuProjetos", idioma),
+  casos: tx("menuCasos", idioma),
   sobre: tx("menuSobre", idioma),
   curriculo: tx("menuCurriculo", idioma),
   contato: tx("menuContato", idioma),
@@ -60,8 +61,8 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
     </script>
     <Seo titulo={titulo} descricao={descricao} idioma={idioma} caminhos={caminhos} jsonLd={jsonLd} semIndice={semIndice} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#171A21" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F2F1ED" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
     <Font cssVariable="--f-cal-sans" preload />
     <Font cssVariable="--f-geist" preload={[{ weight: "400" }]} />
     <Font cssVariable="--f-geist-mono" />
@@ -156,6 +157,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
           <div>
             <p class="leitura">{tx("rodapeSite", idioma)}</p>
             <ul>
+              <li><a href={rota("casos", idioma)}><Icone nome="experiencia" class="rodape-ic" />{tx("menuCasos", idioma)}</a></li>
               <li><a href={rota("curriculo", idioma)}><Icone nome="baixar" class="rodape-ic" />{tx("menuCurriculo", idioma)}</a></li>
               <li><a href={rota("privacidade", idioma)}><Icone nome="validar" class="rodape-ic" />{tx("privacidade", idioma)}</a></li>
               <li><a href={PERFIS.codigo} target="_blank" rel="noopener"><Icone nome="codigo" class="rodape-ic" />{tx("codigoDoSite", idioma)}<Icone nome="externo" /><span class="so-leitor"> ({aba})</span></a></li>
@@ -175,6 +177,7 @@ const umami = import.meta.env.PROD && PUBLIC_UMAMI_ID;
       import "../scripts/menu";
       import "../scripts/contato";
       import "../scripts/offline";
+      import "../scripts/aparecer";
     </script>
   </body>
 </html>

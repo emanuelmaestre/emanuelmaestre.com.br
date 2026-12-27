@@ -74,3 +74,61 @@ Lighthouse (celular): acessibilidade 100, boas práticas 100. Os links de ação
 ## 22/12/2026: abertura nova na Home
 
 A Home ganhou uma abertura animada, o hero com ondas e cubo desenhados pelo Emanuel e um Sobre mais curto. Um mascote provisório chegou a entrar e saiu no mesmo dia, a pedido do Emanuel. Na frase do slogan, "meu código" é digitado entre chaves, em fonte de código. Currículo e WhatsApp formam um grupo só nas duas primeiras telas. Do Sobre para baixo nada mudou, e as outras páginas seguem com o cabeçalho antigo. A abertura aparece uma vez por visita, pode ser pulada com clique ou tecla e não aparece em links para uma seção, para quem vai contratar não esperar toda vez. O texto do Sobre foi encurtado e a cidade ficou só no rodapé. Com movimento reduzido, as animações ficam paradas. Testes: 12 unitários e 72 de ponta a ponta passaram. Motivo: pedido do Emanuel.
+
+## 26/12/2026: Carreira só com casos de tecnologia (prévia)
+
+Dos 18 casos STAR, ficaram 5: agente de IA no atendimento, sistema próprio de ferramentas, agente de prospecção, pedido automático de avaliação no Google e backups na nuvem. São os que mostram tecnologia resolvendo problema da empresa, nas áreas que o Emanuel procura. Os três cargos continuam, com a síntese de cada um. Os outros 13 casos estão no commit 05437e6.
+
+O visor saiu: as quatro etapas ficam no próprio card, com o Resultado já aberto. Cada etapa tem um desenho em pontos (`src/scripts/casos-formas.ts`). Onde há número confirmado, cada ponto vale uma unidade: 130 contatos e 243 avaliações. Motivo: pedido do Emanuel, para o recrutador ver primeiro o que conta para a vaga.
+
+Depois, no mesmo dia: a seção ganhou uma linha do tempo de 2011 a 2026, com a largura de cada faixa igual ao período, e os cargos passaram a ficar agrupados por empresa (Gerente e Assistente juntos na Padrão Prático). Os três casos sem número mostram o antes e depois em palavras, só com fatos já confirmados. Estimativa sem confirmação do Emanuel não entra (regra 2).
+
+Em 27/12/2026, a linha do tempo em pontos saiu, porque repetia os cargos que apareciam logo abaixo. Um card só reúne as duas empresas, os três cargos, os períodos e as sínteses. Os cinco casos vêm depois, juntos, e cada um diz a empresa onde aconteceu. As abas S, T, A e R e os desenhos em pontos também saíram: cada caso mostra o que ele fez, em até duas frases curtas, e o Antes e o Depois lado a lado, sem precisar clicar. O código dos desenhos em `prototipos/carreira-pontos/`. Motivo: pedido do Emanuel, para o entrevistador entender de uma vez.
+
+## 27/12/2026: página de casos (prévia)
+
+A Carreira ganhou o botão "Ver os casos completos", que abre `/casos/` (`/en/cases/`). A página traz os 5 casos de tecnologia com o STAR inteiro, sem abas, e um índice no topo. Serve ao entrevistador e tem título e descrição próprios para busca. Para ATS quase não muda, porque esses filtros leem o currículo. Os outros 13 casos ficam de fora. Motivo: pedido do Emanuel.
+
+No mesmo dia, os casos saíram da Home. Cada cargo com casos tem um link azul com uma estrela e a palavra STAR, no estilo do "Certificado" (opção 4 de 10, em `prototipos/botao-star/`), no lugar do botão azul. Na página, os casos ficam agrupados por cargo, com o logo da empresa em cada um e as letras S, T, A e R em destaque. O Assistente não tem link porque não tem caso de tecnologia.
+
+## 27/12/2026: abertura, fade in, títulos e nuvem (prévia)
+
+A abertura (tela preta) volta a aparecer sempre que alguém entra no site ou recarrega a Home. Antes era uma vez por visita, e um link com seção já gastava essa vez. Ela continua fora dos links para uma seção e da navegação interna, para não atrasar quem vai contratar.
+
+Os blocos abaixo da dobra aparecem subindo com a rolagem em todas as páginas (`src/scripts/aparecer.ts`). Ficam de fora as partes que já têm entrada própria. Cada bloco leva 1,1 s, e os quadros das Habilidades entram um por vez.
+
+Os títulos dos casos têm no máximo três palavras. O caso das avaliações não usa "automáticas", para não parecer avaliação falsa.
+
+O caso da Keiji Nissan compara gasto anual: cerca de R$ 25 mil em fitas e cerca de R$ 300 por TB na nuvem (R$ 25 por mês x 12, conta do Glacier na seção de 26/12/2026). A AWS foi a referência porque tinha 31% do mercado mundial no primeiro trimestre de 2016 (Synergy Research). São preços de referência: a nuvem que a empresa contratou e o volume não foram confirmados, e a nota do card diz isso. Motivo: pedidos do Emanuel.
+
+## 26/12/2026: cubo removido da abertura (prévia)
+
+O cubo 3x3 saiu do fundo da Home e da tela de carregamento, a pedido do Emanuel. Ficam as três ondas, o computador e o chip.
+
+## 26/12/2026: valor estimado no caso dos backups (prévia)
+
+A pedido do Emanuel, o caso dos backups mostra em reais o gasto com fitas. Dados dele: fitas HP, cada uma servia para um dia, troca manual todo dia. Conta: cerca de 250 dias úteis por ano x cerca de R$ 100 por fita = cerca de R$ 25 mil por ano. Ele confirmou que a empresa comprava pacotes e usava uma fita nova por dia. Ele não lembra o modelo.
+
+Base do preço: edital do Pregão 05/2012 da PGFN, com médias de R$ 92,90 (LTO-3) e R$ 111,80 (LTO-4), e ata 001/2015 da Secretaria de Fazenda do DF, com R$ 89,69 por fita LTO-5 em 12/02/2016, num registro de 3.000 unidades. O padrão LTO tinha 96% do mercado de fitas em 2014 (SCCG, via StorageNewsletter), por isso serviu de referência. R$ 100 fica no meio dos preços encontrados, e pacote pequeno costuma sair mais caro por unidade do que 3.000 fitas.
+
+O card diz que é estimativa, mostra a conta e avisa que não inclui a nuvem. Não usa a palavra "economia" porque o custo real da nuvem não foi confirmado.
+
+Preço da nuvem, a pedido do Emanuel: referência do Amazon Glacier, US$ 0,007 por GB por mês nos Estados Unidos (tabela da AWS arquivada em 20/03/2016 no Wayback Machine) x 1.024 GB x R$ 3,4833 (dólar médio de 2016, Banco Central, série 3694) = cerca de R$ 25 por mês por TB, sem impostos, requisições nem recuperação de arquivos. O Glacier só chegou a São Paulo em novembro de 2018. A primeira versão usava o Amazon S3 em São Paulo (cerca de R$ 145); mudou porque ele pediu a opção mais indicada e barata para backup. Ele não sabe qual nuvem a Keiji Nissan contratou nem o volume guardado, então o card só compara preços: não diz que foi a AWS e não mostra economia líquida.
+
+A Tarefa dizia que a nuvem custaria mais. A frase saiu porque ele contou que o objetivo era acabar com a troca manual das fitas.
+
+Cores das métricas: cinza no antes e verde no depois. O vermelho foi testado e ficou de fora, porque fazia os números de antes parecerem erro.
+
+## 27/12/2026: um fundo só no site inteiro (prévia)
+
+Pedido do Emanuel: depois do Sobre o fundo mudava e o site perdia a unidade. Havia três fundos: papel com textura e ondas na abertura, papel liso nas Certificações e branco das Habilidades em diante (no escuro, um preto azulado).
+
+- O papel da abertura (`#F2F1ED` no claro, `#171717` no escuro) virou o fundo de todas as páginas, em `tokens.css`. Os cards continuam brancos no claro e um tom acima no escuro. O cinza de apoio e o verde de sucesso escureceram um pouco para manter o contraste.
+- Na Home, a textura fica fixa atrás de tudo. Depois do Sobre, as três ondas viram três laços que descem a página com a rolagem: atravessam o espaço vazio acima de cada título, descem pela margem lateral e entram na seção seguinte pelo outro lado. Assim não passam atrás dos cards nem do texto.
+- No fim da página os pontinhos dos laços escrevem "{ meu código }" (em inglês, "{ my code }"), a frase da abertura.
+- Os blocos entre as seções saíram, a pedido do Emanuel. Ficaram só antes do rodapé.
+- O caso de backup cita a AWS pelo nome. É a referência de preço da época; o provedor usado pela Keiji Nissan não foi confirmado.
+
+## 27/12/2026: publicação
+
+O Emanuel aprovou a prévia e pediu para publicar. Vão para o site as Certificações, Habilidades, Contribuições e Carreira novas, a página de casos, o fade in, o fundo único e os laços. Ficam fora do repositório os protótipos, o mascote e o material de referência.

@@ -1,10 +1,12 @@
 export const PAGINAS = [
   { caminho: "/", lang: "pt-BR" },
   { caminho: "/projetos/", lang: "pt-BR" },
+  { caminho: "/casos/", lang: "pt-BR" },
   { caminho: "/curriculo/", lang: "pt-BR" },
   { caminho: "/privacidade/", lang: "pt-BR" },
   { caminho: "/en/", lang: "en" },
   { caminho: "/en/projects/", lang: "en" },
+  { caminho: "/en/cases/", lang: "en" },
   { caminho: "/en/resume/", lang: "en" },
   { caminho: "/en/privacy/", lang: "en" },
 ];

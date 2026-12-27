@@ -3,6 +3,7 @@
 // cada um com uma animação ligada ao que a tecnologia é. Só itens de src/content/perfil/habilidades.yaml.
 import { porIdioma } from "../i18n/textos";
 import type { Idioma } from "../i18n/rotas";
+import "../estilos/habilidades.css";
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const N = porIdioma({
@@ -23,11 +24,20 @@ const itens: { id: string; nome: string; cor: string; href?: string }[] = [
   { id: "git", nome: N.git, cor: "#F05032" },
   { id: "github", nome: N.github, cor: "var(--cor-texto)" },
 ];
+// Retícula de pontos no canto do quadro: grandes no alto à direita, sumindo em direção ao centro.
+const LADO = 20;
+const pontos = Array.from({ length: LADO * LADO }, (_, k) => {
+  const [c, l] = [k % LADO, Math.floor(k / LADO)];
+  const x = (c + 0.5 + (l % 2) / 2) * (100 / LADO), y = (l + 0.5) * (100 / LADO);
+  return { x, y, r: 2.7 * (1 - Math.hypot(100 - x, y) / 82) };
+}).filter((p) => p.r > 0.25).map((p) => `M${(p.x - p.r).toFixed(1)} ${p.y.toFixed(1)}a${p.r.toFixed(2)} ${p.r.toFixed(2)} 0 1 0 ${(p.r * 2).toFixed(2)} 0a${p.r.toFixed(2)} ${p.r.toFixed(2)} 0 1 0 ${(-p.r * 2).toFixed(2)} 0`).join("");
 ---
-<ul class="hab-grade" data-hab>
+<svg class="hab-molde" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="hab-reticula" viewBox="0 0 100 100"><path d={pontos} /></symbol></svg>
+<ul class="hab-grade plana" data-hab>
   {
     itens.map((h) => {
-      const desenho = (
+      const desenho = (<>
+        <svg class="hab-pontos" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#hab-reticula" /></svg>
         <svg class="hab-svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
           {h.id === "python" && (
             <g transform="translate(10 10) scale(1.1667)">
@@ -93,7 +103,8 @@ const itens: { id: string; nome: string; cor: string; href?: string }[] = [
             <path class="hab-ok" d="M30 36 l3 3 6 -7" />
           </>)}
         </svg>
-      );
+        <span class="hab-nome" aria-hidden="true">{h.nome}</span>
+      </>);
       return (
         <li class:list={["hab", `hab-${h.id}`]} data-nome={h.nome} data-id={h.id} data-area={["ia", "agentes", "claude", "codex", "automacao", "dados"].includes(h.id) ? "b" : "a"}>
           {h.href ? (
@@ -107,7 +118,7 @@ const itens: { id: string; nome: string; cor: string; href?: string }[] = [
   }
 </ul>
 <script>
-  // Toque no celular repete a animação; a grade entra em sequência quando aparece na tela
+  // Toque no celular repete a animação; os quadros entram um por vez quando aparecem na tela
   for (const grade of document.querySelectorAll<HTMLElement>("[data-hab]")) {
     // Mouse: destaca enquanto o ponteiro está em cima. Toque: destaca só o quadro tocado, por 1,8 s.
     // (O :hover do celular "gruda" no último quadro tocado, por isso não é usado.)
@@ -125,7 +136,19 @@ const itens: { id: string; nome: string; cor: string; href?: string }[] = [
         tempo = setTimeout(() => q.classList.remove("toca"), 1800);
       });
     }
-    const obs = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { grade.classList.add("visivel"); obs.disconnect(); } }, { threshold: 0.3 });
-    obs.observe(grade);
+    const fila: Element[] = [];
+    let andando = false;
+    const proximo = () => {
+      const q = fila.shift();
+      andando = !!q;
+      if (!q) return;
+      q.classList.add("entrou");
+      setTimeout(proximo, 190);
+    };
+    const obs = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) { obs.unobserve(e.target); fila.push(e.target); }
+      if (!andando) proximo();
+    }, { threshold: 0.3 });
+    grade.querySelectorAll(".hab").forEach((h) => obs.observe(h));
   }
 </script>

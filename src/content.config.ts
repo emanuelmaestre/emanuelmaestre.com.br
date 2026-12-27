@@ -44,19 +44,24 @@ const experiencia = defineCollection({
   }),
 });
 
-// Casos da carreira no método STAR, ligados a um cargo de experiencia.yaml
+// Casos da carreira em antes e depois, ligados a um cargo de experiencia.yaml
 const casos = defineCollection({
   loader: file("src/content/perfil/casos.yaml"),
   schema: z.object({
     cargo: z.string(),
     ordem: z.number(),
-    destaque: z.boolean().default(false),
+    area: bi,
     titulo: bi,
-    metrica: bi.optional(),
-    s: bi,
-    t: bi,
-    a: bi,
-    r: bi,
+    // Unidade dos valores, quando são números
+    unidade: bi.optional(),
+    // Só quando a unidade do depois é outra
+    unidadeDepois: bi.optional(),
+    antes: bi,
+    depois: bi,
+    // Situação, Tarefa, Ação e Resultado, na página de casos
+    star: z.object({ s: bi, t: bi, a: bi, r: bi }),
+    // Como a conta foi feita, quando o valor é estimado
+    nota: bi.optional(),
   }),
 });
 

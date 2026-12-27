@@ -5,12 +5,15 @@ import dados from "../dados/github.json";
 import Icone from "./Icone.astro";
 import { PERFIS } from "../lib/perfil";
 import type { Idioma } from "../i18n/rotas";
+import "../estilos/contribuicoes.css";
 interface Props { idioma: Idioma }
 const { idioma } = Astro.props;
 const pt = idioma === "pt";
 
 const NIVEL: Record<string, number> = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
-const PASSO = 14, CEL = 11, TOPO = 18;
+// Cada dia é um ponto: quanto mais contribuições, maior e mais forte.
+const PASSO = 14, TOPO = 20;
+const RAIO = [1.3, 3, 4.3, 5.5, 6.6];
 const semanas = dados.weeks;
 const largura = semanas.length * PASSO;
 const altura = TOPO + 7 * PASSO;
@@ -23,41 +26,42 @@ const meses: { x: number; nome: string }[] = [];
 let ultimo = -1;
 semanas.forEach((s, i) => {
   const d = new Date(s.contributionDays[0].date + "T00:00:00Z");
-  if (d.getUTCMonth() !== ultimo && i < semanas.length - 2) {
+  if (d.getUTCMonth() !== ultimo && i < semanas.length - 1) {
     ultimo = d.getUTCMonth();
-    if (i > 0 || d.getUTCDate() <= 7) meses.push({ x: i * PASSO, nome: fmtMes.format(d).replace(".", "") });
+    if (i > 0 || d.getUTCDate() <= 7) meses.push({ x: i * PASSO + 4, nome: fmtMes.format(d).replace(".", "") });
   }
 });
 const diasAtivos = semanas.flatMap((s) => s.contributionDays).filter((d) => d.contributionCount > 0).length;
 const rotulo = (n: number, data: string) =>
-  `${fmtNum.format(n)} ${pt ? (n === 1 ? "contribuição" : "contribuições") : n === 1 ? "contribution" : "contributions"} ${pt ? "em" : "on"} ${fmtData.format(new Date(data + "T00:00:00Z"))}`;
+  `${n === 0 ? (pt ? "Nenhuma" : "No") : fmtNum.format(n)} ${pt ? (n < 2 ? "contribuição" : "contribuições") : n === 1 ? "contribution" : "contributions"} ${pt ? "em" : "on"} ${fmtData.format(new Date(data + "T00:00:00Z"))}`;
 ---
-<div class="gh-card">
+<div class="gh-card plana">
   <div class="gh-cabeca">
     <p class="gh-resumo"><strong>{diasAtivos}</strong> {pt ? "dias com código no último ano" : "days of code in the last year"}</p>
     <a class="gh-perfil" href={PERFIS.github} target="_blank" rel="noopener" data-umami-event="abrir-perfil" data-umami-event-rede="github">
       <Icone nome="github" marca />@emanuelmaestre<Icone nome="externo" /><span class="so-leitor"> ({pt ? "abre em nova aba" : "opens in a new tab"})</span>
     </a>
   </div>
-  <div class="gh-rolagem" data-gh-rolagem>
+  <div class="gh-rolagem" data-gh-rolagem data-rotulo={pt ? "Grade de contribuições, role para os lados" : "Contribution grid, scroll sideways"}>
     <svg class="gh-grade" viewBox={`0 0 ${largura} ${altura}`} width={largura} height={altura} role="img"
       aria-label={pt ? `Grade de contribuições no GitHub: ${dados.totalContributions} no último ano` : `GitHub contribution grid: ${dados.totalContributions} in the last year`}>
       {meses.map((m) => <text class="gh-mes" x={m.x} y="11">{m.nome}</text>)}
       {semanas.map((s, i) => (
         <g class="gh-semana" data-i={i}>
           {s.contributionDays.map((d) => (
-            <rect class={`gh-dia n${NIVEL[d.contributionLevel] ?? 0}`} x={i * PASSO} y={TOPO + new Date(d.date + "T00:00:00Z").getUTCDay() * PASSO} width={CEL} height={CEL} rx="2">
-              <title>{rotulo(d.contributionCount, d.date)}</title>
-            </rect>
+            <circle class={`gh-dia n${NIVEL[d.contributionLevel] ?? 0}`} cx={(i + 0.5) * PASSO} cy={TOPO + (new Date(d.date + "T00:00:00Z").getUTCDay() + 0.5) * PASSO} r={RAIO[NIVEL[d.contributionLevel] ?? 0]} data-dia={rotulo(d.contributionCount, d.date)} />
           ))}
         </g>
       ))}
     </svg>
   </div>
-  <div class="gh-legenda" aria-hidden="true">
+  <div class="gh-pe" aria-hidden="true">
+  <p class="gh-leitura" data-gh-leitura><span class="so-mouse">{pt ? "Passe o mouse em um dia" : "Hover over a day"}</span><span class="so-toque">{pt ? "Toque em um dia ou arraste para o lado" : "Tap a day or swipe sideways"}</span></p>
+  <div class="gh-legenda">
     <span>{pt ? "Menos" : "Less"}</span>
-    {[0, 1, 2, 3, 4].map((n) => <svg width="11" height="11"><rect class={`gh-dia n${n}`} width="11" height="11" rx="2" /></svg>)}
+    {[0, 1, 2, 3, 4].map((n) => <svg width="14" height="14"><circle class={`gh-dia n${n}`} cx="7" cy="7" r={RAIO[n]} /></svg>)}
     <span>{pt ? "Mais" : "More"}</span>
+  </div>
   </div>
 </div>
 <script>

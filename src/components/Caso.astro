@@ -1,0 +1,36 @@
+---
+// Um caso da carreira: como era antes, como ficou depois e o STAR inteiro (Situação, Tarefa, Ação, Resultado).
+import { t } from "../i18n/textos";
+import type { Idioma } from "../i18n/rotas";
+import type { CollectionEntry } from "astro:content";
+interface Props { caso: CollectionEntry<"casos">; empresa: string; logo?: string; idioma: Idioma }
+const { caso, empresa, logo, idioma } = Astro.props;
+const x = caso.data;
+const R = {
+  pt: { antes: "Antes", depois: "Depois", s: "Situação", t: "Tarefa", a: "Ação", r: "Resultado" },
+  en: { antes: "Before", depois: "After", s: "Situation", t: "Task", a: "Action", r: "Result" },
+}[idioma];
+const lados = ["antes", "depois"] as const;
+const etapas = ["s", "t", "a", "r"] as const;
+---
+<article class="caso" id={caso.id} aria-labelledby={`caso-${caso.id}`}>
+  <div class="caso-cabeca">
+    <div class="caso-onde">
+      {logo && <img src={`/logos/${logo}`} alt="" width="36" height="36" loading="lazy" decoding="async" />}
+      <div><p class="caso-empresa">{empresa}</p><p class="caso-area">{t(x.area, idioma)}</p></div>
+    </div>
+    <h3 class="caso-titulo" id={`caso-${caso.id}`}>{t(x.titulo, idioma)}</h3>
+  </div>
+  {lados.map((l) => (
+    <div class={`caso-lado caso-${l}`}>
+      <p class="caso-rotulo">{R[l]}</p>
+      <p class:list={["caso-valor", !x.unidade && "caso-frase"]}><strong>{t(x[l], idioma)}</strong>{x.unidade && <> <span>{t((l === "depois" && x.unidadeDepois) || x.unidade, idioma)}</span></>}</p>
+    </div>
+  ))}
+  <dl class="caso-star">
+    {etapas.map((e) => (
+      <div class={`star-${e}`}><dt><span class="star-letra" aria-hidden="true">{R[e][0]}</span><span>{R[e]}</span></dt><dd>{t(x.star[e], idioma)}</dd></div>
+    ))}
+  </dl>
+  {x.nota && <p class="caso-nota">{t(x.nota, idioma)}</p>}
+</article>

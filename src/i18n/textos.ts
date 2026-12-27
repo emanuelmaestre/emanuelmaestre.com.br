@@ -10,6 +10,7 @@ const textos = {
   menuPrincipal: { pt: "Principal", en: "Main" },
   menuInicio: { pt: "Início", en: "Home" },
   menuProjetos: { pt: "Projetos", en: "Projects" },
+  menuCasos: { pt: "Casos", en: "Cases" },
   menuSobre: { pt: "Sobre", en: "About" },
   menuCurriculo: { pt: "Currículo", en: "Resume" },
   menuContato: { pt: "Contato", en: "Contact" },

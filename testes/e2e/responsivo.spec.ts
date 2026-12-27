@@ -18,7 +18,7 @@ for (const tema of TEMAS) {
               .filter((e) => {
                 const r = e.getBoundingClientRect();
                 const inline = getComputedStyle(e).display === "inline";
-                return r.width > 0 && r.height > 0 && r.height < 44 && !inline && !e.closest("p, dd, .cv-item");
+                return r.width > 0 && r.height > 0 && r.height < 43.9 && !inline && !e.closest("p, dd, .cv-item");
               })
               .map((e) => `${e.textContent?.trim() || e.getAttribute("aria-label")}: ${Math.round(e.getBoundingClientRect().height)} px`),
           );

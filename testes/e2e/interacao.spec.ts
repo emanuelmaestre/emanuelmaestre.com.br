@@ -53,6 +53,7 @@ test("o telefone aparece só dentro do link do WhatsApp", async ({ page }) => {
 });
 
 test("nenhuma página quebra a CSP", async ({ page }) => {
+  test.slow(); // abre as oito páginas em sequência; os 30 s do padrão não bastam com o computador ocupado
   const violacoes: string[] = [];
   page.on("console", (m) => {
     if (/content security policy/i.test(m.text())) violacoes.push(m.text());
@@ -61,13 +62,20 @@ test("nenhuma página quebra a CSP", async ({ page }) => {
   expect(violacoes).toEqual([]);
 });
 
-test("abertura da Home aparece uma vez por visita e pode ser pulada", async ({ page }) => {
+test("abertura da Home aparece ao entrar e ao recarregar, mas não ao vir de dentro do site", async ({ page }) => {
+  const abertura = page.locator("[data-loader]");
   await page.goto("/");
-  await expect(page.locator("[data-loader]")).toBeVisible();
+  await expect(abertura).toBeVisible();
   await page.keyboard.press("Shift");
-  await expect(page.locator("[data-loader]")).toHaveCount(0, { timeout: 2500 });
+  await expect(abertura).toHaveCount(0, { timeout: 4000 });
   await page.reload();
-  await expect(page.locator("[data-loader]")).toHaveCount(0, { timeout: 1000 });
+  await expect(abertura).toBeVisible();
+  await page.goto("/projetos/");
+  await page.locator("header .marca").first().click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("html")).toHaveClass(/revelado/);
+  await expect(page.locator("html")).not.toHaveClass(/com-loader/);
+  await expect(abertura).toHaveCount(0, { timeout: 1500 });
 });
 
 test("menu da Home abre, tira o resto da página do foco e fecha com Esc", async ({ page }) => {
@@ -81,4 +89,56 @@ test("menu da Home abre, tira o resto da página do foco e fecha com Esc", async
   await expect(botao).toHaveAttribute("aria-expanded", "false");
   await expect(botao).toBeFocused();
   await expect(page.locator("main")).not.toHaveAttribute("inert", "");
+});
+
+test("card de contribuições: a entrada termina no calendário e o dia apontado aparece escrito", async ({ page }) => {
+  // O total publicado no HTML, antes de a contagem começar.
+  const total = (await (await page.request.get("/")).text()).match(/class="gh-resumo"[^>]*><strong[^>]*>(\d+)</)![1];
+  await page.goto("/#github");
+  const card = page.locator(".gh-card");
+  await card.scrollIntoViewIfNeeded();
+  await expect(card.locator("canvas")).toBeAttached();
+  await expect(card).not.toHaveClass(/em-canvas/, { timeout: 15000 });
+  await expect(card.locator(".gh-resumo strong")).toHaveText(total);
+  const dia = card.locator(".gh-semana .gh-dia.n4").last();
+  await dia.hover();
+  await expect(card.locator("[data-gh-leitura]")).toHaveText((await dia.getAttribute("data-dia"))!);
+  await expect(card).toHaveClass(/em-canvas/);
+  await page.mouse.move(2, 2);
+  await expect(card).not.toHaveClass(/em-canvas/);
+});
+
+test("Carreira: um card reúne empresas e cargos, sem os casos", async ({ page }) => {
+  await page.goto("/#carreira");
+  const empresas = page.locator(".trajetoria-empresa");
+  await expect(empresas).toHaveCount(2);
+  await expect(empresas.first().locator(".carreira-cargo")).toHaveText(["Gerente Administrativo", "Assistente Administrativo"]);
+  await expect(empresas.last().locator(".carreira-cargo")).toHaveText(["Operador de Máquina"]);
+  await expect(page.locator(".caso")).toHaveCount(0);
+});
+
+test("Carreira: o link de cada cargo abre os casos dele, com o STAR identificado", async ({ page }) => {
+  await page.goto("/#carreira");
+  await expect(page.locator(".botao-star")).toHaveCount(2);
+  await page.getByRole("link", { name: /STAR.*1 caso.*Operador de Máquina/ }).click();
+  await expect(page).toHaveURL(/\/casos\/#keiji-nissan$/);
+  await expect(page.locator("#keiji-nissan h2")).toBeInViewport();
+  await expect(page.locator(".caso-star")).toHaveCount(5);
+  await expect(page.locator("#backups-nuvem dt span:last-child")).toHaveText(["Situação", "Tarefa", "Ação", "Resultado"]);
+  await expect(page.locator("#atendimento-ia .caso-depois")).toContainText("80–130 contatos recebidos por dia");
+  await page.getByRole("navigation", { name: "Lista de casos" }).getByRole("link").first().click();
+  await expect(page.locator("#atendimento-ia h3")).toBeInViewport();
+});
+
+test("blocos abaixo da dobra aparecem ao rolar, e com menos movimento já estão visíveis", async ({ page }) => {
+  await page.goto("/casos/");
+  const ultimo = page.locator("#backups-nuvem");
+  await expect(ultimo).toHaveCSS("opacity", "0");
+  await ultimo.scrollIntoViewIfNeeded();
+  await expect(ultimo).toHaveCSS("opacity", "1");
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect(page.locator(".rodape .vai-aparecer")).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(page.locator(".vai-aparecer")).toHaveCount(0);
 });

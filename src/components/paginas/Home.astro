@@ -23,8 +23,8 @@ const T = porIdioma(
         "Engenheiro da Computação, com pós-graduação em IA e Automação pela Rocketseat e em Big Data pela Descomplica. Meu foco é engenharia de software e de IA, Forward Deployed Engineering e infraestrutura (DevOps, cloud e plataforma).",
         "Tenho uma longa carreira em gestão. Como gerente administrativo na Padrão Prático, cuidei de finanças, compras, área fiscal e equipe. Entendo como a empresa opera por dentro e traduzo processos em software.",
       ],
-      frases: [["Oi,", "eu sou", "Emanuel"], ["Seu problema,", "{ meu código }"], ["Role", "para ver", "mais ↓"]],
-      descer: "Role para baixo",
+      frases: [["Oi,", "eu sou", "Emanuel"], ["Seu problema,", "{ meu código }"]],
+      descer: "Ir para Sobre",
       todos: "Ver todos os projetos",
       habilidades: "Habilidades",
       kickerHab: "",
@@ -39,8 +39,8 @@ const T = porIdioma(
         "Computer Engineer with a postgraduate specialization in AI and Automation from Rocketseat and postgraduate studies in Big Data from Descomplica. My focus is software and AI engineering, forward deployed engineering, and infrastructure (DevOps, cloud and platform).",
         "I have a long career in management. As administrative manager at Padrão Prático, I handled finance, purchasing, tax and the team. I understand how a company operates from the inside and turn its processes into software.",
       ],
-      frases: [["Hi,", "I'm", "Emanuel"], ["Your problem,", "{ my code }"], ["Scroll", "to see", "more ↓"]],
-      descer: "Scroll down",
+      frases: [["Hi,", "I'm", "Emanuel"], ["Your problem,", "{ my code }"]],
+      descer: "Go to About",
       todos: "See all projects",
       habilidades: "Skills",
       kickerHab: "",
@@ -50,7 +50,7 @@ const T = porIdioma(
   },
   idioma,
 );
-import Trajetoria from "../Trajetoria.astro";
+import Certificacoes from "../Certificacoes.astro";
 import GradeHabilidades from "../GradeHabilidades.astro";
 import GithubContribuicoes from "../GithubContribuicoes.astro";
 import Carreira from "../Carreira.astro";
@@ -71,9 +71,8 @@ import Carreira from "../Carreira.astro";
     <section class="hero" aria-labelledby="nome">
       <p class="hero__role">{tx("linhaDescritiva1", idioma)}<br />{tx("linhaDescritiva2", idioma)}</p>
       <h1 class="rotator" id="nome" data-rotador data-frases={JSON.stringify(T.frases)}><span class="so-leitor">Emanuel Maestre. {tx("sloganInteiro", idioma)}</span><span class="rotator__phrase ativa" aria-hidden="true">Emanuel Maestre</span></h1>
-      <a class="button" href="#sobre">
-        {T.descer}
-        <svg class="button__seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 0h4v5h4v2h-2v2h-2v2h-4v-2h-2v-2h-2v-2h4z" fill="currentColor"></path></svg>
+      <a class="button desce" href="#sobre" aria-label={T.descer}>
+        <svg class="button__seta" viewBox="0 0 12 12" aria-hidden="true"><path d="M5 0h2v6h4v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h4z" fill="currentColor"></path></svg>
       </a>
     </section>
 
@@ -91,9 +90,9 @@ import Carreira from "../Carreira.astro";
 
   <div class="resto">
   <div class="envoltorio">
-  <Trajetoria idioma={idioma} />
+  <Certificacoes idioma={idioma} />
 
-  <section class="bloco" id="habilidades" aria-labelledby="t-hab">
+  <section class="bloco habilidades-tela" id="habilidades" aria-labelledby="t-hab">
     {T.kickerHab && <p class="sobretitulo" lang="en">{T.kickerHab}</p>}
     <h2 class="titulo-secao com-icone" id="t-hab"><Icone nome="codigo" />{T.habilidades}</h2>
     <GradeHabilidades idioma={idioma} />
@@ -109,6 +108,7 @@ import Carreira from "../Carreira.astro";
     <Carreira idioma={idioma} />
   </section>
   </div>
+  <canvas class="mare" data-mare aria-hidden="true"></canvas>
   </div>
 </Base>
 <script>

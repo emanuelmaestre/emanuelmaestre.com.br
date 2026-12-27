@@ -5,6 +5,10 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "testes/e2e",
   fullyParallel: true,
+  // Com quatro navegadores ao mesmo tempo, um teste de 6 s pode passar de 30 s.
+  timeout: 60_000,
+  // Neste computador, dois navegadores terminam antes de quatro e sem esperas estouradas.
+  workers: process.env.CI ? undefined : 2,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",

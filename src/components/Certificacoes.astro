@@ -1,0 +1,125 @@
+---
+// Certificações como a face de um cubo 3x3: nove peças, uma por formação ou curso.
+// No computador, a cordilheira abre a seção com a linha do tempo; cada placa leva à sua peça.
+// Peças em preto e branco: cor só no selo de concluído, no link do certificado e nos logos.
+import Icone from "./Icone.astro";
+import Cordilheira from "./Cordilheira.astro";
+import { secao } from "../lib/perfil";
+import { t, porIdioma } from "../i18n/textos";
+import type { Idioma } from "../i18n/rotas";
+import "../estilos/certificacoes.css";
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+
+const T = porIdioma(
+  {
+    pt: { titulo: "Certificações", linha: "Linha do tempo", graduacao: "Graduação", pos: "Pós-graduação", livre: "Curso livre", idioma: "Idioma", cert: "Certificado", semCert: "Certificado ainda não publicado", abrirAba: "Abrir em nova aba", baixar: "Baixar", fechar: "Fechar", semVisor: "Este aparelho não mostra PDF dentro da página. Abra o arquivo para ver o certificado.", abrirPdf: "Abrir o PDF", concluido: "Concluído", andamento: "Em andamento" },
+    en: { titulo: "Certifications", linha: "Timeline", graduacao: "Degree", pos: "Postgraduate", livre: "Short course", idioma: "Language", cert: "Certificate", semCert: "Certificate not published yet", abrirAba: "Open in a new tab", baixar: "Download", fechar: "Close", semVisor: "This device does not show PDFs inside the page. Open the file to see the certificate.", abrirPdf: "Open the PDF", concluido: "Completed", andamento: "In progress" },
+  },
+  idioma,
+);
+
+// Primeiro o que mais pesa para quem contrata em software e IA; o que está em andamento fecha a face.
+const ORDEM = ["ia-automacao", "engenharia", "big-data", "administracao", "python", "git-github", "android", "java", "ingles-duolingo"];
+const lugar = (id: string) => (ORDEM.indexOf(id) + 1 || ORDEM.length + 1);
+
+const [formacao, cursos] = await Promise.all([secao("formacao"), secao("cursos")]);
+const pecas = [
+  ...formacao.map((f) => ({ id: f.id, titulo: t(f.curso, idioma), casa: f.instituicao, extra: [f.detalhe && t(f.detalhe, idioma), f.nota && t(f.nota, idioma)].filter(Boolean).join(" · "), logo: f.logo, periodo: t(f.periodo, idioma), classe: f.nivel === "graduacao" ? "graduacao" : "pos", tipo: f.nivel === "graduacao" ? T.graduacao : T.pos, certificado: f.certificado, concluido: true })),
+  ...cursos.map((c) => ({ id: c.id, titulo: t(c.nome, idioma), casa: c.instituicao, extra: "", logo: c.logo, periodo: t(c.periodo, idioma), classe: "livre", tipo: c.tipo === "idioma" ? T.idioma : T.livre, certificado: c.certificado, concluido: c.tipo !== "idioma" })),
+].sort((a, b) => lugar(a.id) - lugar(b.id));
+
+// Ilustração de cada curso, em traço, numa malha de 24x24.
+const ILUSTRACAO: Record<string, string> = {
+  // Robô
+  "ia-automacao": "M12 2.5v4M5.5 6.5h13a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18V8a1.5 1.5 0 0 1 1.5-1.5zM1.5 11.5v3.5M22.5 11.5v3.5M9 11v2M15 11v2M9 16.2h6",
+  // Processador
+  engenharia: "M6 6h12v12H6zM10 10h4v4h-4zM9.5 2.5V6M14.5 2.5V6M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5",
+  // Banco de dados com um gráfico
+  "big-data": "M3 5.5C3 4 6 3 9.5 3S16 4 16 5.5 13 8 9.5 8 3 7 3 5.5zM3 5.5v12.5C3 19.5 5.5 20.5 8.5 20.5M3 11.7c0 1.5 2.5 2.5 5.5 2.5M16 5.5V9M12.5 21v-4M17 21v-8.5M21.5 21v-6",
+  // Pasta executiva
+  administracao: "M4 7.5h16A1.5 1.5 0 0 1 21.5 9v9.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5V9A1.5 1.5 0 0 1 4 7.5zM8.5 7.5V5A1.5 1.5 0 0 1 10 3.5h4A1.5 1.5 0 0 1 15.5 5v2.5M2.5 13h19M12 11.5v3",
+  // Cobra
+  python: "M4 20.3h11.5a3.5 3.5 0 0 0 0-7H8.5a3.6 3.6 0 0 1 0-7.2h3.5M12 6.1a3.7 3 0 1 0 7.4 0 3.7 3 0 1 0-7.4 0zM16.4 5.3v.1M19.4 6.3h1.8l1.3-1M21.2 6.3l1.3 1",
+  // Ramificação
+  "git-github": "M6 8.5v7M6 8.5a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6zM6 21.1a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6zM18 10.5a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6zM18 10.5c0 4-4 3.5-8 4.5-2 .5-4 .8-4 .8",
+  // Celular com código
+  android: "M7.5 2h9A1.5 1.5 0 0 1 18 3.5v17a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20.5v-17A1.5 1.5 0 0 1 7.5 2zM10.8 8.5l-2 2.5 2 2.5M13.2 8.5l2 2.5-2 2.5M10.8 18.5h2.4",
+  // Xícara de café
+  java: "M4 9.5h13V15a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.2a2.7 2.7 0 0 1 0 5.4H16.8M8 6.5c-1.4-1.6 1.4-2.4 0-4M13 6.5c-1.4-1.6 1.4-2.4 0-4M3 22.5h15",
+  // Balão de conversa com EN
+  "ingles-duolingo": "M4 3.5h16A1.5 1.5 0 0 1 21.5 5v11a1.5 1.5 0 0 1-1.5 1.5h-8L7.5 21.5v-4H4A1.5 1.5 0 0 1 2.5 16V5A1.5 1.5 0 0 1 4 3.5zM10.3 7.5H7v6h3.3M7 10.5h2.8M13.3 13.5v-6l4 6v-6",
+};
+
+// Pontos da crista no desenho, em % da largura e da altura, e o andar de cada placa (vizinhas nunca no mesmo).
+const CRISTA = [[5.5, 50.1, 1], [15.2, 33.5, 0], [26, 46, 2], [36.4, 26.5, 1], [47, 52.2, 0], [57.6, 50.9, 2], [68.4, 38.5, 1], [80, 35.2, 0], [94, 57.3, 2]];
+const ano = (p: string) => Number(p.match(/\d{4}/)?.[0] ?? 0);
+const trilha = [...pecas].sort((a, b) => ano(a.periodo) - ano(b.periodo) || Number(b.concluido) - Number(a.concluido)).slice(0, CRISTA.length);
+
+---
+<section class="bloco certificacoes" aria-labelledby="t-certificacoes" data-certificacoes>
+  <h2 class="titulo-secao com-icone" id="t-certificacoes"><Icone nome="certificado" />{T.titulo}</h2>
+  <div class="monte" data-monte>
+    <Cordilheira />
+    <ol class="monte__pinos" aria-label={T.linha}>
+      {
+        trilha.map((p, i) => (
+          <li class="pino" data-x={CRISTA[i][0]} data-y={CRISTA[i][1]} data-andar={CRISTA[i][2]}>
+            <span class="pino__sobe">
+              <a class:list={["placa", `placa--${p.classe}`]} href={`#cert-${p.id}`}>
+                {p.logo && <span class:list={["placa__logo", `placa__logo--${p.logo.split(".")[0]}`]}><img src={`/logos/${p.logo}`} alt="" width="22" height="22" loading="lazy" decoding="async" /></span>}
+                <span class="placa__texto"><span class="placa__nome">{p.titulo}</span><span class="placa__data">{p.periodo}</span></span>
+              </a>
+              <span class="pino__risco" aria-hidden="true"></span>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <ol class="face">
+    {
+      pecas.map((p) => (
+        <li class:list={["peca", `peca--${p.classe}`, { "peca--andamento": !p.concluido, "peca--abre": p.certificado }]} data-peca={p.id} id={`cert-${p.id}`}>
+          <p class="peca__tipo">
+            <span>{p.tipo}</span> <span>{p.periodo}</span>
+            <span class={p.concluido ? "selo-ok" : "selo-andamento"} tabindex="0" role="img" aria-label={p.concluido ? T.concluido : T.andamento} data-dica={p.concluido ? T.concluido : T.andamento}><Icone nome={p.concluido ? "capelo" : "relogio"} /></span>
+          </p>
+          <h3 class="peca__titulo">{p.titulo}</h3>
+          <p class="peca__casa">{[p.casa, p.extra].filter(Boolean).join(" · ")}</p>
+          <div class="peca__pe">
+            <svg class="peca__icone" viewBox="0 0 24 24" aria-hidden="true"><path d={ILUSTRACAO[p.id]} /></svg>
+            {
+              p.certificado?.tipo === "link" ? (
+                <a class="peca__cert" href={p.certificado.url} target="_blank" rel="noopener noreferrer" data-umami-event="certificado-link">{T.cert}<span class="so-leitor">: {p.titulo}</span></a>
+              ) : p.certificado ? (
+                <button type="button" class="peca__cert" data-cert-url={p.certificado.url} data-cert-tipo={p.certificado.tipo} data-cert-titulo={p.titulo} data-umami-event={`certificado-${p.certificado.tipo}`}>{T.cert}<span class="so-leitor">: {p.titulo}</span></button>
+              ) : p.concluido ? (
+                <span class="peca__cert peca__cert--falta" title={T.semCert}>{T.cert}<span class="so-leitor">: {T.semCert}</span></span>
+              ) : null
+            }
+          </div>
+          {p.logo && <span class:list={["peca__marca", `peca__marca--${p.logo.split(".")[0]}`]}><img src={`/logos/${p.logo}`} alt="" loading="lazy" decoding="async" /></span>}
+        </li>
+      ))
+    }
+  </ol>
+
+  <dialog class="cert-visor" data-cert-visor aria-labelledby="cert-titulo">
+    <div class="cert-topo">
+      <p class="cert-titulo" id="cert-titulo" data-cert-nome></p>
+      <a class="cert-acao" href="#" data-cert-aba target="_blank" rel="noopener noreferrer"><Icone nome="externo" /><span>{T.abrirAba}</span></a>
+      <a class="cert-acao" href="#" data-cert-baixar download><Icone nome="baixar" /><span>{T.baixar}</span></a>
+      <button type="button" class="cert-fechar" data-cert-fechar aria-label={T.fechar}><Icone nome="fechar" /></button>
+    </div>
+    <div class="cert-corpo" data-cert-corpo></div>
+    <template data-cert-sem-visor><div class="cert-aviso"><Icone nome="certificado" /><p>{T.semVisor}</p><a class="botao botao-primario" data-cert-pdf target="_blank" rel="noopener noreferrer">{T.abrirPdf}</a></div></template>
+  </dialog>
+</section>
+
+<script>
+  import "../scripts/trajetoria";
+  import "../scripts/inicio/certificacoes";
+</script>

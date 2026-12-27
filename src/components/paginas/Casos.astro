@@ -1,0 +1,63 @@
+---
+// Página com os casos de tecnologia da carreira no método STAR, agrupados por cargo.
+import Base from "../../layouts/Base.astro";
+import Caso from "../Caso.astro";
+import { porIdioma, t } from "../../i18n/textos";
+import { ROTAS, rota, type Idioma } from "../../i18n/rotas";
+import { secao } from "../../lib/perfil";
+import { getCollection } from "astro:content";
+import "../../estilos/carreira.css";
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const T = porIdioma(
+  {
+    pt: {
+      titulo: "Casos de IA, automação e nuvem | Emanuel Maestre",
+      descricao: "Cinco casos de Emanuel Maestre com agentes de IA, automação, software próprio e nuvem: situação, tarefa, ação e resultado de cada um.",
+      h1: "Casos de tecnologia",
+      intro: "Cinco problemas de empresa em que usei tecnologia. Cada caso conta a situação, a tarefa, o que fiz e o resultado.",
+      indice: "Lista de casos",
+      curriculo: "Ver currículo",
+      voltar: "Voltar para a carreira",
+    },
+    en: {
+      titulo: "AI, automation and cloud cases | Emanuel Maestre",
+      descricao: "Five cases by Emanuel Maestre with AI agents, automation, in-house software and cloud: the situation, task, action and result of each one.",
+      h1: "Technology cases",
+      intro: "Five business problems where I used technology. Each case covers the situation, the task, what I did and the result.",
+      indice: "Case list",
+      curriculo: "See resume",
+      voltar: "Back to career",
+    },
+  },
+  idioma,
+);
+const cargos = await secao("experiencia");
+const casos = (await getCollection("casos")).sort((a, b) => a.data.ordem - b.data.ordem);
+const grupos = cargos.map((g) => ({ ...g, casos: casos.filter((c) => c.data.cargo === g.id) })).filter((g) => g.casos.length);
+---
+<Base idioma={idioma} titulo={T.titulo} descricao={T.descricao} pagina="casos" caminhos={ROTAS.casos}>
+  <div class="pagina-topo">
+    <h1 class="titulo-pagina">{T.h1}</h1>
+    <p class="destaque">{T.intro}</p>
+  </div>
+  <nav class="casos-indice" aria-label={T.indice}>
+    <ol>{grupos.flatMap((g) => g.casos.map((c) => <li><a href={`#${c.id}`}>{g.logo && <img src={`/logos/${g.logo}`} alt={g.empresa} width="28" height="28" />}{t(c.data.titulo, idioma)}</a></li>))}</ol>
+  </nav>
+  {grupos.map((g) => (
+    <section class="casos-grupo" id={g.id} aria-labelledby={`cargo-${g.id}`}>
+      <div class="trajetoria-marca">
+        {g.logo && <img src={`/logos/${g.logo}`} alt="" width="56" height="56" loading="lazy" decoding="async" />}
+        <div>
+          <h2 id={`cargo-${g.id}`}>{t(g.cargo, idioma)}</h2>
+          <p>{g.empresa}, {t(g.periodo, idioma)}</p>
+        </div>
+      </div>
+      <div class="casos">{g.casos.map((c) => <Caso caso={c} empresa={g.empresa} logo={g.logo} idioma={idioma} />)}</div>
+    </section>
+  ))}
+  <p class="casos-fim">
+    <a class="botao botao-cheio" href={rota("curriculo", idioma)}>{T.curriculo}</a>
+    <a class="botao botao-contorno" href={`${rota("inicio", idioma)}#carreira`}>{T.voltar}</a>
+  </p>
+</Base>

@@ -1,0 +1,52 @@
+/* Contribuições: o mesmo card, plano, com os dias em pontos como a retícula das Habilidades. */
+.gh-card.plana { padding: 28px 32px 24px; border-color: color-mix(in srgb, var(--cor-texto) 26%, transparent); border-radius: 24px; box-shadow: none; }
+
+.plana .gh-cabeca { align-items: center; margin-bottom: 24px; }
+.plana .gh-resumo { display: flex; align-items: center; gap: 14px; }
+.plana .gh-resumo, .plana .gh-perfil, .plana .gh-legenda { font: 500 12px/1.4 var(--mono, monospace); letter-spacing: 0.02em; }
+.plana .gh-resumo, .plana .gh-legenda { text-transform: uppercase; }
+.plana .gh-resumo { max-width: 320px; text-wrap: balance; }
+.plana .gh-resumo strong { flex: none; min-width: 0; margin: 0; font: 400 56px/1 var(--fonte-titulo); letter-spacing: 0; }
+.plana .gh-perfil { font-size: 14px; }
+
+.plana .gh-mes { font: 500 9px var(--mono, monospace); text-transform: uppercase; }
+
+/* O traço transparente completa a célula de 14: a área do mouse e do toque é a mesma em todo dia. */
+.plana .gh-dia { stroke: transparent; stroke-width: 11.4; pointer-events: all; }
+.plana .n1 { stroke-width: 8; } .plana .n2 { stroke-width: 5.4; } .plana .n3 { stroke-width: 3; } .plana .n4 { stroke-width: 0.8; }
+.plana .gh-dia.n0 { fill: light-dark(#b9b9b4, #4a5059); }
+.plana .gh-dia.n1 { fill: light-dark(#4cbf68, #2c8f52); }
+.plana .gh-dia.n2 { fill: light-dark(#2b9548, #2fb14b); }
+.plana .gh-dia.n3 { fill: light-dark(#1f7336, #4cdb66); }
+.plana .gh-dia.n4 { fill: light-dark(#0f4220, #97f0a4); }
+.plana .gh-grade .gh-dia:hover { stroke: transparent; }
+.plana .gh-grade .gh-dia.escolhido { fill: var(--cor-destaque-dia); stroke: none; r: 6.6px; }
+.gh-card.plana { --cor-destaque-dia: light-dark(#2f5bff, #8fa8ff); }
+.plana .gh-grade .gh-dia { transition: r 0.15s ease-out; }
+
+.gh-rolagem:focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 4px; }
+.gh-rolagem { --a: 0px; --d: 0px; mask-image: linear-gradient(90deg, transparent, #000 var(--a), #000 calc(100% - var(--d)), transparent); }
+.gh-rolagem.tem-antes { --a: 44px; }
+.gh-rolagem.tem-depois { --d: 44px; }
+
+.gh-pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; margin-top: 14px; }
+.gh-leitura { min-height: 1.4em; margin: 0; color: var(--cor-texto); font: 500 13px/1.4 var(--mono, monospace); }
+.gh-leitura span { color: var(--cor-apoio); }
+.plana .gh-legenda { margin: 0 0 0 auto; }
+.so-toque { display: none; }
+@media (hover: none) { .so-toque { display: inline; } .so-mouse { display: none; } }
+
+/* Canvas do movimento, por cima da grade. O SVG some da vista, mas continua recebendo o mouse e o toque. */
+.gh-rolagem { position: relative; }
+.gh-canvas { position: absolute; left: 0; top: 0; color: var(--cor-destaque-dia); pointer-events: none; visibility: hidden; }
+.em-canvas .gh-canvas { visibility: visible; }
+.em-canvas .gh-semana { opacity: 0; }
+
+@media (width < 700px) {
+  .gh-card.plana { padding: 20px 16px 16px; border-radius: 16px; }
+  .plana .gh-cabeca { margin-bottom: 16px; }
+  .plana .gh-resumo strong { font-size: 48px; }
+  .gh-leitura { width: 100%; font-size: 12px; }
+}
+/* O desenho lê as cores da legenda na hora da troca de tema: elas não podem estar em transição. */
+.gh-legenda *, .gh-canvas { transition: none; }

@@ -1,5 +1,5 @@
 ---
-// Abertura da Home: três ondas, três ilustrações e o texto em letras de pixel. A sequência fica em scripts/inicio/hero.ts.
+// Abertura da Home: três ondas, duas ilustrações e o texto em letras de pixel. A sequência fica em scripts/inicio/hero.ts.
 import Ilustracao from "./Ilustracao.astro";
 import { letrasPixel } from "../../scripts/inicio/pixel";
 import type { Idioma } from "../../i18n/rotas";
@@ -20,7 +20,6 @@ const cx = (w: number) => (LW - w) / 2;
     <div class="opener__art">
       <canvas class="opener__ondas" data-ondas></canvas>
       <Ilustracao nome="computador-retro" class="opener__shape opener__shape--computador" />
-      <Ilustracao nome="cubo-logico" class="opener__shape opener__shape--cubo" />
       <Ilustracao nome="microchip" class="opener__shape opener__shape--chip" />
     </div>
     <svg class="opener__word" viewBox={`0 0 ${LW} 330`}>

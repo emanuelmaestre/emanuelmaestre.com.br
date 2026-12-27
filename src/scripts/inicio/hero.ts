@@ -1,5 +1,6 @@
 // Home: abertura, título rotativo, menu e cursor. O fundo fica em fundo.ts.
 import { criarFundo, RITMO_LOADER } from "./fundo";
+import { ligarTransicoes } from "./transicoes";
 
 const html = document.documentElement;
 const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -11,28 +12,30 @@ const fundo = tela && criarFundo(tela, reduzido);
 const telaLoader = document.querySelector<HTMLCanvasElement>("[data-ondas]");
 const ondas = telaLoader && criarFundo(telaLoader, reduzido, true);
 
-// Da terceira tela em diante o fundo está coberto: para de desenhar e tira os botões fixos do caminho.
+// Da terceira tela em diante, tira os botões fixos e o cursor do caminho. O fundo segue e para sozinho quando não há onda na tela.
 const palco = document.querySelector<HTMLElement>("[data-palco]");
 const topo = document.querySelector<HTMLElement>("[data-topo]");
-let longe = false;
+let longe = false, fimPalco = 0;
 function marcarPosicao() {
   if (!palco) return;
-  const fim = palco.getBoundingClientRect().bottom;
+  const fim = fimPalco - scrollY;
   longe = fim <= 0;
   html.classList.toggle("saiu-do-palco", fim < innerHeight - 40);
   topo?.classList.toggle("solido", fim < 80);
 }
 addEventListener("scroll", marcarPosicao, { passive: true });
-addEventListener("resize", marcarPosicao);
+// O fim da abertura só muda quando a página muda de tamanho; medir a cada rolagem custa caro.
+if (palco) new ResizeObserver(() => {
+  fimPalco = palco.getBoundingClientRect().bottom + scrollY;
+  marcarPosicao();
+}).observe(palco);
 
 function laco(agora: number) {
   requestAnimationFrame(laco);
   if (document.hidden) return;
   if (telaLoader?.isConnected) ondas?.quadro(agora);
-  if (longe) return;
-  const estado = fundo?.quadro(agora);
-  bolinha?.classList.toggle("no-cubo", !!estado?.sobreCubo);
-  moverCursor();
+  fundo?.quadro(agora);
+  if (!longe) moverCursor();
 }
 
 /* ---------------- Granulação ---------------- */
@@ -155,8 +158,6 @@ const SEGURA = 2800;
 async function tocar(i: number) {
   const { camada, letras, codigo } = montarFrase(i);
   camada.classList.add("ativa");
-  // "Seu problema, meu código.": o cubo se resolve nessa frase e embaralha nas outras.
-  setTimeout(() => fundo?.resolver(i === 1), 700);
   const entradas = letras.map((l, k) =>
     l.animate([{ transform: "translateY(110%)" }, { transform: "translateY(0)" }], { duration: ENTRA.duracao, delay: k * ENTRA.escalonar, easing: ENTRA.curva, fill: "both" }),
   );
@@ -256,8 +257,6 @@ function revelar() {
   html.classList.remove("com-loader");
   html.classList.add("revelado");
   comecarRotador();
-  // Só com a primeira frase na tela dá para saber quanto espaço sobra para o cubo.
-  fundo?.ajustar();
   fundo?.revelar();
 }
 
@@ -301,6 +300,7 @@ async function abrirLoader() {
 document.querySelectorAll<SVGPathElement>(".wordmark__shape").forEach((el, i) => el.style.setProperty("--i", String(i)));
 
 granulacao();
+ligarTransicoes(reduzido, (x, y) => fundo?.onda(x, y));
 fundo?.ajustar();
 addEventListener("resize", () => fundo?.ajustar());
 document.fonts.ready.then(() => fundo?.ajustar());

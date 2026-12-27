@@ -55,6 +55,8 @@ Por decisão do Emanuel, o site mostra por enquanto só empresa, cargo e períod
 | Keiji Nissan | Operador de Máquina (confirmado) | 2015 a 2017 | Help desk, manutenção de notebooks e desktops, suporte em hardware e software, configuração de rede, auxiliar de banco de dados |
 | Padrão Prático Postes de Concreto | Assistente Administrativo | 2011 a 2014 | Atendimento telefônico, financeiro, fiscal, compras, departamento pessoal, arquivo, cadastro em sistemas, controle de entrada e saída de materiais |
 
+Backups na Keiji Nissan (confirmado em 26/12/2026): fitas HP compradas em pacote, uma fita nova por dia, trocada à mão no servidor. O objetivo da mudança era acabar com a troca manual, para o operador não ficar preso a essa tarefa. O modelo e o preço das fitas, a nuvem contratada e o volume guardado não foram confirmados. O valor em reais do site é estimativa, com a conta em `docs/decisoes.md`. O cargo registrado era mesmo Operador de Máquina.
+
 ## Habilidades citadas no currículo
 
 Python, Java, MySQL, Git e GitHub. Inglês: [PENDENTE: Emanuel vai fazer o teste; o site mostra a nota e o link oficial do resultado].
